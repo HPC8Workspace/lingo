@@ -21,6 +21,7 @@ public final class TownActivity extends Activity {
     private static final int MIC = 99, SAVE_FILE = 41, OPEN_FILE = 42;
     // One byte over the game's 250 KB limit, so the game still rejects an oversized file.
     private static final int MAX_SAVE = 250001;
+    private static final String HOST = "lingotown.invalid";
     private WebView game;
     private SpeechRecognizer recognizer;
     private int pending = -1;
@@ -51,19 +52,28 @@ public final class TownActivity extends Activity {
         cfg.setMediaPlaybackRequiresUserGesture(false);
         cfg.setAllowContentAccess(false);
         cfg.setAllowFileAccess(false);
-        cfg.setBlockNetworkLoads(true);
+        // No setBlockNetworkLoads: it can refuse the game's own intercepted page. shouldInterceptRequest
+        // below answers every request itself, so nothing reaches the network.
         cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         game.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){return true;}
+            // The bundled game is about 22 MB, too large for loadDataWithBaseURL (the page stays white).
+            // It is streamed from the APK's assets instead. Every other request gets an empty 404,
+            // so the game still makes no web requests and keeps its https://lingotown.invalid save origin.
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){
+                Uri url=req.getUrl();
+                if(HOST.equals(url.getHost()) && "/index.html".equals(url.getPath())){
+                    try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));}
+                    catch(IOException ex){/* falls through to 404 */}
+                }
+                WebResourceResponse none=new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
+                none.setStatusCodeAndReasonPhrase(404,"Not Found");
+                return none;
+            }
         });
         game.addJavascriptInterface(new VoiceControl(),"TownVoice");
         game.addJavascriptInterface(new SaveControl(),"TownSave");
-        try(InputStream input=getAssets().open("index.html"); ByteArrayOutputStream output=new ByteArrayOutputStream()){
-            byte[] buf=new byte[32768]; int n;
-            while((n=input.read(buf))!=-1)output.write(buf,0,n);
-            // Local storage origin only. No web requests or remote game code.
-            game.loadDataWithBaseURL("https://lingotown.invalid/", output.toString("UTF-8"), "text/html","UTF-8",null);
-        }catch(IOException ex){throw new IllegalStateException("Missing bundled game",ex);}
+        game.loadUrl("https://"+HOST+"/index.html");
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
     }
 
