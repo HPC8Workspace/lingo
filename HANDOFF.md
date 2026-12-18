@@ -1,0 +1,64 @@
+# ส่งต่อ Magic Lingo Town • V0.17.0
+
+เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
+
+## ซอร์สที่ต้องแก้
+
+- web/frame.html เป็นโครงหน้าจอ แผนที่และกล่องโต้ตอบ ส่วน web/theme.css ดูแลขนาดจอ การซ้อนภาพและแอนิเมชัน
+- web/game.js รวมข้อมูลบทเรียน ตัวละครและตรรกะเกม ค้นหา map() สำหรับแผนที่, record() สำหรับไมค์, dailyBackup() และ dailyRestore() สำหรับเซฟ, decorEditor() สำหรับบ้าน และ seasonCalendar() สำหรับเทศกาล
+- web/assets/webp มีภาพ 209 ไฟล์ ใช้ 210 จุด, mp3 มีเสียง 335 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
+- pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 10 และ applicationId th.lingotown.adventure
+- android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับและ TownVoice
+- apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์และ Gradle
+
+## ทดสอบเว็บ
+
+จากราก repo รันทีละบรรทัด แล้วเปิด http://127.0.0.1:8000/trails/?play=seasons
+
+    python3 pack.py
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory build
+
+เปิดอีก terminal บน Linux ที่มี /usr/bin/chromium แล้วรันใน virtual environment
+
+    python3 -m pip install playwright==1.62.0
+    python3 tests/seasons.py
+
+## สร้าง APK สำหรับทดสอบ
+
+1. ติดตั้ง JDK 17, Python 3.10+, Android SDK Platform 36, Build Tools 36.0.0, Platform Tools และ Gradle 8.13 ใน PATH ไม่มี Gradle wrapper ตั้ง ANDROID_HOME ให้ชี้ SDK และ JAVA_HOME ให้ชี้ JDK
+2. จากราก repo รันคำสั่งต่อไปนี้ ถ้าใช้ Windows ตั้ง PYTHON เป็น python ก่อนรัน Gradle
+
+       python3 pack.py
+       gradle -p android :app:assembleDebug
+
+3. เปิด USB debugging บนเครื่องทดสอบ อนุญาตการเชื่อมต่อ แล้วรัน
+
+       adb devices
+       adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+
+แอป debug ต่อท้าย .trial และใช้กุญแจ debug ในเครื่อง หากลายเซ็นเดิมต่างกันให้สำรองเซฟก่อนเปลี่ยนการติดตั้ง
+
+### วิธีที่ตรวจแล้วบน Linux โดยไม่มี Gradle
+
+ใช้ JDK 21 คอมไพล์ Java 17 พร้อม SDK ข้างต้น ตั้ง ANDROID_HOME แล้วรัน
+
+    bash apk.sh
+    "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging build/unsigned.apk
+
+ได้ build/unsigned.apk ที่จัด alignment แล้ว ต้องลงนามก่อนติดตั้ง สำหรับทดสอบให้สร้างกุญแจเฉพาะเครื่องนอก repo เพียงครั้งเดียวและป้อนรหัสเมื่อโปรแกรมถาม
+
+    keytool -genkeypair -keystore "$HOME/lingo-local.jks" -alias local -keyalg RSA -validity 3650
+    "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$HOME/lingo-local.jks" --out build/local.apk build/unsigned.apk
+    "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify build/local.apk
+    adb install -r build/local.apk
+
+ใช้เครื่องทดสอบแยก วิธีนี้ใช้ชื่อแพ็กเกจจริง เก็บกุญแจเผยแพร่และรหัสทั้งหมดนอก Git ตรวจ versionCode กับ Play Console ก่อนปล่อยจริง
+
+## สถานะและงานต่อ
+
+- มีเดินสำรวจ 2D บ้านสามขนาด บทเรียนอ่าน ฟัง พูด พิมพ์ มินิเกม แต่งตัว ทำผม ภารกิจรายวัน มิตรภาพ สัตว์คู่ใจ งานร้านค้า เงินออม แต่งบ้าน และเทศกาลสี่ฤดู แก้เครื่องหมายตกใจค้างและขอบผมม่วงในรุ่นก่อนแล้ว
+- เซฟ localStorage คีย์ lingo-town-homes-v1 แยกตาม origin และแอป รักษาคีย์เดิมและรองรับเซฟเก่าเมื่อเพิ่มฟิลด์ ไม่มีระบบซิงก์บัญชี
+- ตรวจแล้วว่า HTML ที่ประกอบและไฟล์ใน APK ตรงกับเว็บ V0.17 ทุกไบต์ tests/seasons.py ผ่านทั้งสี่ฤดู เสียง คำแปล รางวัลครั้งเดียว เฟอร์นิเจอร์ และกู้เซฟ
+- ยังไม่ได้ตรวจ Gradle หรือเครื่อง Android จริง ตัวครอบมาจาก V0.11 มีคำเตือน deprecated API ตรวจการดาวน์โหลดและเลือกไฟล์กู้เซฟใน WebView ซึ่งยังไม่มีตัวจัดการไฟล์เฉพาะ ตรวจไมค์เมื่อปฏิเสธสิทธิ์ ปุ่มย้อนกลับ หน่วยความจำ และการอัปเดตทับเซฟเดิม การรู้จำเสียงขึ้นกับบริการของเครื่องและอาจใช้อินเทอร์เน็ต
+- แผนถัดไปคือปรับบทเรียนตามทักษะ เพิ่มเมือง และทดสอบมือถือก่อน V1 ยังไม่ได้ส่งขึ้นสโตร์
