@@ -11,9 +11,12 @@ tmp=$(mktemp -d build/apk.XXXXXX)
 mkdir "$tmp/classes" "$tmp/dex"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -classpath "$sdk" -d "$tmp/classes" "$src/java/th/lingotown/adventure/TownActivity.java"
 java -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 --lib "$sdk" --min-api 26 --output "$tmp/dex" "$tmp"/classes/th/lingotown/adventure/*.class
-sed 's/<manifest /<manifest package="th.lingotown.adventure" /' "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
+# Test builds set APP_ID=th.lingotown.adventure.trial so they install beside the store app.
+app=${APP_ID:-th.lingotown.adventure}
+label=${APP_LABEL:-Lingo Town}
+sed -e "s|<manifest |<manifest package=\"$app\" |" -e "s|android:label=\"Lingo Town\"|android:label=\"$label\"|" "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 "$tools/aapt2" compile --dir "$src/res" -o "$tmp/res.zip"
-"$tools/aapt2" link -I "$sdk" --manifest "$tmp/AndroidManifest.xml" -A build/trails --min-sdk-version 26 --target-sdk-version 36 --version-code 10 --version-name 0.17.0 -o "$tmp/base.apk" "$tmp/res.zip"
+"$tools/aapt2" link -I "$sdk" --manifest "$tmp/AndroidManifest.xml" -A build/trails --min-sdk-version 26 --target-sdk-version 36 --version-code 11 --version-name 0.17.1 -o "$tmp/base.apk" "$tmp/res.zip"
 python3 - "$tmp" <<'PY'
 from zipfile import ZipFile
 from pathlib import Path

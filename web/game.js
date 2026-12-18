@@ -368,13 +368,14 @@ function dictation(v){
  if(run.k===2)run.usedAlt=true
  pass(3)
 }
+// The app asks the same consent as the browser before it may use an online recognizer.
+function micConsent(examMode){
+ halt()
+ const box=$('#warning')
+ box.innerHTML=(window.TownVoice?'เครื่องนี้ไม่มีตัวรู้จำเสียงภาษาอังกฤษแบบออฟไลน์ บริการรู้จำเสียงของเครื่องอาจส่งเสียงไปประมวลผลออนไลน์':'เบราว์เซอร์อาจส่งเสียงไปประมวลผลออนไลน์เพื่อแปลงเสียงเป็นข้อความ')+' คุณพิมพ์แทนได้เสมอ <button class="sm" onclick="micSeen=true;record('+examMode+')">ยินยอมและเริ่มพูด</button>'
+}
 function record(examMode){
- if(!window.TownVoice&&!micSeen){
-  halt()
-  const box=$('#warning')
-  box.innerHTML='เบราว์เซอร์อาจส่งเสียงไปประมวลผลออนไลน์เพื่อแปลงเสียงเป็นข้อความ คุณพิมพ์แทนได้เสมอ <button class="sm" onclick="micSeen=true;record('+examMode+')">ยินยอมและเริ่มพูด</button>'
-  return
- }
+ if(!window.TownVoice&&!micSeen)return micConsent(examMode)
  let Speech=recognizer()
  halt()
  const problem=()=>wrong(examMode?'รับเสียงไม่ได้ ลองตรวจสิทธิ์ไมค์และภาษาอังกฤษ หรือใช้แบบฝึกทดแทน':'รับเสียงไม่ได้ ลองตรวจสิทธิ์ไมค์และภาษาอังกฤษ หรือพิมพ์ตอบแทนได้',false)
@@ -397,6 +398,7 @@ function record(examMode){
  }
  rec.onerror=()=>{if(id===token){got=true;problem()}}
  rec.onend=()=>{if(id===token&&!got)problem()}
+ rec.onconsent=()=>{if(id===token){got=true;micConsent(examMode)}}
  rec.start()
  }catch{problem()}
 }
@@ -2072,17 +2074,19 @@ function readLetter(i){
  show(44,'จาก '+places[i][2],'<div class="title">'+pic(i+4,'wordart')+'</div>'+bubble(...letters[i])+(first?'<div class="center">ได้รับของขวัญ '+currency('+20')+'</div>':'')+'<button class="primary" onclick="mailbox()">กลับกล่องจดหมาย</button>')
  if(s.auto)play()
 }
-function voicePrivacy(){return window.TownVoice?'แอปใช้ไมค์เมื่อแตะพูดและอนุญาตเท่านั้น รู้จำเสียงบนเครื่องที่รองรับและไม่บันทึกเสียง':'การรู้จำเสียงอาจใช้บริการออนไลน์ของเบราว์เซอร์'}
+function voicePrivacy(){return window.TownVoice?'แอปใช้ไมค์เมื่อแตะพูดและอนุญาตเท่านั้น รู้จำเสียงบนเครื่องเมื่อรองรับและไม่บันทึกเสียง ถ้าเครื่องไม่มีตัวรู้จำแบบออฟไลน์ เกมจะถามก่อนใช้บริการของเครื่องที่อาจประมวลผลออนไลน์':'การรู้จำเสียงอาจใช้บริการออนไลน์ของเบราว์เซอร์'}
 function recognizer(){
  if(!window.TownVoice)return window.SpeechRecognition||window.webkitSpeechRecognition
  return class{
-  start(){this.n=++requestId;window.TownVoice.listen(this.n)}
+  start(){this.n=++requestId;window.TownVoice.listen(this.n,micSeen)}
   abort(){window.TownVoice.stopListening()}
  }
 }
 let requestId=0
-function voiceReply(id,list){
+// online=true: no offline recognizer, the app needs consent for the device's online one.
+function voiceReply(id,list,online){
  if(!rec||rec.n!==id)return
+ if(online&&!micSeen){rec.onconsent?.();return}
  if(!list.length){rec.onerror?.();return}
  rec.onresult?.({results:[list.map(transcript=>({transcript}))]})
 }
@@ -2324,12 +2328,23 @@ function dailySurprise(){
 function dailyBackup(){
  show(15,'สำรองข้อมูลเกม',`
  <p>เซฟรวมความคืบหน้าและของสะสมในเครื่องนี้</p>
- <button class="primary" onclick="dailyExport()">ดาวน์โหลดไฟล์เซฟ</button>
- <label class="card">เลือกไฟล์เซฟเพื่อกู้คืน <input type="file" accept=".json,application/json" onchange="dailyReadSave(this.files[0])"></label>
+ ${window.TownSave?`<button class="primary" onclick="dailyExport()">บันทึกไฟล์เซฟ</button>
+ <button class="card" onclick="dailyOpenSave()">เลือกไฟล์เซฟเพื่อกู้คืน</button>`:`<button class="primary" onclick="dailyExport()">ดาวน์โหลดไฟล์เซฟ</button>
+ <label class="card">เลือกไฟล์เซฟเพื่อกู้คืน <input type="file" accept=".json,application/json" onchange="dailyReadSave(this.files[0])"></label>`}
  <p id="saveStatus" role="status"></p><button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
 }
+// Android WebView has no downloads or file inputs, so the app saves and opens files natively.
+function saveNote(text){const status=$('#saveStatus');if(status)status.textContent=text}
+function dailyOpenSave(){saveNote('เลือกไฟล์เซฟ…');window.TownSave.openSave()}
+function nativeSaveDone(state){saveNote({saved:'บันทึกไฟล์เซฟแล้ว เก็บไฟล์นี้ไว้กู้คืนภายหลังได้',cancel:'',error:'บันทึกไฟล์ไม่ได้ ลองเลือกที่เก็บอื่น'}[state]??'')}
+function nativeSaveText(text,state){
+ if(typeof text==='string')return dailyReadSave(new File([text],'save.json',{type:'application/json'}))
+ saveNote(state==='cancel'?'':'เปิดไฟล์นี้ไม่ได้ กรุณาเลือกไฟล์สำรองของ Magic Lingo Town')
+}
 function dailyExport(){
- const blob=new Blob([JSON.stringify({game:'Magic Lingo Town',progress:s})],{type:'application/json'})
+ const text=JSON.stringify({game:'Magic Lingo Town',progress:s})
+ if(window.TownSave){saveNote('เลือกที่เก็บไฟล์เซฟ…');window.TownSave.exportSave(text);return}
+ const blob=new Blob([text],{type:'application/json'})
  const url=URL.createObjectURL(blob)
  const link=document.createElement('a')
  link.href=url
@@ -3283,7 +3298,7 @@ else if(new URLSearchParams(location.search).get('play')==='seasons')seasonCalen
 
 let micSeen=false
 function safetyInfo(){
- show(15,'ข้อมูลส่วนตัวในเกม','<h3>Lingo Town Adventure · 0.17.0</h3><p>ใช้ชื่อเล่นสมมติได้ เกมบันทึกชื่อเล่น คะแนน การตั้งค่า และของสะสมไว้ในอุปกรณ์นี้ ข้อความตอบจะตรวจจากบทที่กำหนดในเครื่อง ไม่มีแชทกับบุคคลอื่น</p><p>'+voicePrivacy()+' เกมไม่เก็บไฟล์เสียง หากไม่ต้องการใช้ไมค์ ให้พิมพ์หรือเลือกแบบฝึกทดแทนได้</p><p>ไม่มีบัญชีผู้เล่น ระบบโฆษณา หรือการซื้อด้วยเงินจริง เลือก ตั้งค่า → เริ่มเกมใหม่ เพื่อล้างข้อมูลในเกมรุ่นนี้ เซฟของรุ่นอื่นจะแยกกัน</p><button class="soft" onclick="settings()">กลับไปตั้งค่า</button>')
+ show(15,'ข้อมูลส่วนตัวในเกม','<h3>Lingo Town Adventure · 0.17.1</h3><p>ใช้ชื่อเล่นสมมติได้ เกมบันทึกชื่อเล่น คะแนน การตั้งค่า และของสะสมไว้ในอุปกรณ์นี้ ข้อความตอบจะตรวจจากบทที่กำหนดในเครื่อง ไม่มีแชทกับบุคคลอื่น</p><p>'+voicePrivacy()+' เกมไม่เก็บไฟล์เสียง หากไม่ต้องการใช้ไมค์ ให้พิมพ์หรือเลือกแบบฝึกทดแทนได้</p><p>ไม่มีบัญชีผู้เล่น ระบบโฆษณา หรือการซื้อด้วยเงินจริง เลือก ตั้งค่า → เริ่มเกมใหม่ เพื่อล้างข้อมูลในเกมรุ่นนี้ เซฟของรุ่นอื่นจะแยกกัน</p><button class="soft" onclick="settings()">กลับไปตั้งค่า</button>')
 }
 
 
