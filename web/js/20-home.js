@@ -46,32 +46,32 @@ const cottageWords=[
 ]
 
 let indoors=null
-const buildPrices=[180,330]
 function home(size=s.house,room=0){
  if(indoors)return enterHouse(size,room)
  if(region)map()
  walkTo(12,()=>enterHouse(size,room))
 }
 function housePlans(){
- const h=s.house,price=buildPrices[h]
+ const h=s.house,build=priceOf('build',h),price=build?.coins
  const list=cottageNames.map((label,i)=>`<button class="card row plan ${i===h?'equipped':''}" onclick="home(${i},${i})">
  ${pic(i+17,'friend')}<div><b>${label}</b><small>${['ห้องนั่งเล่นและมุมครัว','เพิ่มห้องนอนชั้นบน','เพิ่มเรือนกระจกดอกไม้'][i]}</small></div>
  <span>${i===h?'บ้านฉัน':'ลองเดินชม'} ${ico('next')}</span></button>`).join('')
  show(12,'บ้าน 3 ขนาด',`<p>ลองเดินชมได้ฟรีทุกหลัง บ้านของคุณได้โบนัสภารกิจละ ${5*h} เหรียญ</p>${list}
  <button class="soft" onclick="openDecor()">ตกแต่งบ้าน</button>
- ${price?`<button class="soft" onclick="homeSavings()">เงินออม ${currency(jobState().savings)}</button><button class="primary enlarge" onclick="confirmBuild(${h})">${h?'เพิ่มเรือนกระจก':'ต่อเติมชั้นสอง'} ${currency(price)}</button>`:'<div class="chip">ขยายบ้านครบแล้ว</div>'}`,currency())
+ ${price?`<button class="soft" onclick="homeSavings()">เงินออม ${currency(jobState().savings)}</button><button class="primary enlarge ${hasLevel(build.lv)?'':'lockedBtn'}" onclick="confirmBuild(${h})">${h?'เพิ่มเรือนกระจก':'ต่อเติมชั้นสอง'} ${hasLevel(build.lv)?currency(price):lockTag(build.lv)}</button>`:'<div class="chip">ขยายบ้านครบแล้ว</div>'}`,currency())
 }
 function confirmBuild(h){
- const price=buildPrices[h]
+ const build=priceOf('build',h),price=build?.coins
  if(!price||h!==s.house)return
+ if(!hasLevel(build.lv))return msg(lockText(build.lv))
  if(homeBalance()<price)return msg('เก็บเพิ่มอีก '+(price-homeBalance())+' เหรียญ')
  show(12,'ยืนยันการขยายบ้าน',`<div class="title">${pic(18+h,'tryon')}<h3>${cottageNames[h+1]}</h3></div>
  <p>ใช้ ${price} เหรียญ เพื่อเพิ่ม${cottageRooms[h+1]} หลังต่อเติมจะเหลือรวม ${homeBalance()-price} เหรียญ และได้โบนัสภารกิจละ ${5*(h+1)} เหรียญ</p>
  <button class="primary" onclick="expandHome(${h})">ยืนยัน ${currency(price)}</button><button class="soft" onclick="housePlans()">ยกเลิก</button>`,currency())
 }
 function expandHome(h){
- const price=buildPrices[h]
- if(h!==s.house||!price||homeBalance()<price)return
+ const build=priceOf('build',h),price=build?.coins
+ if(h!==s.house||!price||!hasLevel(build.lv)||homeBalance()<price)return
  payForHome(price);s.house++;save();ring();home(s.house,s.house)
 }
 function clearHouse(){
@@ -141,7 +141,6 @@ function positionHouse(){
  a.hero.style.transform='translate(-50%,-100%) scale('+a.dx*(.74+.0035*a.y)+','+(.74+.0035*a.y)+')'
  if(a.pal){put(a.pal,[a.petX,a.petY]);a.pal.style.zIndex=Math.round(a.petY*10)}
 }
-function stride(dir){indoorWalk(indoors.x+dir*20,indoors.y)}
 function inBounds(x,y,r){
  x=Math.max(11,Math.min(89,x))
  let minY=r===1?(x<29?65:56):r===0&&x>43&&x<58?55:61
@@ -210,14 +209,15 @@ function visitObject(i){
 function homeWord(id){
  const [x,y,en,th,line,thai]=cottageWords[Math.floor(id/3)][id%3]
  const first=!s.homeBook.includes(id)
+ let gain=0
  if(first){
-  s.homeBook.push(id);s.coins+=5;save()
+  s.homeBook.push(id);s.coins+=5;gain=grantXp('home:'+id,xpRules.word);save()
   $('.homeWords span').textContent=s.homeBook.length+' / 9'
   if(indoors.room===Math.floor(id/3))document.querySelectorAll('.homeStar')[id%3].classList.add('found')
  }
  show(31,first?'พบคำศัพท์ในบ้าน':'ทบทวนคำศัพท์',`<div class="title"><h2 lang="en">${en}</h2>
  <button class="link" onclick="play('${en}')">${ico('play')} ฟังคำศัพท์</button> <button class="link" onclick="this.textContent='${th}'">ดูความหมาย</button></div>
- ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>`,first?currency('+5'):currency())
+ ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>`,first?currency('+5')+xpChip(gain):currency())
  if(s.auto)play()
 }
 function roomBook(){

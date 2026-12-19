@@ -80,6 +80,17 @@ function dailyValidateBackup(progress){
   if(result.palLog.egg>0&&!log.grove)invalid()
   if((result.palLog.egg===3)!==result.pets.includes(3))invalid()
  }
+ if(progress.growth){
+  // XP and what was already rewarded. A file without it restores with the default: Lv1, nothing rewarded.
+  const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
+  if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
+  const xp=integer(data.xp,0,10000000)
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3])$/,n=>n===1?1:invalid())
+  if(Object.keys(got).length>200)invalid()
+  const by=record(data.today.by,/^(replay|miniAgain|care|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:integer(data.today.day,0,day),by},
+   open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
+ }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
  if(progress.decor){
   const data=progress.decor
@@ -157,7 +168,7 @@ async function dailyReadSave(file){
   const imported=dailyValidateBackup(data.progress)
   if($('#saveStatus')!==status)return
   dailyPendingSave=imported
-  show(15,'กู้คืนเซฟนี้ไหม',`<p>${safe(imported.name)} · Lv. ${imported.lv+1} · ${imported.coins} เหรียญ · ${imported.stars} ดาว</p>
+  show(15,'กู้คืนเซฟนี้ไหม',`<p>${safe(imported.name)} · Lv. ${levelAt(imported.growth.xp)} · บทเรียนขั้น ${imported.lv+1} · ${imported.coins} เหรียญ · ${imported.stars} ดาว</p>
   <p>เมื่อยืนยัน เซฟนี้จะใช้แทนความคืบหน้าปัจจุบันในเครื่อง</p><button class="primary" onclick="dailyRestore()">ยืนยันกู้คืน</button>
   <button class="soft" onclick="dailyBackup()">ยกเลิก</button>`)
  }catch{

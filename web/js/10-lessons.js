@@ -158,13 +158,18 @@ function finish(){
  let best=cleared(i,d),score=Math.max(1,3-errors),bonus=Math.max(0,score-best),pay=(best?15:i===3?85:45)+score*5+5*s.house
  s.coins+=pay;s.stars+=bonus;s.done[d+'-'+i]=Math.max(best,score)
  if(i===3){if(usedAlt&&!best)s.alt.push(d);if(!usedAlt)s.alt=s.alt.filter(x=>x!==d)}
- let up=!best&&i===3&&d<2
+ let up=!best&&i===3&&d<2,gain=0
  if(!best)s.xp+=25
  if(up){s.lv++;s.xp=0}
+ if(!best)gain+=grantXp('lesson:'+d+'-'+i,i===3?xpRules.exam:xpRules.lesson)
+ else{
+  gain+=grantXp('replay',xpRules.replay,xpRules.replayCap)
+  for(let n=best+1;n<=score;n++)gain+=grantXp('star:'+d+'-'+i+'-'+n,xpRules.star)
+ }
  save();map();ring()
  let end=i===3&&d===2, n=next()
- stage('<div class="center crown">'+[1,2,3].map(j=>pic(13,j>score?'dim':'')).join('')+'</div><h2 class="title">'+(up?'ปลดล็อก Lv. '+(s.lv+1)+' แล้ว!':end?'ผ่านครบทั้ง 3 ระดับแล้ว!':i===3?'สอบผ่านแล้ว!':'ภารกิจสำเร็จ!')+'</h2>'+
- bubble(bye[i],byeTH[i])+'<div class="center">'+currency('+'+pay)+currency('+'+bonus,13)+(best?'':'<span class="chip">+25 XP</span>')+'</div>'+
+ stage('<div class="center crown">'+[1,2,3].map(j=>pic(13,j>score?'dim':'')).join('')+'</div><h2 class="title">'+(up?'ปลดล็อกบทเรียนขั้น '+(s.lv+1)+' แล้ว!':end?'ผ่านครบทั้ง 3 ระดับแล้ว!':i===3?'สอบผ่านแล้ว!':'ภารกิจสำเร็จ!')+'</h2>'+
+ bubble(bye[i],byeTH[i])+'<div class="center">'+currency('+'+pay)+currency('+'+bonus,13)+xpChip(gain)+(best?'':'<span class="chip">ขั้นนี้ +25%</span>')+'</div>'+
  '<small class="title">'+(usedAlt?'ใช้แบบฝึกทดแทนการพูด • ':'')+(best?'เล่นซ้ำจะได้รับดาวเฉพาะส่วนที่ดีขึ้น':'+1 หัวใจจาก '+places[i][2])+'</small><button class="primary" onclick="closePanel()">กลับแผนที่</button>'+(n!=null?'<button class="soft" onclick="go('+n+')">ไปต่อที่ '+places[n][0]+' '+ico('next')+'</button>':'<button class="soft" onclick="quests()">กลับไปเก็บดาว</button>'),'✓')
  if(s.auto)play()
 }

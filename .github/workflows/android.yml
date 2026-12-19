@@ -38,8 +38,10 @@ jobs:
           python pack.py
           python -m http.server 8000 --bind 127.0.0.1 --directory build > /dev/null 2>&1 &
           sleep 1
-          python tests/split_check.py --baseline
+          python tests/split_check.py
           python tests/smoke.py
+          python tests/dedupe.py
+          python tests/levels.py
           python tests/seasons.py
           python tests/app_bridge.py
 
@@ -82,7 +84,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LingoTown-trial-0.17.1-run${{ github.run_number }}
+          name: LingoTown-trial-0.18.0-run${{ github.run_number }}
           path: build/LingoTown-trial.apk
           retention-days: 30
           compression-level: 0
@@ -90,7 +92,7 @@ jobs:
       - name: Summary
         run: |
           {
-            echo "## Lingo Town ทดสอบ 0.17.1"
+            echo "## Lingo Town ทดสอบ 0.18.0"
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"

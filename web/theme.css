@@ -701,3 +701,10 @@ dialog.excursion{width:min(820px,95vw)}
 @media(max-aspect-ratio:9/10){.seasonCity{left:3.6%;right:auto;top:27%;bottom:auto;max-width:24%;font-size:clamp(9px,2.6vw,14px)}}
 @media(max-height:480px) and (orientation:landscape){.seasonCity{bottom:16%}}
 
+.lockTag{display:inline-flex;align-items:center;gap:4px;background:#ece3d8;color:#7a5a48;border-radius:3em;padding:.2em .6em;font-size:.82em;font-weight:900;white-space:nowrap}
+.lockedBtn{opacity:.57}
+.levelNote{margin:10px 14px 0;padding:9px 14px;border-radius:16px;background:linear-gradient(#fff6c9,#ffe9a0);border:2px solid #f0cd62;box-shadow:0 2px #e3bc4a;font-weight:800;display:grid;gap:4px;justify-items:start}
+.levelNote ul,.unlockList{margin:0;padding-left:1.2em;font-weight:600;font-size:.92em}
+details summary{font-weight:900;cursor:pointer}
+.dock .dockLock{position:absolute;top:.15em;right:.45em;width:1.7em;height:1.7em;display:grid;place-items:center;background:#fffcf1;border-radius:50%;box-shadow:0 1px 3px #9b552a66}
+.dock .dockLock img{height:1.15em;width:1.15em;filter:none}

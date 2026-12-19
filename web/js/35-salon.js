@@ -4,12 +4,11 @@ Object.assign(art,{"f0-0": "@@assets/webp/96f5ee1d907a6ec1.webp@@", "f0-1": "@@a
 const salonHair=['บ๊อบ','ลอนยาว','เปียคู่']
 const outfits=[0,1,2,3,100,101,102,103,104,105]
 const labels=['แม่มดใบไม้','เบเรต์ชมพู','ชาวสวน','กระต่าย','แม่มดมิ้นต์','สตรอว์เบอร์รี','ดาราราตรี','ทานตะวัน','บาริสต้าเดซี่','นักสำรวจฟ้าใส']
-const prices=[0,90,150,240,0,85,165,115,55,75]
 const ornaments=[
- {name:'ไม่ใส่',price:0},
- {name:'โบชมพู',price:18},
- {name:'เข็มกลัดดาว',price:24},
- {name:'กิ๊บเดซี่',price:32}
+ {name:'ไม่ใส่'},
+ {name:'โบชมพู'},
+ {name:'เข็มกลัดดาว'},
+ {name:'กิ๊บเดซี่'}
 ]
 const stylePrompts=[
  {name:'เช้าที่คาเฟ่',help:'ใส่ชุดบาริสต้าเดซี่หรือสตรอว์เบอร์รี คู่กับโบชมพูหรือเข็มกลัดดาว',dresses:[104,101],accessories:[1,2]},
@@ -99,7 +98,18 @@ function paintSmallAccessory(context,icon,pose,ornament){
 }
 
 let trial,salonTab='clothes',ownedOnly=false
+// Hair already on the player, or in a saved favourite look, is not charged again.
+const hairOwned=(h,t)=>h===s.hair&&t===s.tone||wardrobe().favorites.some(f=>f&&f.id>=100&&f.h===h&&f.t===t)
+const needsHair=({id,h,t})=>id>=100&&!hairOwned(h,t)
+// Coins and level for the look being tried on. Things the player already has are free at any level.
+function lookNeeds(look){
+ const buyDress=!s.own.includes(look.id),buyOrnament=!wardrobe().items.includes(look.a),restyle=needsHair(look)
+ const dress=priceOf('outfit',outfits.indexOf(look.id)),ornament=priceOf('ornament',look.a),hair=priceOf('hair')
+ return {coins:(buyDress?dress.coins:0)+(buyOrnament?ornament.coins:0)+(restyle?hair.coins:0),
+  lv:Math.max(1,buyDress?dress.lv:1,buyOrnament?ornament.lv:1,restyle?hair.lv:1)}
+}
 function closet(){
+ if(!closetOpen())return lockNotice(11,'ร้านเสริมสวยมะลิ',gates.closet)
  trial=wornLook()
  salonTab='clothes'
  ownedOnly=false
@@ -111,8 +121,7 @@ function styleTab(tab){
 }
 function fitting(){
  const {id,h,t,a}=trial,index=outfits.indexOf(id),data=wardrobe()
- const dressCost=s.own.includes(id)?0:prices[index],ornamentCost=data.items.includes(a)?0:ornaments[a].price
- const total=dressCost+ornamentCost
+ const need=lookNeeds(trial),total=need.coins,locked=need.lv>playerLevel()
  const tabs=[['clothes','เสื้อผ้า'],['hair','ทำผม'],['extras','เครื่องประดับ'],['favorites','ลุคโปรด']]
  const tabBar=tabs.map(([key,label])=>`<button class="${salonTab===key?'primary':'soft'}" aria-pressed="${salonTab===key}" onclick="styleTab('${key}')">${label}</button>`).join('')
  show(11,'ร้านเสริมสวยมะลิ',`
@@ -121,8 +130,8 @@ function fitting(){
   <div class="salonDetails">
    <strong>${id>=100?salonHair[h]+' · '+dyeNames[t]:'ทรงเดิมประจำชุด'}</strong>
    <small>${ornaments[a].name}</small>
-   <button class="primary" onclick="buyLook()" ${total>s.coins?'disabled':''}>${total?'ซื้อและใส่ '+currency(total):'ใส่ลุคนี้'}</button>
-   ${total>s.coins?`<small>ขาดอีก ${total-s.coins} เหรียญ</small>`:''}
+   <button class="primary ${locked?'lockedBtn':''}" onclick="buyLook()" ${!locked&&total>s.coins?'disabled':''}>${total?'ซื้อและใส่ '+currency(total):'ใส่ลุคนี้'}</button>
+   ${locked?`<small>${lockText(need.lv)}</small>`:total>s.coins?`<small>ขาดอีก ${total-s.coins} เหรียญ</small>`:''}
   </div>
  </div>
  <nav class="salonTabs" aria-label="เลือกหมวด">${tabBar}</nav>
@@ -133,10 +142,10 @@ function salonClothes(){
  const items=[4,5,6,7,8,9,0,1,2,3].filter(i=>!ownedOnly||s.own.includes(outfits[i]))
  return `<div class="spread"><strong>ตู้เสื้อผ้า</strong><button class="soft" aria-pressed="${ownedOnly}" onclick="ownedOnly=!ownedOnly;fitting()">${ownedOnly?'ดูทุกชุด':'เฉพาะชุดที่มี'}</button></div>
  <div class="looks salonGrid">${items.map(i=>{
-  const id=outfits[i],owned=s.own.includes(id)
+  const id=outfits[i],owned=s.own.includes(id),price=priceOf('outfit',i)
   return `<button class="card ${trial.id===id?'equipped':''}" aria-pressed="${trial.id===id}" onclick="styleChange('id',${id})">
    ${id>=100?styled(id,trial.h,trial.t):pic(id)}
-   <b>${labels[i]}</b><small>${s.wear===id?'ใส่อยู่':owned?'มีแล้ว':prices[i]?currency(prices[i]):'ฟรี'}</small></button>`
+   <b>${labels[i]}</b><small>${s.wear===id?'ใส่อยู่':owned?'มีแล้ว':!hasLevel(price.lv)?lockTag(price.lv):price.coins?currency(price.coins):'ฟรี'}</small></button>`
  }).join('')}</div>`
 }
 function salonHairControls(){
@@ -144,14 +153,15 @@ function salonHairControls(){
  <div class="hair">${salonHair.map((label,index)=>`<button class="${trial.id>=100&&trial.h===index?'primary':'soft'}" aria-pressed="${trial.id>=100&&trial.h===index}" onclick="styleChange('h',${index})">${styled(trial.id>=100?trial.id:100,index,trial.t)}<span>${label}</span></button>`).join('')}</div>
  <b>สีผม · ${trial.id>=100?dyeNames[trial.t]:'ดั้งเดิม'}</b>
  <div class="paints">${dyeColors.map((color,index)=>`<button style="background:${color}" aria-label="${dyeNames[index]}" aria-pressed="${trial.id>=100&&trial.t===index}" onclick="styleChange('t',${index})"></button>`).join('')}</div>
+ <small>${hasLevel(gates.hair)?'เปลี่ยนทรงหรือสีครั้งละ '+currency(priceOf('hair').coins)+' · ลองดูได้ฟรี':lockTag(gates.hair)+' ลองดูได้ฟรี แต่ต้องปลดล็อกก่อนจึงจะทำผมได้'}</small>
  ${trial.id<100?'<small>ลองทรงผมกับชุดแม่มดมิ้นต์ฟรีได้</small>':''}</div>`
 }
 function salonJewelry(){
  return `<div class="looks salonGrid salonJewelry">${ornaments.map((item,index)=>`<button class="card ${trial.a===index?'equipped':''}" aria-pressed="${trial.a===index}" onclick="styleChange('a',${index})">
- ${index?pic('orn'+index):'<span class="emptyOrnament">—</span>'}<b>${item.name}</b><small>${wardrobe().items.includes(index)?(wardrobe().ornament===index?'ใส่อยู่':'มีแล้ว'):currency(item.price)}</small></button>`).join('')}</div>`
+ ${index?pic('orn'+index):'<span class="emptyOrnament">—</span>'}<b>${item.name}</b><small>${wardrobe().items.includes(index)?(wardrobe().ornament===index?'ใส่อยู่':'มีแล้ว'):hasLevel(priceOf('ornament',index).lv)?currency(priceOf('ornament',index).coins):lockTag(priceOf('ornament',index).lv)}</small></button>`).join('')}</div>`
 }
 function salonFavorites(){
- const canSave=s.own.includes(trial.id)&&wardrobe().items.includes(trial.a)
+ const canSave=s.own.includes(trial.id)&&wardrobe().items.includes(trial.a)&&!needsHair(trial)
  return `<div class="salonFavorites">${wardrobe().favorites.map((look,index)=>`<div class="card row">
  ${look?lookPicture(look,'friend'):pic(11,'friend')}<div><strong>ลุค ${index+1}</strong><br><small>${look?labels[outfits.indexOf(look.id)]:'ว่าง'}</small></div>
  <div class="salonSlots">${look?`<button class="soft" onclick="loadFavorite(${index})">ลองใส่</button>`:''}
@@ -159,7 +169,7 @@ function salonFavorites(){
  ${canSave?'':'<small>ซื้อชิ้นที่กำลังลองก่อนเก็บลุค</small>'}`
 }
 function saveFavorite(index){
- if(!s.own.includes(trial.id)||!wardrobe().items.includes(trial.a))return
+ if(!s.own.includes(trial.id)||!wardrobe().items.includes(trial.a)||needsHair(trial))return
  wardrobe().favorites[index]={...trial}
  save()
  fitting()
@@ -179,16 +189,14 @@ function styleChange(key,value){
  panel.scrollTop=top
 }
 function buyLook(){
- const {id,h,t,a}=trial,data=wardrobe()
- const dressCost=s.own.includes(id)?0:prices[outfits.indexOf(id)]
- const ornamentCost=data.items.includes(a)?0:ornaments[a].price
- const total=dressCost+ornamentCost
+ const {id,h,t,a}=trial,data=wardrobe(),need=lookNeeds(trial),total=need.coins
+ if(need.lv>playerLevel())return msg(lockText(need.lv))
  if(total>s.coins)return msg('เก็บเพิ่มอีก '+(total-s.coins)+' เหรียญ')
  s.coins-=total
  if(!s.own.includes(id))s.own.push(id)
  if(!data.items.includes(a))data.items.push(a)
  data.ornament=a
- Object.assign(s,{wear:id,hair:h,tone:t})
+ Object.assign(s,{wear:id,hair:id>=100?h:s.hair,tone:id>=100?t:s.tone})
  save();ring();closePanel()
  if(region)region.hero.innerHTML=worn()
  else if(indoors)indoors.hero.innerHTML=worn()

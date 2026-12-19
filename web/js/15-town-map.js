@@ -21,7 +21,7 @@ const pending=j=>unlocked(j)&&!s.pets.includes(j)
 const xyTrail=v=>portrait.matches?v.slice(2):v.slice(0,2)
 const pinStyle=([x,y,mx,my])=>'--x:'+x+'%;--y:'+y+'%;--mx:'+mx+'%;--my:'+my+'%'
 function dockHTML(){
- return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+((i===2&&pets.some((_,j)=>pending(j))||i===1&&next()!=null)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
+ return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+(i===4&&!closetOpen()?'<span class="dockLock" role="img" aria-label="ปลดล็อกที่ Lv '+gates.closet+'">'+pic(32)+'</span>':'')+((i===2&&pets.some((_,j)=>pending(j))||i===1&&next()!=null)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
 }
 let frame,mode=false,heroPos,petPos,dest=-1
 function put(el,p){if(!el)return;el.style.left=p[0]+'%';el.style.top=p[1]+'%'}
@@ -157,13 +157,6 @@ function setPal(j){if(j>=0&&!s.pets.includes(j))return;s.pal=j;save();closePanel
 let puzzle
 function options(list,showNames){
  return '<div class="trailchoice">'+mix(list).map(j=>'<button class="card" aria-label="'+words[j][0]+'" onclick="solve('+j+')">'+pic(wordArt(j))+(showNames?'<b>'+words[j][0]+'</b>':'')+'</button>').join('')+'</div>'
-}
-function meet(j){
- if(!pending(j))return
- let p=pets[j],choices=[...p[3],mix([0,1,2,3,4,5].filter(x=>!p[3].includes(x)))[0]]
- puzzle={pet:j,right:p[6]}
- show(34,'ภารกิจลับ','<div class="title">'+pic(40+j,'wordart')+'<h3>'+p[2]+'</h3></div>'+bubble(p[4],p[5])+'<small>เลือกสิ่งที่เพื่อนกำลังตามหา</small>'+options(choices,rank()<2)+warning)
- if(s.auto)play()
 }
 function review(){
  let j=mix(s.missed.filter(k=>s.book.includes(k)))[0]??mix(s.book)[0],a=[j,...mix(s.book.filter(v=>v!==j)).slice(0,2)]
