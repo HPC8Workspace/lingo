@@ -219,6 +219,7 @@ function toggleFieldTime(){
  s.night=!s.night;dailySyncNight();save()
  document.body.classList.toggle('night',s.night)
  if(region)refreshRegion()
+ if(s.night)nightHint()
 }
 function fieldOverview(){
  if(region.grove){groveOverview();return}

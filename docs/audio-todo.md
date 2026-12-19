@@ -12,9 +12,9 @@
 
 | ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
 |---|---|---|---|
-| Good night! | ปุ่มยืนยันนอน | ผู้เล่น | ร่าง |
-| Good morning! It's a new day. | การ์ดเช้า | ผู้บรรยาย | ร่าง |
-| It's late. Go home and get some sleep. | คำใบ้กลางคืน | ผู้บรรยาย | ร่าง |
+| Good night! | ปุ่มยืนยันนอน (ป้ายสองภาษา "Good night! · นอนเลย") และชื่อฉากนอน | ผู้เล่น | ในโค้ด |
+| Good morning! It's a new day. | การ์ดเช้า (`morningCard()` ใน 52-sleep.js) | ผู้บรรยาย | ในโค้ด |
+| It's late. Go home and get some sleep. | คำใบ้กลางคืน (ข้อความแจ้งตอนเข้าสู่กลางคืนและกล่องในโทรศัพท์ `sleepLine` ใน 52-sleep.js) | ผู้บรรยาย | ในโค้ด |
 
 ## V0.20 ฟาร์ม (PR B)
 

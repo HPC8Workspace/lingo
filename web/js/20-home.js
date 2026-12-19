@@ -205,7 +205,7 @@ function changeRoom(i){
 function exitDoor(){indoorWalk(50,55,leaveHome)}
 function visitObject(i){
  const room=indoors.room
- indoorWalk(cottageWords[room][i][0],64,()=>homeWord(room*3+i))
+ indoorWalk(cottageWords[room][i][0],64,()=>isSleepSpot(room,i)?sleepAsk():homeWord(room*3+i))
 }
 function homeWord(id){
  const [x,y,en,th,line,thai]=cottageWords[Math.floor(id/3)][id%3]

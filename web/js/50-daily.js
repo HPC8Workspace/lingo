@@ -27,16 +27,17 @@ function dailyLabel(){
  const state=dailyState()
  return 'วันที่ '+state.day+' · '+dailyPeriods[state.period].join(' ')
 }
+// Morning and afternoon move the clock. The evening step is sleeping, which is the only thing that changes the day.
 function dailyAdvance(){
  const state=dailyState()
- if(state.period===2){state.day++;state.period=0}
- else state.period++
- s.night=state.period===2
- save()
- document.body.classList.toggle('night',s.night)
- if(region)refreshRegion()
- else if(!indoors)map()
- updatePhone()
+ if(state.period===2)sleepNight()
+ else{
+  state.period++
+  s.night=state.period===2
+  save()
+  sleepRefresh()
+  if(s.night)nightHint()
+ }
  townPhone()
 }
 function dailySyncNight(){
@@ -53,7 +54,8 @@ function updatePhone(){
 function townPhone(){
  const state=dailyState()
  show(44,'โทรศัพท์ชาวเมือง',`
- <div class="spread"><strong>${dailyLabel()}</strong><button class="soft" onclick="dailyAdvance()">${state.period===2?'เริ่มวันใหม่':'รอถึง'+dailyPeriods[state.period+1][1]}</button></div>
+ <div class="spread"><strong>${dailyLabel()}</strong>${state.period===2?'<button class="primary" onclick="phoneSleep()">กลับบ้านไปนอน</button>':'<button class="soft" onclick="dailyAdvance()">รอถึง'+dailyPeriods[state.period+1][1]+'</button>'}</div>
+ ${state.period===2?sleepNote():''}
  <div class="stack dailyCards">${dailyPeople.map((person,index)=>`<button class="card row" onclick="dailyContact(${index})">
  ${pic(person.icon,'friend')}<div><h3>${person.name}</h3><small>${places[dailyLocation(index)][1]} · ${state.quests[index]===state.day?'ช่วยแล้ววันนี้':'มีงานให้ช่วย'}</small></div><span class="chip">♥ ${state.friend[index]}</span></button>`).join('')}</div>
  <div class="grid"><button class="soft" onclick="jobsBoard()">งานพิเศษ</button><button class="soft" onclick="seasonCalendar()">ปฏิทินฤดูกาล</button><button class="soft" onclick="dailyStore()">ร้านของขวัญ</button><button class="soft" onclick="dailyMemories()">ความทรงจำ</button><button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${state.words.length}</button><button class="soft" onclick="social()">เพื่อนต่างเมือง</button></div>`)

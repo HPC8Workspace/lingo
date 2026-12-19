@@ -17,7 +17,7 @@ function jobsBoard(){
   ${pic(jobMarks[i],'friend')}<div><h3>${job.title}</h3><small>${places[i][1]} · ${jobLevel(i)}</small></div>
   ${jobPaid(i)?'<span class="chip">รับค่าจ้างแล้ว</span>':currency(jobWage(skilledAt(i)))}</button>`).join('')}</div>
  <div class="duos"><button class="soft" onclick="jobsLedger()">สมุดรายได้</button><button class="soft" onclick="homeSavings()">เงินออมต่อเติมบ้าน</button></div>
- ${completed===jobsData.length?'<button class="soft" onclick="townPhone()">เปิดโทรศัพท์เพื่อเริ่มวันใหม่</button>':''}`)
+ ${completed===jobsData.length?'<button class="soft" onclick="townPhone()">เปิดโทรศัพท์แล้วกลับบ้านไปนอน</button>':''}`)
 }
 function jobDetails(i){
  const job=jobsData[i],count=jobState().shifts[i],skilled=skilledAt(i),done=jobPaid(i)

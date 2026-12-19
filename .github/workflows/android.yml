@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     env:
       TOOLS_VERSION: 36.0.0
-      # pack.py writes this run number into the game, so Settings shows "0.19.0 (run N)".
+      # pack.py writes this run number into the game, so Settings shows "0.20.0-a (run N)".
       LINGO_RUN: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +51,7 @@ jobs:
           python tests/scale.py
           python tests/start.py
           python tests/music.py
+          python tests/sleep.py
 
       - name: Android SDK 36
         run: |
@@ -58,11 +59,40 @@ jobs:
           yes | "$manager" --licenses > /dev/null
           "$manager" --install "platforms;android-36" "build-tools;$TOOLS_VERSION" > /dev/null
 
+      # A build with the store package id must never contain the test panel. This build is thrown away.
+      - name: Check a store-id build has no test panel
+        env:
+          APP_ID: th.lingotown.adventure
+          LINGO_TRIAL: '1'
+        run: |
+          bash apk.sh
+          # grep -c reads everything, so unzip never gets a broken pipe under pipefail.
+          panel=$(unzip -p build/unsigned.apk assets/index.html | grep -c 'trialPanel' || true)
+          flag=$(unzip -p build/unsigned.apk assets/index.html | grep -c "const buildTrial='none'==='trial'" || true)
+          if [ "$panel" != 0 ] || [ "$flag" = 0 ]; then
+            echo "::error::A build with the store package id contains the test panel."
+            exit 1
+          fi
+          echo "store-id build has no test panel"
+          rm -f build/unsigned.apk
+
       - name: Build test APK
         env:
           APP_ID: th.lingotown.adventure.trial
           APP_LABEL: Lingo Town ทดสอบ
+          # apk.sh turns the test panel on for a package id ending in .trial and off for any other id.
+          LINGO_TRIAL: '1'
         run: bash apk.sh
+
+      - name: Check the test panel is in this test APK
+        run: |
+          panel=$(unzip -p build/unsigned.apk assets/index.html | grep -c 'function trialPanel' || true)
+          flag=$(unzip -p build/unsigned.apk assets/index.html | grep -c "const buildTrial='trial'==='trial'" || true)
+          if [ "$panel" = 0 ] || [ "$flag" = 0 ]; then
+            echo "::error::The test APK has no test panel."
+            exit 1
+          fi
+          echo "test APK contains the test panel"
 
       # With the secrets LINGO_KEYSTORE_B64 (base64 of a PKCS12 keystore with the key alias "trial") and
       # LINGO_KEYSTORE_PASSWORD (also the key password), every build has the same signature and installs over
@@ -114,7 +144,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LingoTown-trial-0.19.0-run${{ github.run_number }}
+          name: LingoTown-trial-0.20.0-a-run${{ github.run_number }}
           path: build/LingoTown-trial.apk
           retention-days: 30
           compression-level: 0
@@ -122,7 +152,7 @@ jobs:
       - name: Summary
         run: |
           {
-            echo "## Lingo Town ทดสอบ 0.19.0 (run ${{ github.run_number }})"
+            echo "## Lingo Town ทดสอบ 0.20.0-a (run ${{ github.run_number }})"
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"

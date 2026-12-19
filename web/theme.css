@@ -150,7 +150,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#41a681}
 .crown img{width:66px;height:66px}
 .crown img:nth-child(2){width:88px;height:88px;margin-top:-14px}
 .dim{filter:grayscale(1);opacity:.32}
-#toast{position:fixed;inset:auto 0 8%;margin:auto;background:#603f32;color:white;width:fit-content;max-width:88vw;padding:10px 20px;border-radius:20px;font-weight:700;box-shadow:0 3px 10px #36281855;z-index:50;pointer-events:none;border:none;text-align:center}
+#toast{white-space:pre-line;position:fixed;inset:auto 0 8%;margin:auto;background:#603f32;color:white;width:fit-content;max-width:88vw;padding:10px 20px;border-radius:20px;font-weight:700;box-shadow:0 3px 10px #36281855;z-index:50;pointer-events:none;border:none;text-align:center}
 .hearts img{width:24px}
 @media(max-width:550px),(max-height:660px){dialog{font-size:14px;border-radius:25px}.pad,.chat{padding:15px;gap:11px}.bar{padding:9px 13px;gap:6px}.bar>img{width:32px;height:32px}.stage{height:clamp(103px,21vh,168px)}.bar h2{font-size:1.28em}.card{padding:9px}.entry input{font-size:16px}.stageGuy b{bottom:-4px}.shelf .card{padding:7px 2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -749,3 +749,26 @@ img.guy{object-fit:contain}
 /* V0.19: the chibi NPCs (Mia, Ben, Lily, Mr Leo) have bigger heads than the player, so at the same height they look bigger.
    They are drawn 12% smaller, standing on the same spot. The romance guys are not touched. */
 .fieldHost img:not(.guy),.miniHost img:not(.guy),.stageGuy img:not(.fig):not(.guy){transform:scale(.88);transform-origin:50% 100%}
+/* Full-screen scene (52-sleep.js): the sleep scene now, reward scenes later. Dark and still by default, so reduced motion gets a plain dark screen. */
+.scene{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;display:grid;place-items:center;overflow:hidden;z-index:100;color:#fff;text-align:center;cursor:pointer;background:#0a0f2c var(--bg,none) center/cover}
+.scene::before{content:"";position:absolute;inset:0;background:#0a0f2ce6}
+.scene.celebrate{color:#603f32;background:#fff1d3}
+.scene.celebrate::before{background:linear-gradient(#fff6dcf2,#ffd9a0e6)}
+.sceneBody{position:relative;display:grid;gap:.6em;justify-items:center;padding:1em}
+.sceneBody h2{margin:0;font-size:2em}
+.sceneBody p{margin:0;opacity:.9}
+.sceneBody small{opacity:.7}
+.sceneIcon{width:min(34vw,160px);height:auto}
+.sceneMarks i{display:inline-block;font-style:normal;font-weight:800;font-size:1.6em;margin:0 .15em}
+@media(prefers-reduced-motion:reduce){.sceneBody{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.scene{animation:sceneShade var(--ms) ease-in-out both}
+.scene::before{animation:sceneDawn var(--ms) ease-in-out both}
+.scene .sceneIcon{animation:sceneRise var(--ms) ease-out both}
+.sceneMarks i{animation:sceneZ var(--ms) ease-in-out both}
+.sceneMarks i:nth-child(2){animation-delay:.25s}.sceneMarks i:nth-child(3){animation-delay:.5s}
+@keyframes sceneShade{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+@keyframes sceneDawn{0%,60%{background:#0a0f2ce6}100%{background:#f7d9a0e6}}
+@keyframes sceneRise{0%,12%{opacity:0;transform:translateY(46px)}45%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sceneZ{0%,20%{opacity:0;transform:translateY(10px)}50%{opacity:1;transform:translateY(-8px)}80%,100%{opacity:0;transform:translateY(-22px)}}
+}
