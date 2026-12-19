@@ -8,6 +8,9 @@ OLD_SAVE = """if(!localStorage.getItem('lingo-town-homes-v1'))localStorage.setIt
 {name:'Mali',coins:101,stars:5,auto:false,house:1,wear:100,own:[0,100],pets:[0],pal:0,care:[7,0,0,0],fieldBook:[0],
 decor:{owned:[0,2],rooms:[[{item:2,slot:1,flip:false}],[],[]]},
 jobs:{shifts:[1,0,0],lastDay:[1,0,0],savings:32,earned:35,history:[{day:1,shop:0,wage:28,tip:7}]}}))"""
+# A new save now meets the start screen (tests/start.py covers that). These tests need the game itself, so they start
+# from the smallest old save: it opens as Mali with the defaults a brand new game used to have.
+BLANK = """if(!localStorage.getItem('lingo-town-homes-v1'))localStorage.setItem('lingo-town-homes-v1','{"name":"Mali"}')"""
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -16,8 +19,7 @@ with sync_playwright() as pw:
     def open_page(seed=None, path=''):
         page = browser.new_page(viewport={'width': 390, 'height': 805}, has_touch=True, reduced_motion='reduce')
         page.on('pageerror', lambda err: errors.append(str(err)) or print(err))
-        if seed:
-            page.add_init_script(seed)
+        page.add_init_script(seed or BLANK)
         page.goto(url + path)
         page.wait_for_selector('#world')
         return page
@@ -122,7 +124,7 @@ with sync_playwright() as pw:
     p('buyLook()')
     assert p('[s.wear,s.coins]') == [100, 101]
     p('closet()')
-    p('styleChange("id",1)')
+    p('styleChange("id",106)')
     assert 'ปลดล็อกที่ Lv 3' in page.locator('.salonDetails').inner_text()
     p('buyLook()')
     assert p('[s.wear,s.own.join(),s.coins]') == [100, '0,100', 101]
@@ -256,6 +258,6 @@ with sync_playwright() as pw:
 
     # ---- 9. Version text.
     p('safetyInfo()')
-    assert '0.18.0' in dialog_text(page) and '0.17' not in dialog_text(page)
+    assert '0.19.0' in dialog_text(page) and '0.18.0' not in dialog_text(page)
     assert not errors, errors
 print('levels ok')

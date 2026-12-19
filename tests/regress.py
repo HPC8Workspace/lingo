@@ -3,6 +3,9 @@ out-of-town friend pages stay reachable from their own entry points, and the bea
 from playwright.sync_api import sync_playwright, expect
 import sys
 url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000/trails/'
+# A new save now meets the start screen (tests/start.py covers that). These tests need the game itself, so they start
+# from the smallest old save: it opens as Mali with the defaults a brand new game used to have.
+BLANK = """if(!localStorage.getItem('lingo-town-homes-v1'))localStorage.setItem('lingo-town-homes-v1','{"name":"Mali"}')"""
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -11,6 +14,7 @@ with sync_playwright() as pw:
     def open_page():
         page = browser.new_page(viewport={'width': 390, 'height': 805}, has_touch=True, reduced_motion='reduce')
         page.on('pageerror', lambda err: errors.append(str(err)) or print(err))
+        page.add_init_script(BLANK)
         page.goto(url)
         page.wait_for_selector('#world')
         return page

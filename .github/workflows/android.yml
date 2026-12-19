@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     env:
       TOOLS_VERSION: 36.0.0
+      # pack.py writes this run number into the game, so Settings shows "0.19.0 (run N)".
+      LINGO_RUN: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +47,10 @@ jobs:
           python tests/regress.py
           python tests/seasons.py
           python tests/app_bridge.py
+          python tests/hud.py
+          python tests/scale.py
+          python tests/start.py
+          python tests/music.py
 
       - name: Android SDK 36
         run: |
@@ -85,7 +91,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LingoTown-trial-0.18.0-run${{ github.run_number }}
+          name: LingoTown-trial-0.19.0-run${{ github.run_number }}
           path: build/LingoTown-trial.apk
           retention-days: 30
           compression-level: 0
@@ -93,7 +99,7 @@ jobs:
       - name: Summary
         run: |
           {
-            echo "## Lingo Town ทดสอบ 0.18.0"
+            echo "## Lingo Town ทดสอบ 0.19.0 (run ${{ github.run_number }})"
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"

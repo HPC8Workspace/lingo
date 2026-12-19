@@ -5,6 +5,9 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.*;
 import android.speech.*;
@@ -27,6 +30,9 @@ public final class TownActivity extends Activity {
     private int pending = -1;
     private boolean active, allowOnline, deviceFailed;
     private String outgoingSave;
+    private AudioManager sound;
+    private AudioFocusRequest focusRequest;
+    private boolean focusHeld;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable timeout = () -> reply(pending, null);
 
@@ -73,6 +79,8 @@ public final class TownActivity extends Activity {
         });
         game.addJavascriptInterface(new VoiceControl(),"TownVoice");
         game.addJavascriptInterface(new SaveControl(),"TownSave");
+        sound = (AudioManager)getSystemService(AUDIO_SERVICE);
+        game.addJavascriptInterface(new AudioControl(),"TownAudio");
         game.loadUrl("https://"+HOST+"/index.html");
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
     }
@@ -83,18 +91,48 @@ public final class TownActivity extends Activity {
         });
     }
     @Override public void onBackPressed(){back();}
-    @Override protected void onResume(){super.onResume();active=true;game.onResume();}
+    @Override protected void onResume(){
+        super.onResume();active=true;game.onResume();
+        game.evaluateJavascript("if(typeof appResume==='function')appResume()",null);
+    }
     @Override protected void onPause(){
         active=false;
         if(recognizer!=null)reply(pending,null);
-        game.evaluateJavascript("if(typeof audio!=='undefined')audio.pause()",null);
+        abandonFocus();
+        game.evaluateJavascript("if(typeof appPause==='function')appPause()",null);
         game.onPause();super.onPause();
     }
     @Override protected void onDestroy(){
         stop();
+        abandonFocus();
         game.removeJavascriptInterface("TownVoice");
         game.removeJavascriptInterface("TownSave");
+        game.removeJavascriptInterface("TownAudio");
         game.destroy();super.onDestroy();
+    }
+
+    // Audio. The game never keeps audio focus. Its music and its lesson voice (Web Audio) take none, so music from
+    // another app keeps playing. Only the microphone listening takes a short, transient focus (MAY_DUCK: the other
+    // app is lowered, not stopped), and it is always given back when listening ends, fails, or the app is paused.
+    private void takeFocus(){
+        if(sound==null || focusHeld)return;
+        AudioAttributes attributes=new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANT)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
+        focusRequest=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(attributes).setWillPauseWhenDucked(false)
+            .setOnAudioFocusChangeListener(change->{}).build();
+        focusHeld=sound.requestAudioFocus(focusRequest)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+    }
+    private void abandonFocus(){
+        if(sound!=null && focusRequest!=null)sound.abandonAudioFocusRequest(focusRequest);
+        focusRequest=null;focusHeld=false;
+    }
+    public final class AudioControl {
+        // True when another app is playing music right now. Asked once when the game starts and on every return.
+        @JavascriptInterface public boolean otherMusicActive(){
+            return sound!=null && sound.isMusicActive();
+        }
     }
 
     // Voice: the offline recognizer first. The device's standard recognizer may send audio online,
@@ -102,6 +140,7 @@ public final class TownActivity extends Activity {
     private void stop(){
         pending=-1;handler.removeCallbacks(timeout);
         if(recognizer!=null){SpeechRecognizer sr=recognizer;recognizer=null;sr.cancel();sr.destroy();}
+        abandonFocus();
     }
     private void reply(int id,ArrayList<String> phrases){
         if(id<0 || pending!=id)return;
@@ -177,6 +216,7 @@ public final class TownActivity extends Activity {
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"en-US")
                 .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true)
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,4);
+            takeFocus();
             handler.postDelayed(timeout,18000);recognizer.startListening(i);
         }catch(RuntimeException ex){
             if(device)fallback(id);

@@ -1,13 +1,27 @@
 const $=s=>document.querySelector(s),world=$('#world'),panel=$('#panel'),toast=$('#toast')
-const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img draggable="false" alt="" class="'+c+'" src="'+art[i]+'">'
+const isRomance=i=>typeof i==='string'&&/^(g\d|mina|hana|ruby|iris)$/.test(i)   // the eight slender romance characters (tools/npcs.py)
+const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img draggable="false" alt="" class="'+c+(isRomance(i)?' guy':'')+'" src="'+art[i]+'">'
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
-const fresh={name:'Mali',lv:0,coins:120,stars:0,own:[0],wear:0,house:0,done:{},auto:true,speed:1,mode:-1,ability:0,skills:[0,0,0,0],alt:[],xp:0,book:[],pets:[],pal:-1,where:0,met:[],practiced:[],stamps:[],night:false,care:[0,0,0,0],missed:[],gifts:[],homeBook:[],fieldBook:[],hair:0,tone:0,bonds:[0,0,0,0],dates:[],chats:[0,0,0,0],returned:[],bouquet:null,painting:[],artId:0,album:{},festivalBook:[],best:0,miniWins:[],lastBunch:null,growth:{xp:0,shown:1,got:{},today:{day:0,by:{}},open:[]}}
+const appVersion='0.19.0'
+// The build number of the GitHub Actions run that made this app. pack.py writes it in; a local build has none.
+const buildRun='@@run@@'
+const versionText=()=>appVersion+(buildRun?' (run '+buildRun+')':'')
+const fresh={name:'Mali',sex:'f',hat:true,music:{on:true,vol:35},lv:0,coins:120,stars:0,own:[0],wear:0,house:0,done:{},auto:true,speed:1,mode:-1,ability:0,skills:[0,0,0,0],alt:[],xp:0,book:[],pets:[],pal:-1,where:0,met:[],practiced:[],stamps:[],night:false,care:[0,0,0,0],missed:[],gifts:[],homeBook:[],fieldBook:[],hair:0,tone:0,bonds:[0,0,0,0],dates:[],chats:[0,0,0,0],returned:[],bouquet:null,painting:[],artId:0,album:{},festivalBook:[],best:0,miniWins:[],lastBunch:null,growth:{xp:0,shown:1,got:{},today:{day:0,by:{}},open:[]}}
 let s=JSON.parse(JSON.stringify(fresh)),key='lingo-town-homes-v1',temp=false
 try{
  const here=localStorage.getItem(key),prior=here===null?(localStorage.getItem('lingo-town-journey-v1')||localStorage.getItem('lingo-town-walk-v1')):null
  Object.assign(s,JSON.parse(here||prior||'{}'))
+ // A save from before V0.19 has no start screen to fill in: it keeps its name and plays as the woman it was.
+ s.ready=here!==null||!!prior?s.ready!==false:false
+ // V0.20: a woman's old ids 1-3 (เบเรต์, ชาวสวน, กระต่าย) are now the raincoat, gardener and winter outfits (106-108).
+ if(s.sex!=='m'){
+  const up=n=>({1:106,2:107,3:108})[n]||n
+  s.wear=up(s.wear)
+  if(Array.isArray(s.own))s.own=[...new Set(s.own.map(up))]
+  if(s.wardrobe&&Array.isArray(s.wardrobe.favorites))s.wardrobe.favorites=s.wardrobe.favorites.map(f=>f&&{...f,id:up(f.id)})
+ }
  if(prior){s.wear=0;save()}
 }catch{temp=true}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{temp=true}}
@@ -47,13 +61,17 @@ let audio=new Audio(),rec=null,ctx,run=null,current='',token=0
 function halt(){
  token++
  audio.pause()
+ if(typeof clipStop==='function')clipStop()
  if(rec){rec.onend=rec.onerror=rec.onresult=null;try{rec.abort()}catch{}rec=null}
 }
 function play(t=current,slow=false){
  halt()
  if(!voice[t])return
+ const rate=slow?.73:s.speed
+ // In the Android app the voice goes through Web Audio (no audio focus taken); the web page keeps <audio>.
+ if(window.TownAudio)return clipPlay(voice[t],rate)
  audio.src=voice[t]
- audio.playbackRate=slow?.73:s.speed
+ audio.playbackRate=rate
  audio.play().catch(e=>{if(e.name!=='AbortError')msg('แตะปุ่มฟังอีกครั้งเพื่อเปิดเสียง')})
 }
 function ring(){
@@ -72,7 +90,7 @@ function show(icon,title,html,tag='',stage=false){
  panel.classList.remove('excursion')
  pauseRegion();stopWalking()
  halt()
- panel.innerHTML='<div class="bar">'+pic(icon)+'<h2 id="heading">'+title+'</h2>'+tag+'<button class="round" aria-label="ปิด" onclick="closePanel()">'+ico('close')+'</button></div>'+levelNote()+(stage?html:'<div class="pad">'+html+'</div>')
+ panel.innerHTML='<div class="bar">'+pic(/^g\d$/.test(icon)?'gi'+icon.slice(1):icon)+'<h2 id="heading">'+title+'</h2>'+tag+'<button class="round" aria-label="ปิด" onclick="closePanel()">'+ico('close')+'</button></div>'+levelNote()+(stage?html:'<div class="pad">'+html+'</div>')
  if(!panel.open)panel.showModal()
  panel.scrollTop=0
 }
@@ -95,7 +113,7 @@ function profile(){
  show(s.wear,'โปรไฟล์','<div class="spread"><h2>'+safe(s.name)+'</h2></div>'+levelProfile()+'<h3>บทเรียนขั้น '+(s.lv+1)+'</h3><div class="progress"><i style="--p:'+s.xp+'%"></i></div><small>ความคืบหน้าขั้นนี้ '+s.xp+'%</small><p>การฝึกตอนนี้ · '+(s.mode<0?'อัตโนมัติ · ':'')+modes[rank()]+'</p><div class="grid">'+['อ่าน','ฟัง','พูดผ่านไมค์','พิมพ์'].map((x,i)=>'<div class="card">'+x+'<h3>'+s.skills[i]+' ครั้ง</h3></div>').join('')+'</div><small>นับคำตอบที่ถูกต้อง • ผ่าน 3 ร้านได้ 75% และการสอบอีก 25% ของขั้นนี้'+(s.alt.length?'<br>ใช้โหมดทดแทนการพูดในด่าน '+s.alt.map(d=>d+1).join(', '):'')+'</small><button class="soft" onclick="settings()">แก้ไขชื่อและการฝึก</button>')
 }
 function settings(){
- show(15,'ตั้งค่า','<form class="stack" onsubmit="prefs(event)"><label>ชื่อเล่นในเกม (ภาษาอังกฤษ)<input id="nickname" maxlength="12" required pattern="[A-Za-z ]{1,12}" value="'+safe(s.name)+'"></label><label class="spread">เสียงบทพูดอัตโนมัติ <input type="checkbox" id="auto" '+(s.auto?'checked':'')+'></label><label class="spread">ความเร็วเสียง <select id="speed">'+[.75,.9,1,1.15].map(v=>'<option '+(s.speed===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></label><label class="spread">ระดับการฝึก<select id="mode">'+['ปรับอัตโนมัติ',...modes].map((v,i)=>'<option value="'+(i-1)+'" '+(s.mode===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></label><small>โหมดอัตโนมัติจะลดคำใบ้เมื่อคุณตอบถูกต่อเนื่อง และเพิ่มตัวช่วยเมื่อเริ่มติดขัด</small><button class="primary">บันทึก</button></form><small>'+(temp?'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล':'เกมบันทึกความคืบหน้าในเบราว์เซอร์นี้')+' • '+voicePrivacy()+' เกมไม่เก็บไฟล์เสียงของคุณ</small><a class="soft" style="text-decoration:none" href="./index.html" download="Lingo-Town-Adventure.html" id="download">ดาวน์โหลดเกม HTML พร้อมเสียง</a><button class="link" onclick="safetyInfo()">ข้อมูลส่วนตัวและการใช้ไมค์</button><button class="link" onclick="confirmReset()">เริ่มเกมใหม่</button>')
+ show(15,'ตั้งค่า','<form class="stack" onsubmit="prefs(event)"><label>ชื่อเล่นในเกม (ภาษาอังกฤษ)<input id="nickname" maxlength="12" required pattern="[A-Za-z ]{1,12}" value="'+safe(s.name)+'"></label><label class="spread">เสียงบทพูดอัตโนมัติ <input type="checkbox" id="auto" '+(s.auto?'checked':'')+'></label><label class="spread">ความเร็วเสียง <select id="speed">'+[.75,.9,1,1.15].map(v=>'<option '+(s.speed===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></label><label class="spread">เพลงในเกม <input type="checkbox" id="musicOn" '+(s.music.on?'checked':'')+' onchange="musicPreview()"></label><label class="spread">ระดับเสียงเพลง <input type="range" id="musicVol" min="0" max="100" step="5" value="'+s.music.vol+'" oninput="musicPreview()"></label>'+musicNote2()+'<label class="spread">ระดับการฝึก<select id="mode">'+['ปรับอัตโนมัติ',...modes].map((v,i)=>'<option value="'+(i-1)+'" '+(s.mode===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></label><small>โหมดอัตโนมัติจะลดคำใบ้เมื่อคุณตอบถูกต่อเนื่อง และเพิ่มตัวช่วยเมื่อเริ่มติดขัด</small><button class="primary">บันทึก</button></form><small>'+(temp?'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล':'เกมบันทึกความคืบหน้าในเบราว์เซอร์นี้')+' • '+voicePrivacy()+' เกมไม่เก็บไฟล์เสียงของคุณ</small><a class="soft" style="text-decoration:none" href="./index.html" download="Lingo-Town-Adventure.html" id="download">ดาวน์โหลดเกม HTML พร้อมเสียง</a><button class="link" onclick="safetyInfo()">ข้อมูลส่วนตัวและการใช้ไมค์</button><button class="link" onclick="confirmReset()">เริ่มเกมใหม่</button><small class="version">'+versionText()+'</small>')
  $('.pad').insertAdjacentHTML('beforeend','<button class="soft" onclick="dailyBackup()">สำรองและกู้คืนเซฟ</button>')
  if(location.protocol==='file:'||window.TownVoice)$('#download').hidden=true
 }
@@ -103,15 +121,20 @@ function prefs(e){
  e.preventDefault();let name=$('#nickname').value.trim()
  if(!name)return msg('ใส่ชื่อภาษาอังกฤษก่อนนะ')
  Object.assign(s,{name,auto:$('#auto').checked,speed:+$('#speed').value,mode:+$('#mode').value})
+ s.music={on:$('#musicOn').checked,vol:+$('#musicVol').value}
+ musicApply()
  save();map();closePanel();msg('บันทึกแล้ว')
 }
 function confirmReset(){
  show(15,'เริ่มเกมใหม่?','<p>เหรียญ ดาว ของสะสม และความคืบหน้าทุกด่านจะถูกลบจากเกมนี้</p><button class="soft" onclick="settings()">กลับไปตั้งค่า</button><button class="primary pink" onclick="resetGame()">ลบข้อมูลและเริ่มใหม่</button>')
 }
-function resetGame(){fairRun=null;jobDrafts.fill(null);s=JSON.parse(JSON.stringify(fresh));save();map();closePanel()}
+function resetGame(){fairRun=null;jobDrafts.fill(null);s=JSON.parse(JSON.stringify(fresh));s.ready=false;useSex('f');save();closePanel();startScreen()}
 function mix(list){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const norm=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-const lines=t=>t.replaceAll('{name}',s.name).split('|')
+// {he} {He} {him} {his} stand for the player in the English lines of the NPCs, chosen by the sex picked at the start.
+const pronouns=()=>s.sex==='m'?{he:'he',He:'He',him:'him',his:'his'}:{he:'she',He:'She',him:'her',his:'her'}
+const speak=text=>{const p=pronouns();return text.replaceAll('{name}',s.name).replace(/\{(he|He|him|his)\}/g,(_,k)=>p[k])}
+const lines=t=>speak(t).split('|')
 function go(i,d=s.lv){
  if(i===4)return home()
  if(d>s.lv)return

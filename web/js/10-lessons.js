@@ -46,7 +46,6 @@ function answer(v,choice=false){
  if(r.i===0&&r.d===0&&r.k===0){
  let hit=t.match(/^(?:(?:hi|hello|hey|hi mia|hello mia) )?(?:im|i am|my name is|call me|my names) ([a-z]{1,12})$/)
  ok=t===norm(a)||t===norm(b)||t===norm(s.name)||!!hit&&!['hungry','fine','sad','happy','okay','good','thirsty'].includes(hit[1])
- if(ok&&hit&&hit[1]!==norm(s.name)){s.name=hit[1][0].toUpperCase()+hit[1].slice(1);if(!region)map()}
  }
  if(t===norm(c)||!ok)return wrong('ลองอีกครั้ง • '+tip+' หรือแตะขอคำใบ้')
  correct(r.spoken===v?2:choice?0:3);r.spoken=''

@@ -48,16 +48,31 @@ function dailyValidateBackup(progress){
  result.name=progress.name.trim()
  const limits={
   lv:[0,2],coins:[0,1000000000],stars:[0,1000000000],house:[0,2],mode:[-1,2],ability:[0,1000000000],
-  xp:[0,100],pal:[-1,3],where:[0,points.length-1],hair:[0,2],tone:[0,5],artId:[0,2],best:[0,1000000000]
+  xp:[0,100],pal:[-1,3],where:[0,points.length-1],tone:[0,5],artId:[0,2],best:[0,1000000000]
  }
  for(const [key,bounds] of Object.entries(limits))if(key in progress)result[key]=integer(progress[key],...bounds)
+ // V0.19: the sex decides how many hair styles and which outfits exist. A backup from before has none: a woman.
+ if('sex' in progress){if(!['f','m'].includes(progress.sex))invalid();result.sex=progress.sex}
+ const man=result.sex==='m',allOutfits=man?outfitsM.filter(n=>n!==null&&n>=0):outfitsF
+ // V0.20: a woman's old เบเรต์, ชาวสวน and กระต่าย (ids 1-3) are the new raincoat, gardener and winter (106-108).
+ const upgrade=n=>man?n:legacyOutfitF[n]||n
+ if('hair' in progress)result.hair=integer(progress.hair,0,3)
+ if('hat' in progress){if(typeof progress.hat!=='boolean')invalid();result.hat=progress.hat}
+ if('music' in progress){
+  const m=progress.music
+  if(!m||typeof m.on!=='boolean')invalid()
+  result.music={on:m.on,vol:integer(m.vol,0,100)}
+ }
+ result.ready=true
  for(const key of ['auto','night'])if(key in progress){
   if(typeof progress[key]!=='boolean')invalid()
   result[key]=progress[key]
  }
  if([.75,.9,1,1.15].includes(progress.speed))result.speed=progress.speed
- if(outfits.includes(progress.wear))result.wear=progress.wear
- if('own' in progress)result.own=array(progress.own,outfits.length,n=>outfits.includes(n)?n:invalid())
+ result.wear=man?starterOf('m'):0
+ if(allOutfits.includes(upgrade(progress.wear)))result.wear=upgrade(progress.wear)
+ if('own' in progress)result.own=array(progress.own,allOutfits.length,n=>allOutfits.includes(upgrade(n))?upgrade(n):invalid())
+ else if(man)result.own=[]
  if(!result.own.includes(result.wear))result.own.push(result.wear)
  const indexes={alt:2,book:17,pets:3,met:17,practiced:17,stamps:7,missed:17,gifts:3,homeBook:32,fieldBook:19,dates:3,returned:3,miniWins:4}
  for(const [key,max] of Object.entries(indexes))if(key in progress)result[key]=[...new Set(array(progress[key],64,n=>integer(n,0,max)))]
@@ -130,8 +145,9 @@ function dailyValidateBackup(progress){
   if(!items.includes(ornament))invalid()
   const favorites=array(data.favorites,3,look=>{
    if(look===null)return null
-   if(!result.own.includes(look.id)||!items.includes(look.a))invalid()
-   return {id:look.id,h:integer(look.h,0,2),t:integer(look.t,0,5),a:look.a}
+   const id=upgrade(look.id)
+   if(!result.own.includes(id)||!items.includes(look.a))invalid()
+   return {id,h:integer(look.h,0,3),t:integer(look.t,0,5),a:look.a,hat:look.hat===undefined?true:typeof look.hat==='boolean'?look.hat:invalid()}
   })
   if(favorites.length!==3)invalid()
   result.wardrobe={items,ornament,favorites,fashionDay:integer(data.fashionDay,0,1000000)}
@@ -180,6 +196,8 @@ function dailyRestore(){
  try{localStorage.setItem(key,JSON.stringify(dailyPendingSave))}
  catch{msg('บันทึกไม่ได้ ลองตรวจพื้นที่จัดเก็บของเบราว์เซอร์');return}
  s=dailyPendingSave
+ useSex(s.sex)
+ musicApply()
  fairRun=null
  jobDrafts.fill(null)
  dailyPendingSave=null

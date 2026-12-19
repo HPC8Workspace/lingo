@@ -164,11 +164,10 @@ function journey(d){
  </div>
  <div class="fieldBar"><button class="townBack cream" onclick="${grove?'journey(3)':'map()'}">${ico('next')}<span>${grove?'กลับถ้ำ':'กลับเมือง'}</span></button>
  <button class="fieldName cream" onclick="passport()"><b>${th}</b><small>${en} ${ico('next')}</small></button>
- <button class="fieldTime cream" onclick="toggleFieldTime()"></button>${phoneButton()}</div>
+ <div class="fieldCorner"><button class="fieldTime cream" onclick="toggleFieldTime()"></button>${phoneButton()}${shop||grove?'':`<button class="fieldLove cream" aria-label="ทำความรู้จัก ${locals[d][0]}" onclick="walkField(region.host,()=>meet(${d}))">${pic(29)}<b>${locals[d][0]}</b></button>`}</div></div>
  <button class="fieldPassport cream" onclick="passport()">${pic(8)}<span>เดินทาง</span></button>
  <div class="fieldDock cream"></div>
  ${shop&&who<3?`<button class="cream shopWork" onclick="jobDetails(${who})">${pic(9)}<span>ทำงานที่ร้าน</span></button>`: ''}
- ${shop||grove?'':`<button class="fieldLove cream" aria-label="ทำความรู้จัก ${locals[d][0]}" onclick="walkField(region.host,()=>meet(${d}))">${pic(29)}<b>${locals[d][0]}</b></button>`}
  <button class="fieldOverview cream" aria-label="ดูแผนที่ทั้งหมด" onclick="fieldOverview()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>แผนที่</span></button></section>`
  r.plane=$('.fieldPlane');r.hero=$('.fieldHero');r.dot=$('.floorDot');r.pal=$('.fieldPet')
  const host=$('.fieldHost')
@@ -204,7 +203,7 @@ function refreshRegion(){
  $('.fieldDock').innerHTML=`<button onclick="guideNext()" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${n}/3</b></span></button>
  ${shop?'':`<button class="clues" onclick="bonusNext()"><i>?</i> ${side}/2</button>`}
  ${groveGate()?'<button class="clues" onclick="approachGrove()">สวนลับ</button>':''}
- <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localArt(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
+ <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localIcon(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
 }
 function guideNext(){
  const j=[0,1,2].find(i=>!known(region.d,i))

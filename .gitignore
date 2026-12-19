@@ -20,3 +20,4 @@ gradle.properties
 *secret*
 __pycache__/
 tests/*.jpg
+tests/shots/

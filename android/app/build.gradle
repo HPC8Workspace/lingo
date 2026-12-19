@@ -6,8 +6,8 @@ android {
         applicationId 'th.lingotown.adventure'
         minSdk 26
         targetSdk 36
-        versionCode 12
-        versionName '0.18.0'
+        versionCode 13
+        versionName '0.19.0'
     }
     buildTypes { debug { applicationIdSuffix '.trial' } }
     compileOptions {
@@ -21,6 +21,7 @@ def packGame = tasks.register('packGame', Exec) {
     commandLine (System.getenv('PYTHON') ?: 'python3'), 'pack.py'
     inputs.dir '../../web'
     inputs.file '../../pack.py'
+    inputs.property 'run', System.getenv('LINGO_RUN') ?: ''
     outputs.file '../../build/trails/index.html'
 }
 android.sourceSets.main.assets.srcDir '../../build/trails'

@@ -1,5 +1,5 @@
 function social(){
- show(29,'หนุ่ม ๆ ต่างเมือง',`<div class="grid suitors">${locals.map(([a,b],d)=>`<button class="card" onclick="meet(${d})">${pic('g'+d)}<b>${a} · ${b}</b><small>${trips[d][0]}</small>${loveMeter(d)}</button>`).join('')}</div>
+ show(29,'หนุ่ม ๆ ต่างเมือง',`<div class="grid suitors">${locals.map(([a,b],d)=>`<button class="card" onclick="meet(${d})">${pic('gc'+d,'suit')}<b>${a} · ${b}</b><small>${trips[d][0]}</small>${loveMeter(d)}</button>`).join('')}</div>
  <small>คุยกัน ช่วยหาของ หรือให้ดอกไม้ ครบ 4 หัวใจจะชวนไปเดตได้ หรือจะเป็นเพื่อนกันต่อก็ได้</small>${backFun}`)
 }
 const loveMeter=d=>`<span class="loveMeter">${[0,1,2,3,4].map(i=>pic(29,i>=s.bonds[d]?'dim':'')).join('')}${s.dates.includes(d)?' ✓':''}</span>`
