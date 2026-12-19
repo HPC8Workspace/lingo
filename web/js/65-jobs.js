@@ -106,6 +106,7 @@ function jobDeliver(i){
  state.history.unshift({day:draft.day,shop:i,wage,tip})
  state.history=state.history.slice(0,10)
  s.coins+=wage+tip
+ const xp=grantXp('shift:'+i,draft.skilled?xpRules.skilledShift:xpRules.shift,1)
  s.skills[0]+=draft.read
  s.skills[1]+=draft.heard
  const promoted=state.shifts[i]===2
@@ -114,7 +115,7 @@ function jobDeliver(i){
  save()
  ring()
  show(33,'จบกะที่'+places[i][1],`
- <div class="workSummary"><b>ค่าจ้าง ${currency(wage)} ทิป ${currency(tip)}</b><small>${promoted?'ปลดล็อกกะระดับชำนาญงานและได้รับ 1 ดาว':tip?'ส่งทุกออร์เดอร์ถูกตั้งแต่ครั้งแรก':'ส่งออร์เดอร์ครบแล้ว'}</small></div>
+ <div class="workSummary"><b>ค่าจ้าง ${currency(wage)} ทิป ${currency(tip)} ${xpChip(xp)}</b><small>${promoted?'ปลดล็อกกะระดับชำนาญงานและได้รับ 1 ดาว':tip?'ส่งทุกออร์เดอร์ถูกตั้งแต่ครั้งแรก':'ส่งออร์เดอร์ครบแล้ว'}</small></div>
  <button class="primary" onclick="jobsBoard()">เลือกงานร้านอื่น</button><button class="soft" onclick="homeSavings()">เก็บเงินต่อเติมบ้าน</button>`,currency())
 }
 function jobsLedger(){
@@ -126,7 +127,7 @@ function jobsLedger(){
 }
 function homeBalance(){return s.coins+jobState().savings}
 function homeSavings(){
- const savings=jobState().savings,price=buildPrices[s.house]
+ const savings=jobState().savings,price=priceOf('build',s.house)?.coins
  show(12,'เงินออมต่อเติมบ้าน',`
  <div class="workSummary"><b>เงินออม ${currency(savings)}</b><small>กระเป๋า ${s.coins} เหรียญ</small></div>
  ${price?`<div class="workGoal"><b>${cottageNames[s.house+1]}</b><progress max="${price}" value="${Math.min(savings,price)}" aria-label="เป้าหมายเงินออม"></progress><small>เก็บไว้แล้ว ${savings} / ${price} เหรียญ</small></div>`:''}

@@ -21,7 +21,7 @@ const pending=j=>unlocked(j)&&!s.pets.includes(j)
 const xyTrail=v=>portrait.matches?v.slice(2):v.slice(0,2)
 const pinStyle=([x,y,mx,my])=>'--x:'+x+'%;--y:'+y+'%;--mx:'+mx+'%;--my:'+my+'%'
 function dockHTML(){
- return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+((i===2&&pets.some((_,j)=>pending(j))||i===1&&next()!=null)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
+ return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+(i===4&&!closetOpen()?'<span class="dockLock" role="img" aria-label="ปลดล็อกที่ Lv '+gates.closet+'">'+pic(32)+'</span>':'')+((i===2&&pets.some((_,j)=>pending(j))||i===1&&next()!=null)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
 }
 let frame,mode=false,heroPos,petPos,dest=-1
 function put(el,p){if(!el)return;el.style.left=p[0]+'%';el.style.top=p[1]+'%'}
@@ -56,7 +56,7 @@ function arrival(node){
  if(node===12)return home()
  if(node>=8&&node<=11)return journey(node-4)
  let j=secretNodes.indexOf(node)
- if(j>=0&&pending(j))return meet(j)
+ if(j>=0&&pending(j))return meetPet(j)
  j=targets.indexOf(node)
  if(j>=0&&!s.book.includes(j))wordPage(j)
 }
@@ -121,7 +121,7 @@ document.addEventListener('keydown',e=>{
 function visit(i){walkTo(8+i,()=>i===4?home():journey(i+4))}
 function greet(i){walkTo(8+i,()=>i===0||i===2?journey(i+4):go(i))}
 function explore(j){if(j>=6)return journey(Math.floor((j-6)/3));walkTo(targets[j],()=>wordPage(j))}
-function seek(j){walkTo(secretNodes[j],()=>meet(j))}
+function seek(j){walkTo(secretNodes[j],()=>meetPet(j))}
 function wordPage(j){
  let [name,th,line,thai]=words[j],owned=s.book.includes(j)
  if(!owned&&!s.met.includes(j)){s.met.push(j);save()}
@@ -158,7 +158,7 @@ let puzzle
 function options(list,showNames){
  return '<div class="trailchoice">'+mix(list).map(j=>'<button class="card" aria-label="'+words[j][0]+'" onclick="solve('+j+')">'+pic(wordArt(j))+(showNames?'<b>'+words[j][0]+'</b>':'')+'</button>').join('')+'</div>'
 }
-function meet(j){
+function meetPet(j){
  if(!pending(j))return
  let p=pets[j],choices=[...p[3],mix([0,1,2,3,4,5].filter(x=>!p[3].includes(x)))[0]]
  puzzle={pet:j,right:p[6]}

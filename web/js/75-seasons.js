@@ -152,17 +152,19 @@ function finishFair(){
  run.finished=true
  const {index,day,practice}=run,stamps=fairBook().stamps
  const eligible=!practice&&day===dailyState().day&&index===seasonIndex()&&!stamps.includes(index)
+ let gain=0
  if(eligible){
   stamps.push(index)
   if(!homeDecor().owned.includes(6+index))homeDecor().owned.push(6+index)
   s.coins+=30
   s.stars++
+  gain=grantXp('fair:'+index,xpRules.fair)
   save()
   if(!region&&!indoors)map()
  }
  ring()
  show(33,'จบกิจกรรมแล้ว',`<div class="petStage">${pic('dec'+(6+index))}<h3>${eligible?'ได้รับ'+decorItems[6+index].th:seasonContent[index].fair}</h3></div>
- ${eligible?`<p class="title">ได้ตราฤดู ${currency('+30')} ${currency('+1',13)} ของแต่งบ้านอยู่ในคลังแล้ว</p>`:'<p class="title">เล่นกิจกรรมสำเร็จ</p>'}
+ ${eligible?`<p class="title">ได้ตราฤดู ${currency('+30')} ${currency('+1',13)} ${xpChip(gain)} ของแต่งบ้านอยู่ในคลังแล้ว</p>`:'<p class="title">เล่นกิจกรรมสำเร็จ</p>'}
  <button class="primary" onclick="seasonPassport()">ดูสมุดตราเทศกาล</button><button class="soft" onclick="seasonCalendar()">กลับปฏิทิน</button>`)
 }
 function seasonPassport(){

@@ -82,8 +82,9 @@ function festival(){
 function prize(game,coins,title,body,again){
  const first=!s.miniWins.includes(game)
  if(first){s.miniWins.push(game);s.stars++}
+ const gain=first?grantXp('mini:'+game,xpRules.mini):grantXp('miniAgain',xpRules.miniAgain,xpRules.miniAgainCap)
  s.coins+=coins;save();refreshTown();ring()
- show(33,title,`<div class="center">${first?currency('+1',13):''}${currency('+'+coins)}</div>${body}
+ show(33,title,`<div class="center">${first?currency('+1',13):''}${currency('+'+coins)}${xpChip(gain)}</div>${body}
  ${again?`<button class="primary" onclick="${again}">เล่นอีกครั้ง</button>`:''}${backFun}`,currency())
 }
 function vocab(d=0){

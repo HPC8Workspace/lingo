@@ -142,6 +142,7 @@ const noteIndex=(d,j)=>d<4?d*2+j-3:8+(d-4)*3+j
 const known=(d,j)=>d<4&&j<3?s.book.includes(mainIndex(d,j)):s.fieldBook.includes(noteIndex(d,j))
 function journey(d){
  if(d===8&&!palProgress().grove)return
+ if(!areaOpen(d))return areaGate(d)
  const grove=d===8
  if(panel.open)closePanel()
  clearTimeout(timer);toast.hidePopover?.();toast.hidden=true
@@ -250,11 +251,12 @@ function discover(j){
  const {d,shop}=region
  if(!shop&&j<3)return travelCard(mainIndex(d,j))
  const id=noteIndex(d,j),[name,th,line,thai]=fieldNotes[id],fresh=!known(d,j)
- if(fresh){s.fieldBook.push(id);s.coins+=5;save();refreshRegion()}
+ let gain=0
+ if(fresh){s.fieldBook.push(id);s.coins+=5;gain=grantXp('field:'+id,xpRules.word);save();refreshRegion()}
  show(31,fresh?(shop?'พบคำศัพท์ใหม่':'พบคำศัพท์ลับ'):'ทบทวนคำศัพท์',`<div class="title"><h2 lang="en">${name}</h2>
  <button class="link" onclick="play(fieldNotes[${id}][0])">${ico('play')} ฟังคำศัพท์</button>
  <button class="link" onclick="this.textContent=fieldNotes[${id}][1]">ดูความหมาย</button></div>
- ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>`,fresh?currency('+5'):currency())
+ ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>`,fresh?currency('+5')+xpChip(gain):currency())
  if(s.auto)play()
 }
 function seekHost(){

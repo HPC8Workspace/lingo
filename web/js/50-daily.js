@@ -160,12 +160,14 @@ function dailyFinish(){
   return
  }
  const earns=state.quests[index]!==day
+ let xpGain=0
  const learned=order.words.filter(([word])=>!state.words.includes(word))
  state.words.push(...learned.map(([word])=>word))
  if(earns){
   state.quests[index]=day
   state.friend[index]=Math.min(5,state.friend[index]+1)
   s.coins+=25
+  xpGain=grantXp('quest:'+index,xpRules.quest,1)
   s.skills[method==='typed'?3:0]++
   const other=state.quests[1-index]
   if(other===day)s.stars++
@@ -174,7 +176,7 @@ function dailyFinish(){
  save()
  if(region?.shop)refreshRegion()
  dailyRun=null
- show(33,'ส่งงานให้ '+dailyPeople[index].name,`<p>${earns?'ได้รับ 25 เหรียญ และเพิ่มหัวใจ 1 ดวงจนถึงระดับสูงสุด'+(state.quests[1-index]===day?' · ทำครบสองงานวันนี้ รับ 1 ดาว':''):'ทบทวนงานวันนี้เรียบร้อย'}</p>
+ show(33,'ส่งงานให้ '+dailyPeople[index].name,`<p>${earns?'ได้รับ 25 เหรียญ และเพิ่มหัวใจ 1 ดวงจนถึงระดับสูงสุด'+(state.quests[1-index]===day?' · ทำครบสองงานวันนี้ รับ 1 ดาว':'')+' '+xpChip(xpGain):'ทบทวนงานวันนี้เรียบร้อย'}</p>
  ${learned.length?`<button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${learned.map(([word])=>word).join(', ')}</button>`:''}
  <button class="primary" onclick="dailyMeet(${index},${shop})">กลับไปคุย</button>`)
 }
