@@ -103,8 +103,8 @@ function enterHouse(size,room){
  <button class="cream houseCloset" onclick="closet()">${pic(11)} แต่งตัว</button>
  <button class="cream houseDecor" onclick="openDecor()">${pic(12)} ตกแต่งห้อง</button>
  <nav aria-label="เลือกห้อง" class="cream roomTabs">${tabs}</nav>
- <button class="cream panorama prev" aria-label="เดินไปทางซ้าย" onclick="stride(-1)">${ico('next')}</button>
- <button class="cream panorama next" aria-label="เดินไปทางขวา" onclick="stride(1)">${ico('next')}</button>
+ <button class="cream panorama prev" aria-label="เดินไปทางซ้าย" onclick="homeStride(-1)">${ico('next')}</button>
+ <button class="cream panorama next" aria-label="เดินไปทางขวา" onclick="homeStride(1)">${ico('next')}</button>
  </section>`
  a.scene=$('.houseScene');a.hero=$('.roomMali');a.pal=$('.roomPal');a.dot=$('.floorDot')
  a.scene.onclick=e=>{
@@ -141,7 +141,8 @@ function positionHouse(){
  a.hero.style.transform='translate(-50%,-100%) scale('+a.dx*(.74+.0035*a.y)+','+(.74+.0035*a.y)+')'
  if(a.pal){put(a.pal,[a.petX,a.petY]);a.pal.style.zIndex=Math.round(a.petY*10)}
 }
-function inBounds(x,y,r){
+function homeStride(dir){indoorWalk(indoors.x+dir*20,indoors.y)}
+  function inBounds(x,y,r){
  x=Math.max(11,Math.min(89,x))
  let minY=r===1?(x<29?65:56):r===0&&x>43&&x<58?55:61
  return [x,Math.min(indoors.maxY,Math.max(minY,y))]

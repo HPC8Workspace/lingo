@@ -42,6 +42,7 @@ jobs:
           python tests/smoke.py
           python tests/dedupe.py
           python tests/levels.py
+          python tests/regress.py
           python tests/seasons.py
           python tests/app_bridge.py
 

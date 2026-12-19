@@ -35,8 +35,8 @@ with sync_playwright() as pw:
         source = p(f'{name}.toString()')
         assert hashlib.sha256(source.encode()).hexdigest() == digest, name
         assert p(f'{name}.length') == arity, name
-    # Same behaviour as before: meet(d) opens the friend page, and stride(dir) called with a
-    # number (the house arrow buttons do this) does nothing in the house.
+    # Same behaviour as before: meet(d) opens the friend page, and stride(r,t) is still the race
+    # step: called with a number it does nothing in the house (the house arrows use homeStride now).
     p('meet(0)')
     assert page.locator('#heading').inner_text() == 'Kai · กัปตันเรือ'
     p('closePanel();enterHouse(0,0)')

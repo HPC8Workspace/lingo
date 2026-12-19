@@ -40,7 +40,7 @@ const priceTable={
  ornament:[priced(0,gates.closet),priced(18,gates.closet),priced(24,gates.closet),priced(32,gates.closet)],
  hair:[priced(60,gates.hair)],                                   // each change of style or colour
  build:[priced(180,gates.floor2),priced(330,gates.greenhouse)],     // index = current house size
- area:[priced(200,1),priced(200,gates.farm),priced(200,gates.mountain),priced(200,gates.cave)] // opened once, index = trip
+ area:[priced(0,1),priced(200,gates.farm),priced(200,gates.mountain),priced(200,gates.cave)] // opened once, index = trip
 }
 const priceOf=(kind,i=0)=>priceTable[kind][i]??null
 
@@ -118,7 +118,8 @@ function lockNotice(icon,title,lv){
 const closetOpen=()=>hasLevel(gates.closet)||s.own.length>1||wardrobe().items.length>1
 // An outside area the save has already explored stays open without paying.
 const areaVisited=d=>[0,1,2,3,4].some(j=>known(d,j))||s.stamps.includes(mark(d,0))||s.stamps.includes(mark(d,1))
-const areaOpen=d=>d>=4||growth().open.includes(d)||areaVisited(d)
+const areaFree=d=>{const a=priceOf('area',d);return !!a&&a.coins===0&&hasLevel(a.lv)}   // the first area (beach) costs nothing
+const areaOpen=d=>d>=4||areaFree(d)||growth().open.includes(d)||areaVisited(d)
 function areaGate(d){
  const {coins,lv}=priceOf('area',d),levelOk=hasLevel(lv),coinsOk=s.coins>=coins
  show(8,trips[d][0],'<div class="title">'+pic('place'+d,'tryon')+'<h3>เปิดพื้นที่ใหม่</h3></div>'+

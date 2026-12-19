@@ -56,7 +56,7 @@ function arrival(node){
  if(node===12)return home()
  if(node>=8&&node<=11)return journey(node-4)
  let j=secretNodes.indexOf(node)
- if(j>=0&&pending(j))return meet(j)
+ if(j>=0&&pending(j))return meetPet(j)
  j=targets.indexOf(node)
  if(j>=0&&!s.book.includes(j))wordPage(j)
 }
@@ -121,7 +121,7 @@ document.addEventListener('keydown',e=>{
 function visit(i){walkTo(8+i,()=>i===4?home():journey(i+4))}
 function greet(i){walkTo(8+i,()=>i===0||i===2?journey(i+4):go(i))}
 function explore(j){if(j>=6)return journey(Math.floor((j-6)/3));walkTo(targets[j],()=>wordPage(j))}
-function seek(j){walkTo(secretNodes[j],()=>meet(j))}
+function seek(j){walkTo(secretNodes[j],()=>meetPet(j))}
 function wordPage(j){
  let [name,th,line,thai]=words[j],owned=s.book.includes(j)
  if(!owned&&!s.met.includes(j)){s.met.push(j);save()}
@@ -157,6 +157,13 @@ function setPal(j){if(j>=0&&!s.pets.includes(j))return;s.pal=j;save();closePanel
 let puzzle
 function options(list,showNames){
  return '<div class="trailchoice">'+mix(list).map(j=>'<button class="card" aria-label="'+words[j][0]+'" onclick="solve('+j+')">'+pic(wordArt(j))+(showNames?'<b>'+words[j][0]+'</b>':'')+'</button>').join('')+'</div>'
+}
+function meetPet(j){
+ if(!pending(j))return
+ let p=pets[j],choices=[...p[3],mix([0,1,2,3,4,5].filter(x=>!p[3].includes(x)))[0]]
+ puzzle={pet:j,right:p[6]}
+ show(34,'ภารกิจลับ','<div class="title">'+pic(40+j,'wordart')+'<h3>'+p[2]+'</h3></div>'+bubble(p[4],p[5])+'<small>เลือกสิ่งที่เพื่อนกำลังตามหา</small>'+options(choices,rank()<2)+warning)
+ if(s.auto)play()
 }
 function review(){
  let j=mix(s.missed.filter(k=>s.book.includes(k)))[0]??mix(s.book)[0],a=[j,...mix(s.book.filter(v=>v!==j)).slice(0,2)]

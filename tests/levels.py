@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     assert p('priceTable.outfit.map(x=>x.coins)') == [0, 90, 150, 240, 0, 85, 165, 115, 55, 75]
     assert p('priceTable.ornament.map(x=>x.coins)') == [0, 18, 24, 32]
     assert p('priceTable.build.map(x=>x.coins)') == [180, 330]
-    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.map(x=>x.coins)') == [200] * 4
+    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.map(x=>x.coins)') == [0, 200, 200, 200]
     assert p('''(()=>{const all=Object.values(priceTable).flat().map(x=>x.lv),listed=levelUnlocks.map(x=>x[0])
         return [all.filter(lv=>lv>1&&!listed.includes(lv)),listed.filter(lv=>!all.includes(lv)&&lv!==gates.badge)]})()''') == [[], []]
 
@@ -165,32 +165,28 @@ with sync_playwright() as pw:
     p('closet();loadFavorite(0)')
     assert p('lookNeeds(trial).coins') == 0
     p('closePanel()')
-    # Outside areas: Lv and 200 coins once. Beach needs coins only; the farm needs Lv4 too.
-    p('Object.assign(s,{coins:120});s.growth.xp=0;save()')
+    # Outside areas: the beach is free (first area); the others cost Lv and 200 coins once.
+    p('Object.assign(s,{coins:0});s.growth.xp=0;save()')
+    assert p('[areaOpen(0),areaOpen(1)]') == [True, False]
+    assert p('areaTag(0)') == '' and 'Lv 4' in p('areaTag(1)')
     p('journey(0)')
-    expect(page.locator('#heading')).to_have_text('หาดไข่มุก')
+    page.wait_for_function('region&&region.d===0')
+    assert p('[s.coins,s.growth.open]') == [0, []], 'beach opens at Lv1 with no coins and no charge'
+    p('map();passport()')
+    assert 'เหรียญ' not in p('areaTag(0)') and 'Lv 4' in dialog_text(page)
+    p('closePanel();s.growth.xp=xpTotalFor(4)')
+    assert '200 เหรียญ' in p('areaTag(1)')
+    p('map();s.coins=1000;s.growth.xp=0;save();journey(1)')
     gate = page.get_by_role('button', name='เปิดและเดินทาง')
-    expect(gate).to_be_disabled()
-    assert 'ขาดอีก 80 เหรียญ' in dialog_text(page)
-    p('closePanel()')
-    p('s.coins=250;save();journey(0)')
-    expect(gate).to_be_enabled()
-    gate.tap()
-    page.wait_for_function('region&&region.d===0')
-    assert p('[s.coins,s.growth.open]') == [50, [0]]
-    p('map();journey(0)')                       # already open: walks straight in, no second charge
-    page.wait_for_function('region&&region.d===0')
-    assert p('s.coins') == 50
-    p('map();s.coins=1000;save();journey(1)')
     expect(gate).to_be_disabled()
     assert 'ปลดล็อกที่ Lv 4 · เหลืออีก 270 XP' in dialog_text(page)
     p('openArea(1)')
-    assert p('[s.coins,s.growth.open]') == [1000, [0]], 'cannot be opened below the level'
+    assert p('[s.coins,s.growth.open]') == [1000, []], 'cannot be opened below the level'
     p('closePanel();s.growth.xp=xpTotalFor(4);save();journey(1)')
     expect(gate).to_be_enabled()
     gate.tap()
     page.wait_for_function('region&&region.d===1')
-    assert p('[s.coins,s.growth.open]') == [800, [0, 1]]
+    assert p('[s.coins,s.growth.open]') == [800, [1]]
     p('map();passport()')
     text = dialog_text(page)
     assert 'Lv 7' in text and 'Lv 12' in text, text
