@@ -1,4 +1,4 @@
-"""V0.19 art pack v2: the player is as tall as the NPC next to him (within 10%), for both sexes, every hairstyle, with and
+"""V0.19 art pack v2: the player is as big as the NPC next to him (0.90 to 1.25 times the NPC's height: the chibi NPCs have bigger heads and are drawn 12% smaller), for both sexes, every hairstyle, with and
 without the hat, in the market, the flower shop, Pearl Beach and Warm Light Farm. Also saves screenshots of those scenes and
 of the chat window to tests/shots (set SHOTS=dir to change), and checks that the romance guys are drawn bigger than a chibi
 NPC but not absurdly (1.05 to 1.35 times) and that the four new girls are in the art table but nowhere in the game yet.
@@ -10,7 +10,7 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000/trails/'
 browser_path = next(p for p in ('/usr/bin/chromium', '/usr/bin/google-chrome') if os.path.exists(p))
 shots = os.environ.get('SHOTS', os.path.join(os.path.dirname(__file__), 'shots'))
 os.makedirs(shots, exist_ok=True)
-TOL = .10
+LOW, HIGH = .90, 1.25     # the NPCs are drawn 12% smaller than the player's height (their heads are bigger): see theme.css
 SAVE = """localStorage.setItem('lingo-town-homes-v1',JSON.stringify({name:'Mali',sex:'%s',coins:900,stars:5,wear:%d,own:[0,%d],hair:0,tone:0,
 growth:{xp:9000,shown:20,got:{},today:{day:0,by:{}},open:[1,2,3]}}))"""
 SCENES = {'market': ('journey(5)', 'Ben'), 'flower': ('journey(6)', 'Lily'), 'beach': ('journey(0)', 'Kai'), 'farm': ('journey(1)', 'Finn')}
@@ -60,7 +60,7 @@ def main():
                         ratio = me['vis'] / npc['vis']
                         rows.append((sex, scene, who, hair, hat, round(me['vis']), round(npc['vis']), round(ratio, 3)))
                         if scene in ('market', 'flower'):
-                            if abs(ratio - 1) > TOL:
+                            if not LOW <= ratio <= HIGH:
                                 bad.append(rows[-1])
                         elif hat and not .78 < ratio < 1.0:          # the slender guys are drawn 15% bigger than a chibi NPC
                             bad.append(rows[-1])
@@ -82,7 +82,7 @@ def main():
                         me = page.evaluate(VISIBLE, '.stage .stageGuy:nth-child(2) img')
                         ratio = me['vis'] / npc['vis']
                         rows.append((sex, 'chat', who, hair, hat, round(me['vis']), round(npc['vis']), round(ratio, 3)))
-                        if abs(ratio - 1) > TOL:
+                        if not LOW <= ratio <= HIGH:
                             bad.append(rows[-1])
                         if sex == 'f' and hair == 0 and hat and i == 1:
                             page.screenshot(path=os.path.join(shots, 'chat.png'))
@@ -101,7 +101,7 @@ def main():
     for r in rows:
         print(f'{r[0]:3} {r[1]:7} {r[2]:5} {r[3]:4} {int(r[4])}   {r[5]:6} {r[6]:4}  {r[7]}')
     assert not errors, errors
-    assert not bad, f'player and NPC differ by more than {TOL:.0%}: {bad[:6]} ... ({len(bad)})'
+    assert not bad, f'player and NPC are outside {LOW}..{HIGH}: {bad[:6]} ... ({len(bad)})'
     print('scale ok', len(rows), 'looks')
 
 main()

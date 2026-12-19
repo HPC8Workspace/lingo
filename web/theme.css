@@ -745,3 +745,7 @@ img.guy{object-fit:contain}
 @media(max-height:660px){.suitors .card>img.suit{height:min(19vh,125px)}}
 @media(max-height:500px){.suitors .card>img.suit{height:min(36vh,140px)}}
 .card img.friend.guy,.quizArt.guy{object-fit:contain}
+
+/* V0.19: the chibi NPCs (Mia, Ben, Lily, Mr Leo) have bigger heads than the player, so at the same height they look bigger.
+   They are drawn 12% smaller, standing on the same spot. The romance guys are not touched. */
+.fieldHost img:not(.guy),.miniHost img:not(.guy),.stageGuy img:not(.fig):not(.guy){transform:scale(.88);transform-origin:50% 100%}
