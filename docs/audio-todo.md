@@ -1,0 +1,72 @@
+# ประโยคที่ยังไม่มีเสียง
+
+เสียงในเกมเป็นไฟล์ mp3 สร้างไว้ล่วงหน้าและฝังในเกม (จากข้อมูลใน licenses/ ทำด้วย Piper TTS เสียง joe และ ljspeech) เกมไม่ใช้ TTS ของเครื่อง ประโยคที่ไม่มีไฟล์จะแสดงเป็นข้อความอย่างเดียว
+
+ไฟล์นี้รวบรวมประโยคใหม่ทั้งหมด เพื่อสร้างเสียงครั้งเดียวก่อน V1.0 แล้วเพิ่มลงตาราง `voice` ทุก PR ที่เพิ่มประโยคอังกฤษใหม่ต้องเพิ่มแถวที่นี่ ถ้าแก้ข้อความในโค้ด ต้องแก้ที่นี่ด้วย (ข้อความต้องตรงกันทุกตัวอักษร เพราะตาราง `voice` ใช้ข้อความเป็นคีย์)
+
+ไม่ต้องสร้างเสียง: ประโยคที่ผู้เล่นตอบซึ่งสร้างจากแม่แบบ (จำนวน × ชนิดพืช) และป้ายปุ่มสองภาษา
+
+สถานะ: ร่าง = เขียนในแผนแล้วแต่ยังไม่อยู่ในโค้ด, ในโค้ด = ใช้ในเกมแล้วแต่ยังไม่มีเสียง, มีเสียง = เพิ่มไฟล์แล้ว (ลบแถวออกได้)
+
+## V0.20 นอนและวันใหม่ (PR A)
+
+| ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
+|---|---|---|---|
+| Good night! | ปุ่มยืนยันนอน | ผู้เล่น | ร่าง |
+| Good morning! It's a new day. | การ์ดเช้า | ผู้บรรยาย | ร่าง |
+| It's late. Go home and get some sleep. | คำใบ้กลางคืน | ผู้บรรยาย | ร่าง |
+
+## V0.20 ฟาร์ม (PR B)
+
+| ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
+|---|---|---|---|
+| Your plants grew overnight! | การ์ดเช้า | ผู้บรรยาย | ร่าง |
+| Your carrots are ready to harvest! | การ์ดเช้า (เปลี่ยนชื่อพืชได้ 6 แบบ: carrots, daisies, tulips, corn, roses, pumpkins) | ผู้บรรยาย | ร่าง |
+| Don't forget to water your plants. | การ์ดเช้า เมื่อมีแปลงยังไม่รด | ผู้บรรยาย | ร่าง |
+| These carrots are crunchy and sweet. | สมุดผัก แครอต | ผู้บรรยาย | ร่าง |
+| Daisies grow well in the sun. | สมุดผัก เดซี่ | ผู้บรรยาย | ร่าง |
+| This pink tulip opened today. | สมุดผัก ทิวลิป | ผู้บรรยาย | ร่าง |
+| The corn is tall and yellow. | สมุดผัก ข้าวโพด | ผู้บรรยาย | ร่าง |
+| Roses need lots of water. | สมุดผัก กุหลาบ | ผู้บรรยาย | ร่าง |
+| What a big, round pumpkin! | สมุดผัก ฟักทอง | ผู้บรรยาย | ร่าง |
+| Water | ปุ่มในแปลง (แตะฟังคำ) | ผู้บรรยาย | ร่าง |
+| daisy seeds / tulip seeds ฯลฯ | ไม่ต้องสร้าง ใช้คำเดี่ยวที่มีแล้ว | – | – |
+
+## V0.20 จดหมายตอนเช้าจาก Ben (PR C)
+
+หมุนเวียน 7 ฉบับ ฉบับละ 2–3 ประโยค สร้างเสียงทั้งฉบับเป็นไฟล์เดียว
+
+| # | จดหมาย | สถานะ |
+|---|---|---|
+| 1 | Good morning! Here are two seed packets for your farm. Have a nice day! — Ben | ร่าง |
+| 2 | Hi there! The sun is shining today. Don't forget to water your plants. — Ben | ร่าง |
+| 3 | Hello! I found some extra seeds in my shop. I hope they grow big and strong. — Ben | ร่าง |
+| 4 | Good morning! It might rain later, so bring an umbrella. Here are some seeds for you. — Ben | ร่าง |
+| 5 | Hi! My customers love fresh vegetables. Please bring me some when they're ready. — Ben | ร่าง |
+| 6 | Hello, neighbor! These seeds are a little gift. See you at the market! — Ben | ร่าง |
+| 7 | Good morning! I planted carrots behind my shop yesterday. Let's grow a garden together! — Ben | ร่าง |
+| – | Your farm opens at level 4. Keep practicing, and I'll send you seeds! — Ben (ฉบับเมื่อยังไม่เปิดไร่) | ร่าง |
+
+## V0.20 ร้านเมล็ดพันธุ์ของ Ben (PR D)
+
+| ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
+|---|---|---|---|
+| Welcome to my seed shop! | เปิดร้าน | Ben | ร่าง |
+| What would you like? | จ่ายเงินตอนซื้อ | Ben | ร่าง |
+| Here you are. Happy planting! | ซื้อสำเร็จ | Ben | ร่าง |
+| How many carrots do you have? | ขาย (เปลี่ยนชื่อพืชได้ 6 แบบ) | Ben | ร่าง |
+| Thank you! These look fresh. | ขายสำเร็จ | Ben | ร่าง |
+| Sorry, I can't buy any more today. Come back tomorrow! | งบ Ben หมด | Ben | ร่าง |
+| I need three carrots and a tulip for a picnic. | คำสั่งซื้อ | Ben | ร่าง |
+| Could you bring me two daisies, please? | คำสั่งซื้อ | Ben | ร่าง |
+| My customer wants four carrots for soup. | คำสั่งซื้อ | Ben | ร่าง |
+| I'd like two tulips and two daisies for my shop. | คำสั่งซื้อ | Ben | ร่าง |
+| Can you bring me three ears of corn? | คำสั่งซื้อ | Ben | ร่าง |
+| I need one rose for a birthday card. | คำสั่งซื้อ | Ben | ร่าง |
+| A family wants corn and carrots for dinner. Two of each, please. | คำสั่งซื้อ | Ben | ร่าง |
+| Please bring me two red roses and one tulip. | คำสั่งซื้อ | Ben | ร่าง |
+| I need one big pumpkin for the festival. | คำสั่งซื้อ | Ben | ร่าง |
+| Could you bring two pumpkins for pumpkin soup? | คำสั่งซื้อ | Ben | ร่าง |
+| I'm making a salad. Can you bring five carrots? | คำสั่งซื้อ | Ben | ร่าง |
+| I need three daisies and three tulips for a wedding. | คำสั่งซื้อ | Ben | ร่าง |
+| Thank you! That's exactly what I needed. | ส่งคำสั่งซื้อสำเร็จ | Ben | ร่าง |
