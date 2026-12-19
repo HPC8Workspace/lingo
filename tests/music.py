@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     assert p('s.music') == {'on': False, 'vol': 70}
     page.wait_for_timeout(1200)
     assert not p('musicStats().running')
-    # Settings shows the version and, for a local build, no run number.
+    # Settings shows the version.
     p('settings()')
     assert '0.19.0' in page.locator('dialog').inner_text()
     page.close()

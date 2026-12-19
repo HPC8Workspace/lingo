@@ -68,13 +68,14 @@ with sync_playwright() as pw:
     # ---- 3. Lesson answers no longer rename the player.
     src = p('answer.toString()')
     assert 's.name=' not in src, 'a lesson answer must not change the name'
-    # ---- 4. Settings: the name can be changed, the version is shown without a run number in a local build.
+    # ---- 4. Settings: the name can be changed, the version is shown.
     p('settings()')
     page.fill('#nickname', 'Leo')
     page.get_by_role('button', name='บันทึก').first.click()
     assert p('s.name') == 'Leo'
     p('settings()')
-    assert '0.19.0' in page.locator('dialog').inner_text() and '(run' not in page.locator('dialog').inner_text()
+    # A local build shows "0.19.0"; the Actions build shows "0.19.0 (run N)".
+    assert __import__('re').search(r'0\.19\.0( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
     page.close()
 
     # ---- 5. Man's wardrobe: nine outfits paired with the women's by slot (price and level), slot 0 hidden.
