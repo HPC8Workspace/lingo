@@ -2,8 +2,10 @@ package th.lingotown.adventure;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.*;
 import android.speech.*;
 import android.view.*;
@@ -13,12 +15,18 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 public final class TownActivity extends Activity {
+    private static final int MIC = 99, SAVE_FILE = 41, OPEN_FILE = 42;
+    // One byte over the game's 250 KB limit, so the game still rejects an oversized file.
+    private static final int MAX_SAVE = 250001;
+    private static final String HOST = "lingotown.invalid";
     private WebView game;
     private SpeechRecognizer recognizer;
     private int pending = -1;
-    private boolean active;
+    private boolean active, allowOnline, deviceFailed;
+    private String outgoingSave;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable timeout = () -> reply(pending, null);
 
@@ -44,18 +52,28 @@ public final class TownActivity extends Activity {
         cfg.setMediaPlaybackRequiresUserGesture(false);
         cfg.setAllowContentAccess(false);
         cfg.setAllowFileAccess(false);
-        cfg.setBlockNetworkLoads(true);
+        // No setBlockNetworkLoads: it can refuse the game's own intercepted page. shouldInterceptRequest
+        // below answers every request itself, so nothing reaches the network.
         cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         game.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){return true;}
+            // The bundled game is about 22 MB, too large for loadDataWithBaseURL (the page stays white).
+            // It is streamed from the APK's assets instead. Every other request gets an empty 404,
+            // so the game still makes no web requests and keeps its https://lingotown.invalid save origin.
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){
+                Uri url=req.getUrl();
+                if(HOST.equals(url.getHost()) && "/index.html".equals(url.getPath())){
+                    try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));}
+                    catch(IOException ex){/* falls through to 404 */}
+                }
+                WebResourceResponse none=new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
+                none.setStatusCodeAndReasonPhrase(404,"Not Found");
+                return none;
+            }
         });
         game.addJavascriptInterface(new VoiceControl(),"TownVoice");
-        try(InputStream input=getAssets().open("index.html"); ByteArrayOutputStream output=new ByteArrayOutputStream()){
-            byte[] buf=new byte[32768]; int n;
-            while((n=input.read(buf))!=-1)output.write(buf,0,n);
-            // Local storage origin only. No web requests or remote game code.
-            game.loadDataWithBaseURL("https://lingotown.invalid/", output.toString("UTF-8"), "text/html","UTF-8",null);
-        }catch(IOException ex){throw new IllegalStateException("Missing bundled game",ex);}
+        game.addJavascriptInterface(new SaveControl(),"TownSave");
+        game.loadUrl("https://"+HOST+"/index.html");
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
     }
 
@@ -72,7 +90,15 @@ public final class TownActivity extends Activity {
         game.evaluateJavascript("if(typeof audio!=='undefined')audio.pause()",null);
         game.onPause();super.onPause();
     }
-    @Override protected void onDestroy(){stop();game.removeJavascriptInterface("TownVoice");game.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){
+        stop();
+        game.removeJavascriptInterface("TownVoice");
+        game.removeJavascriptInterface("TownSave");
+        game.destroy();super.onDestroy();
+    }
+
+    // Voice: the offline recognizer first. The device's standard recognizer may send audio online,
+    // so it is used only after the player agreed in the game (online=true).
     private void stop(){
         pending=-1;handler.removeCallbacks(timeout);
         if(recognizer!=null){SpeechRecognizer sr=recognizer;recognizer=null;sr.cancel();sr.destroy();}
@@ -83,15 +109,23 @@ public final class TownActivity extends Activity {
         String words=phrases==null?"[]":new JSONArray(phrases).toString();
         game.evaluateJavascript("voiceReply("+id+","+words+")",null);
     }
+    private void askOnline(int id){
+        if(id<0 || pending!=id)return;
+        stop();
+        game.evaluateJavascript("voiceReply("+id+",[],true)",null);
+    }
+    private boolean onDevice(){
+        return !deviceFailed && Build.VERSION.SDK_INT>=31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+    }
     public final class VoiceControl {
-        @JavascriptInterface public void listen(int id){
+        @JavascriptInterface public void listen(int id,boolean online){
             runOnUiThread(()->{
-                stop();pending=id;
-                if(!active || Build.VERSION.SDK_INT<31 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(TownActivity.this)){
-                    reply(id,null);return;
-                }
+                stop();pending=id;allowOnline=online;
+                boolean device=onDevice(),standard=SpeechRecognizer.isRecognitionAvailable(TownActivity.this);
+                if(!active || !(device || standard)){reply(id,null);return;}
+                if(!device && !online){askOnline(id);return;}
                 if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)
-                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},99);
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC);
                 else startVoice(id);
             });
         }
@@ -99,18 +133,37 @@ public final class TownActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code,String[] requested,int[] result){
         super.onRequestPermissionsResult(code,requested,result);
-        if(code!=99 || pending<0)return;
+        if(code!=MIC || pending<0)return;
         if(result.length>0 && result[0]==PackageManager.PERMISSION_GRANTED)
             handler.post(()->{if(pending>=0)startVoice(pending);});
         else reply(pending,null);
     }
-    private void startVoice(final int id){
-        if(Build.VERSION.SDK_INT<31 || !active){reply(id,null);return;}
+    private void startVoice(int id){begin(id,onDevice());}
+    private static boolean unsupported(int code){
+        return code==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || code==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+            || code==SpeechRecognizer.ERROR_SERVER_DISCONNECTED || code==SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT;
+    }
+    // The offline recognizer cannot take English on this device: skip it for the rest of the session.
+    private void fallback(int id){
+        if(id<0 || pending!=id)return;
+        deviceFailed=true;
+        stop();pending=id;
+        if(SpeechRecognizer.isRecognitionAvailable(this))begin(id,false);
+        else reply(id,null);
+    }
+    private void begin(final int id,final boolean device){
+        if(!active){reply(id,null);return;}
+        if(!device && !allowOnline){askOnline(id);return;}
         try{
-            recognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+            recognizer=device && Build.VERSION.SDK_INT>=31
+                ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+                : SpeechRecognizer.createSpeechRecognizer(this);
             recognizer.setRecognitionListener(new RecognitionListener(){
                 public void onResults(Bundle data){reply(id,data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION));}
-                public void onError(int code){reply(id,null);}
+                public void onError(int code){
+                    if(device && unsupported(code))handler.post(()->fallback(id));
+                    else reply(id,null);
+                }
                 public void onReadyForSpeech(Bundle hints){}
                 public void onBeginningOfSpeech(){}
                 public void onRmsChanged(float v){}
@@ -125,6 +178,68 @@ public final class TownActivity extends Activity {
                 .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true)
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,4);
             handler.postDelayed(timeout,18000);recognizer.startListening(i);
-        }catch(RuntimeException ex){reply(id,null);}
+        }catch(RuntimeException ex){
+            if(device)fallback(id);
+            else reply(id,null);
+        }
+    }
+
+    // Saves: WebView has no downloads or file inputs, so the game hands its save text to the
+    // system file picker here. The picker grants access to the one file the player chooses.
+    public final class SaveControl {
+        @JavascriptInterface public void exportSave(String text){
+            runOnUiThread(()->{
+                outgoingSave=text;
+                Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/json").putExtra(Intent.EXTRA_TITLE,"Magic-Lingo-Town-save.json");
+                if(text==null || !launch(i,SAVE_FILE)){outgoingSave=null;saveDone("error");}
+            });
+        }
+        @JavascriptInterface public void openSave(){
+            runOnUiThread(()->{
+                Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                if(!launch(i,OPEN_FILE))loadDone(null,"error");
+            });
+        }
+    }
+    private boolean launch(Intent i,int code){
+        try{startActivityForResult(i,code);return true;}
+        catch(ActivityNotFoundException ex){return false;}
+    }
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        Uri uri=result==RESULT_OK && data!=null?data.getData():null;
+        if(code==SAVE_FILE){
+            String text=outgoingSave;outgoingSave=null;
+            if(uri==null)saveDone(result==RESULT_OK?"error":"cancel");
+            else saveDone(text!=null && write(uri,text)?"saved":"error");
+        }else if(code==OPEN_FILE){
+            if(uri==null){loadDone(null,result==RESULT_OK?"error":"cancel");return;}
+            String text=read(uri);
+            loadDone(text,text==null?"error":"ok");
+        }
+    }
+    private boolean write(Uri uri,String text){
+        try(OutputStream out=getContentResolver().openOutputStream(uri,"w")){
+            if(out==null)return false;
+            out.write(text.getBytes(StandardCharsets.UTF_8));
+            return true;
+        }catch(IOException|RuntimeException ex){return false;}
+    }
+    private String read(Uri uri){
+        try(InputStream in=getContentResolver().openInputStream(uri); ByteArrayOutputStream buf=new ByteArrayOutputStream()){
+            if(in==null)return null;
+            byte[] chunk=new byte[8192]; int n;
+            while(buf.size()<MAX_SAVE && (n=in.read(chunk))!=-1)buf.write(chunk,0,Math.min(n,MAX_SAVE-buf.size()));
+            return new String(buf.toByteArray(),StandardCharsets.UTF_8);
+        }catch(IOException|RuntimeException ex){return null;}
+    }
+    // Posted so the game hears back after the activity has resumed from the picker.
+    private void saveDone(String state){
+        handler.post(()->game.evaluateJavascript("typeof nativeSaveDone==='function'&&nativeSaveDone('"+state+"')",null));
+    }
+    private void loadDone(String text,String state){
+        String value=text==null?"null":JSONObject.quote(text);
+        handler.post(()->game.evaluateJavascript("typeof nativeSaveText==='function'&&nativeSaveText("+value+",'"+state+"')",null));
     }
 }
