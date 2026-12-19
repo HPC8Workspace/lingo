@@ -333,6 +333,8 @@ dialog.excursion{width:min(820px,95vw)}
 .fieldBar,.fieldDock,.fieldPassport,.fieldOverview{position:absolute;z-index:10;display:flex;align-items:center}
 .fieldBar{top:max(2.5%,env(safe-area-inset-top));left:max(2%,env(safe-area-inset-left));right:max(2%,env(safe-area-inset-right));justify-content:space-between;align-items:flex-start;pointer-events:none}
 .fieldBar button{pointer-events:auto}
+.fieldCorner{display:flex;flex-direction:column;align-items:flex-end;gap:.5em;pointer-events:none}
+.fieldCorner>*{position:static;flex:none;margin:0}
 .fieldBar .townBack,.fieldOverview,.fieldPassport{display:flex;justify-content:center;align-items:center;gap:.42em;padding:.48em 1.04em;height:3.1em}
 .fieldTime{width:3.1em;height:3.1em;padding:.32em}
 .fieldTime img,.fieldPassport img{width:2.15em;height:2.15em}
@@ -429,7 +431,8 @@ dialog.excursion{width:min(820px,95vw)}
 /* Spring festival */
 .funEntry,.fieldLove{display:flex;align-items:center;justify-content:center;position:absolute;z-index:8;gap:.32em;padding:0 1.1em;height:3.2em;background:linear-gradient(#fff4ef,#ffc7cb);color:#823d40;right:3.5%;bottom:4.2%;font-size:clamp(14px,calc(2 * var(--u)),25px)}
 .funEntry img,.fieldLove img{height:2em;width:2em}
-.fieldLove{font-size:1em;z-index:11;top:calc(max(2.5%,env(safe-area-inset-top)) + 4em);bottom:auto;right:2%;padding:0 .77em;height:2.7em}
+.fieldLove{font-size:1em;z-index:11;padding:0 .77em;height:2.7em}
+.fieldCorner .fieldLove{position:static}
 .fieldLove img{width:1.55em;height:1.55em}
 .funGrid,.looks,.duos,.dressing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .duos,.dressing{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -513,7 +516,6 @@ dialog.excursion{width:min(820px,95vw)}
 @media(max-aspect-ratio:9/10){
  .funEntry{top:calc(10% + 5.6em);bottom:auto;right:4%;font-size:clamp(11px,2.8vw,20px);width:5.2em;height:5.2em;gap:1px;padding:0;flex-direction:column;border-radius:1.4em}
  .funEntry img{width:2.6em;height:2.6em}
- .fieldLove{top:calc(max(1.7%,env(safe-area-inset-top)) + 4.6em)}
 }
 @media(max-height:500px) and (orientation:landscape){
  .funEntry{font-size:2.6vh}
@@ -559,7 +561,7 @@ dialog.excursion{width:min(820px,95vw)}
 
 .tripBar .townPhone{background:linear-gradient(#f4ffed,#c7e8cf);color:#285c42;padding:0 .55em}
 .tripBar .townPhone img{width:1.65em;height:1.65em}
-.fieldBar .townPhone{position:absolute;right:4.1em;top:0;min-height:3.1em;display:flex;gap:.15em;align-items:center;padding:0 .45em;background:linear-gradient(#f4ffed,#c7e8cf);color:#285c42}
+.fieldBar .townPhone{min-height:3.1em;display:flex;gap:.15em;align-items:center;padding:0 .45em;background:linear-gradient(#f4ffed,#c7e8cf);color:#285c42}
 .fieldBar .townPhone img{width:1.5em;height:1.5em}
 .fieldHost{transition:left .65s ease,top .65s ease}
 .dailyCards{margin:.55em 0}
@@ -573,7 +575,7 @@ dialog.excursion{width:min(820px,95vw)}
 .dailyItems img,.dailyTray img{height:3em;width:3em;object-fit:contain}
 @media (max-aspect-ratio:9/10){
  .tripBar .townPhone{position:absolute;left:calc(5.2em + 11px);height:4.2em;width:4.2em}
- .fieldBar .townPhone{top:3.85em;right:0;min-height:2.7em;font-size:.87em}
+ .fieldBar .townPhone{min-height:2.7em;font-size:.87em}
 }
 @media (min-aspect-ratio:901/1000) and (max-aspect-ratio:1.65/1){
  .tripBar .townPhone{position:absolute;left:0;bottom:calc(100% + .55em)}
@@ -708,3 +710,20 @@ dialog.excursion{width:min(820px,95vw)}
 details summary{font-weight:900;cursor:pointer}
 .dock .dockLock{position:absolute;top:.15em;right:.45em;width:1.7em;height:1.7em;display:grid;place-items:center;background:#fffcf1;border-radius:50%;box-shadow:0 1px 3px #9b552a66}
 .dock .dockLock img{height:1.15em;width:1.15em;filter:none}
+
+/* V0.19: start screen, the man's hair row, hat switch, closet slots without a picture yet */
+.startup .bar .round{display:none}
+.startMirror{display:block;margin:0 auto;width:min(52%,190px);padding:6px}
+.startMirror img{display:block;height:clamp(120px,22svh,190px);object-fit:contain;width:100%}
+.sexes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.startForm .hair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.startForm .hair4,.salonHair .hair.hair4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.startForm .hair button{display:grid;justify-items:center;padding:.35em .2em}
+.startForm .hair img{height:clamp(52px,10svh,92px);width:100%;object-fit:contain}
+.startForm .paints{justify-content:center;gap:9px}
+#startWarn{color:#a23a3a;min-height:1.2em}
+.hatSwitch{margin-top:.3em}
+.card.soon{opacity:.6;border-style:dashed;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card.soon .emptyOrnament{height:clamp(40px,8svh,76px);display:grid;place-items:center;font-size:2em;color:#b58a5f}
+small.version{text-align:center;opacity:.7}
+
