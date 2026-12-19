@@ -54,6 +54,7 @@ const locals=[
 ]
 
 const localArt=i=>i>=4?'g'+(i-4):4+i
+const localIcon=i=>i>=4?'gi'+(i-4):4+i
 const localName=i=>i>=4?locals[i-4][0]:places[i][2]
 const flowerNames=['ทิวลิป','เดซี่','กุหลาบ']
 const socialButton=()=>`<button class="primary pink" onclick="social()">${pic(29,'inline')} หนุ่ม ๆ ต่างเมือง · ${s.dates.length}/4 เดต</button>`

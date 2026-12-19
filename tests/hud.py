@@ -7,8 +7,9 @@ browser_path = next(p for p in ('/usr/bin/chromium', '/usr/bin/google-chrome') i
 SAVE = """localStorage.setItem('lingo-town-homes-v1',JSON.stringify({name:'Mali',coins:900,stars:5,wear:100,own:[0,100],
 growth:{xp:9000,shown:20,got:{},today:{day:0,by:{}},open:[1,2,3]}}))"""
 VIEWS = {'narrow 360x740': (360, 740), 'narrow 360x800': (360, 800), 'tall 20:9 portrait': (412, 915),
-         'phone 390x805': (390, 805), 'long 20:9 landscape': (915, 412), 'small landscape': (740, 360)}
-SCENES = {'beach': (0, 3), 'farm': (1, 3), 'market': (5, 2)}   # scene: (journey id, buttons expected in the corner)
+         'phone 390x805': (390, 805), 'long 20:9 landscape': (915, 412), 'small landscape': (740, 360),
+         '20:9 360x800': (360, 800), '20:9 landscape 800x360': (800, 360), 'tiny 320x568': (320, 568)}
+SCENES = {'beach': (0, 3), 'farm': (1, 3), 'pine': (2, 3), 'cave': (3, 3), 'market': (5, 2)}   # scene: (journey id, buttons expected in the corner)
 GAP = 0.5   # em, the same for every pair
 
 def box(page, selector):

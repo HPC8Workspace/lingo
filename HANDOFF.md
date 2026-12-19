@@ -61,12 +61,15 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/seasons.py
     python3 tests/app_bridge.py
     python3 tests/hud.py
+    python3 tests/scale.py
     python3 tests/start.py
     python3 tests/music.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
 tests/hud.py ตรวจปุ่มมุมขวาบนของฉากนอกบ้าน (หาด ไร่ ตลาด) ว่าอยู่ใน .fieldCorner คอลัมน์เดียว ไม่ทับกันและไม่ทับปุ่มอื่นที่จอ 360 px ถึง 915x412
+
+tests/scale.py ตรวจว่าผู้เล่น (ชาย/หญิง ทุกทรงผม มี/ไม่มีหมวก) สูงต่างจาก NPC ไม่เกิน 10% ในตลาด ร้านดอกไม้ และหน้าต่างคุย, หนุ่ม ๆ ใหญ่กว่า NPC chibi 1.15 เท่า, เก็บภาพฉากไว้ที่ tests/shots (ไม่เข้า git)
 
 tests/start.py ตรวจหน้าเริ่มเกม ตู้เสื้อผ้าชาย การ์ด "เร็วๆ นี้" คำสรรพนาม เซฟเก่า การตรวจเซฟสำรอง และเลขรุ่นกับ run number
 

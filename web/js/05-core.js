@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),world=$('#world'),panel=$('#panel'),toast=$('#toast')
-const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img draggable="false" alt="" class="'+c+'" src="'+art[i]+'">'
+const isRomance=i=>typeof i==='string'&&/^(g\d|mina|hana|ruby|iris)$/.test(i)   // the eight slender romance characters (tools/npcs.py)
+const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img draggable="false" alt="" class="'+c+(isRomance(i)?' guy':'')+'" src="'+art[i]+'">'
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
@@ -89,7 +90,7 @@ function show(icon,title,html,tag='',stage=false){
  panel.classList.remove('excursion')
  pauseRegion();stopWalking()
  halt()
- panel.innerHTML='<div class="bar">'+pic(icon)+'<h2 id="heading">'+title+'</h2>'+tag+'<button class="round" aria-label="ปิด" onclick="closePanel()">'+ico('close')+'</button></div>'+levelNote()+(stage?html:'<div class="pad">'+html+'</div>')
+ panel.innerHTML='<div class="bar">'+pic(/^g\d$/.test(icon)?'gi'+icon.slice(1):icon)+'<h2 id="heading">'+title+'</h2>'+tag+'<button class="round" aria-label="ปิด" onclick="closePanel()">'+ico('close')+'</button></div>'+levelNote()+(stage?html:'<div class="pad">'+html+'</div>')
  if(!panel.open)panel.showModal()
  panel.scrollTop=0
 }

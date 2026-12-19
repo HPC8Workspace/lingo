@@ -203,7 +203,7 @@ function refreshRegion(){
  $('.fieldDock').innerHTML=`<button onclick="guideNext()" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${n}/3</b></span></button>
  ${shop?'':`<button class="clues" onclick="bonusNext()"><i>?</i> ${side}/2</button>`}
  ${groveGate()?'<button class="clues" onclick="approachGrove()">สวนลับ</button>':''}
- <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localArt(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
+ <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localIcon(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
 }
 function guideNext(){
  const j=[0,1,2].find(i=>!known(region.d,i))

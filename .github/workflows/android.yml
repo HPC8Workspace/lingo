@@ -48,6 +48,7 @@ jobs:
           python tests/seasons.py
           python tests/app_bridge.py
           python tests/hud.py
+          python tests/scale.py
           python tests/start.py
           python tests/music.py
 

@@ -117,7 +117,7 @@ const blankPicture=(w,h)=>'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/
 function figPicture(look,c='',hi=false){
  const {id,h,t,a}=look,hat=look.hat!==false,key=[id,h,t,a||0,hat?1:0,hi?1:0].join('.'),cached=combinedLooks.get('b'+key)
  const box=figBox[sexOfId(id)],w=hi?box.LW:box.W,ht=hi?box.LH:box.H
- return `<img draggable="false" alt="" class="${c}" src="${cached||blankPicture(w,ht)}"${cached?'':` data-fig="${key}" onload="paintFig(this)"`}>`
+ return `<img draggable="false" alt="" class="${c} fig fig-${sexOfId(id)}${hat?'':' nohat'}" src="${cached||blankPicture(w,ht)}"${cached?'':` data-fig="${key}" onload="paintFig(this)"`}>`
 }
 async function figCompose(id,h,t,a,hat,hi){
  const sex=sexOfId(id),box=figBox[sex],parts=figArt[sex]
