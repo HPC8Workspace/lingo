@@ -75,13 +75,18 @@ function nightHint(){msg(sleepThai+'\n'+sleepLine)}
 function sleepNote(){return '<div class="card note" role="status"><b>'+sleepThai+'</b><small lang="en">'+sleepLine+'</small></div>'}
 
 // Tapping the bed or sofa: asks first, because both are also vocabulary spots.
+// What is still open today, as one sentence: the same data as the task list (dailyTasks in 50-daily.js).
+function openTasksText(){
+ const t=dailyTasks(),friends=t.friends.filter(x=>!x.done),shifts=t.shifts.filter(x=>!x.done)
+ return friends.length||shifts.length?'ยังไม่ได้ทำวันนี้: '+[friends.length?'ภารกิจ '+friends.map(x=>x.name).join(' · '):'',shifts.length?'งานร้าน '+shifts.map(x=>x.where).join(' · '):''].filter(Boolean).join(' · ')
+  :'ทำงานของวันนี้ครบแล้ว'
+}
 function sleepAsk(){
- const state=dailyState(),day=state.day
- const quests=state.quests.filter(d=>d!==day).length,shifts=jobState().lastDay.filter(d=>d!==day).length
+ const day=dailyState().day
  const spot=s.house>=1?'เตียงในห้องนอน':'โซฟาในห้องนั่งเล่น'
  show(65,'นอนพักไหม',`<div class="title">${pic(65,'tryon')}<h3>${spot}</h3></div>
  <p>นอนแล้วจะขึ้นวันที่ ${day+1} ตื่นมาเป็นเช้าที่บ้าน</p>
- <div class="card">${quests||shifts?'ยังไม่ได้ทำวันนี้: ภารกิจเพื่อน '+quests+' งาน · งานร้าน '+shifts+' ร้าน':'ทำงานของวันนี้ครบแล้ว'}</div>
+ <div class="card">${openTasksText()}</div>
  <button class="primary" onclick="sleepConfirm()">Good night! · นอนเลย</button>
  <button class="soft" onclick="closePanel()">ยังก่อน</button>
  <button class="link" onclick="homeWord(${s.house>=1?3:1})">ดูคำศัพท์</button>`)
@@ -108,12 +113,12 @@ function sleepWake(){
  enterHouse(s.house,sleepRoom())
  updatePhone()
 }
+// What opened again this morning, by name. Only a card the player asked for by sleeping: never shown when the game starts.
 function morningNotes(){
- const state=dailyState(),day=state.day
- const quests=state.quests.filter(d=>d!==day).length,shifts=jobState().lastDay.filter(d=>d!==day).length
+ const t=dailyTasks(),friends=t.friends.filter(x=>!x.done),shifts=t.shifts.filter(x=>!x.done)
  const notes=[]
- if(quests)notes.push('ภารกิจของ Mia และ Lily เปิดใหม่แล้ว')
- if(shifts)notes.push('งานพิเศษที่ร้านเปิดใหม่แล้ว')
+ if(friends.length)notes.push('ภารกิจเพื่อนเปิดใหม่: '+friends.map(x=>x.name).join(' และ '))
+ if(shifts.length)notes.push('งานพิเศษเปิดใหม่: '+shifts.map(x=>x.where).join(' · '))
  return notes
 }
 function morningCard(day=dailyState().day){
@@ -121,5 +126,6 @@ function morningCard(day=dailyState().day){
  show(65,'Good morning! · Day '+day,`<div class="title"><h2 lang="en">Day ${day}</h2><small>วันที่ ${day}</small></div>
  ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',false)}
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
- <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>`)
+ <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
+ ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
 }

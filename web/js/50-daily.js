@@ -14,11 +14,32 @@ function dailyLocation(index){
 function dailyVisitor(shop){
  return dailyPeople.findIndex((_,index)=>dailyLocation(index)===shop)
 }
+// Done today: only the visiting friend's task of this game day, so it comes back after sleeping.
+// A lesson cleared for good (cleared()) is a separate thing and never answers this.
 function shopTaskDone(shop,visitor){
- if(cleared(shop))return true
  if(visitor<0)return false
  const state=dailyState()
  return state.quests[visitor]===state.day
+}
+// The check or "!" inside a shop: today's task if a friend visits, otherwise (no daily task there) the lesson.
+const shopMarkDone=(shop,visitor)=>visitor<0?cleared(shop):shopTaskDone(shop,visitor)
+// Everything to do today, from one place: the map marks, the task list, the sleep sheet, the morning card and the dot on the task button.
+function dailyTasks(){
+ const state=dailyState()
+ return {
+  day:state.day,
+  friends:dailyPeople.map((person,index)=>({index,name:person.name,icon:person.icon,where:places[dailyLocation(index)][1],done:state.quests[index]===state.day})),
+  shifts:jobsData.map((job,shop)=>({shop,title:job.title,where:places[shop][1],done:jobPaid(shop)}))
+ }
+}
+const dailyPending=()=>{const t=dailyTasks();return t.friends.filter(x=>!x.done).length+t.shifts.filter(x=>!x.done).length}
+function dailyBoard(){
+ const t=dailyTasks(),left=dailyPending()
+ const row=(x,action,icon,title)=>`<button class="card row" onclick="${action}">${pic(icon,'friend')}<div><h3>${title}</h3><small>${x.where}</small></div>${x.done?'<span class="chip">✓ ทำแล้ว</span>':ico('next')}</button>`
+ show(9,'ภารกิจวันนี้',`<div class="spread"><b>วันที่ ${t.day}</b><span class="chip">${left?'เหลือ '+left+' งาน':'ครบแล้ว'}</span></div>
+ <h3>ภารกิจเพื่อน</h3><div class="stack">${t.friends.map(x=>row(x,'dailyContact('+x.index+')',x.icon,x.name)).join('')}</div>
+ <h3>งานพิเศษที่ร้าน</h3><div class="stack">${t.shifts.map(x=>row(x,'jobDetails('+x.shop+')',jobMarks[x.shop],x.title)).join('')}</div>
+ <small>นอนแล้วทุกอย่างเปิดใหม่ในวันถัดไป</small><button class="soft" onclick="townPhone()">โทรศัพท์ชาวเมือง</button>`)
 }
 function dailyOrder(index){
  return dailyPeople[index].orders[(dailyState().day-1)%2]
@@ -58,7 +79,7 @@ function townPhone(){
  ${state.period===2?sleepNote():''}
  <div class="stack dailyCards">${dailyPeople.map((person,index)=>`<button class="card row" onclick="dailyContact(${index})">
  ${pic(person.icon,'friend')}<div><h3>${person.name}</h3><small>${places[dailyLocation(index)][1]} · ${state.quests[index]===state.day?'ช่วยแล้ววันนี้':'มีงานให้ช่วย'}</small></div><span class="chip">♥ ${state.friend[index]}</span></button>`).join('')}</div>
- <div class="grid"><button class="soft" onclick="jobsBoard()">งานพิเศษ</button><button class="soft" onclick="seasonCalendar()">ปฏิทินฤดูกาล</button><button class="soft" onclick="dailyStore()">ร้านของขวัญ</button><button class="soft" onclick="dailyMemories()">ความทรงจำ</button><button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${state.words.length}</button><button class="soft" onclick="social()">เพื่อนต่างเมือง</button></div>`)
+ <div class="grid"><button class="soft" onclick="dailyBoard()">ภารกิจวันนี้${dailyPending()?' · '+dailyPending():''}</button><button class="soft" onclick="jobsBoard()">งานพิเศษ</button><button class="soft" onclick="seasonCalendar()">ปฏิทินฤดูกาล</button><button class="soft" onclick="dailyStore()">ร้านของขวัญ</button><button class="soft" onclick="dailyMemories()">ความทรงจำ</button><button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${state.words.length}</button><button class="soft" onclick="social()">เพื่อนต่างเมือง</button></div>`)
 }
 function dailyContact(index){
  const state=dailyState(),person=dailyPeople[index],shop=dailyLocation(index)

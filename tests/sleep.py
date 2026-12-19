@@ -122,7 +122,8 @@ with sync_playwright() as pw:
     page.wait_for_selector('dialog[open]')
     text = page.locator('dialog').inner_text()
     assert 'Good morning! · Day %d' % (day0 + 1) in text and "Good morning! It's a new day." in text, text
-    assert 'ภารกิจของ Mia และ Lily เปิดใหม่แล้ว' in text and 'งานพิเศษที่ร้านเปิดใหม่แล้ว' in text
+    assert 'ภารกิจเพื่อนเปิดใหม่: Mia และ Lily' in text and 'งานพิเศษเปิดใหม่: คาเฟ่ · ตลาด · ร้านดอกไม้' in text, text
+    assert 'ดูภารกิจวันนี้' in text
     assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 0       # new sentence: text only, no sound
     page.get_by_role('button', name='เริ่มวันใหม่').click()
     assert p('!!indoors') and p('indoors.room') == 0 and p('indoors.size') == 0 and not p('document.body.classList.contains("night")')
@@ -293,6 +294,71 @@ with sync_playwright() as pw:
         assert p("JSON.parse(localStorage.getItem('%s')).daily.day" % KEY) == day, name
     # The restored V0.19 backup can sleep too, and nothing in it changed key.
     assert p("localStorage.getItem('lingo-town-homes-v1')!==null")
+    page.close()
+
+
+    # ---- 10. Today's marks come back after sleeping; the lesson tick (for good) never goes. (UX fixes after the first phone test.)
+    cleared_all = {**OLD, 'done': {'0-0': 3, '0-1': 3, '0-2': 3, '0-3': 3}}
+    page = open_page(cleared_all)
+    p = page.evaluate
+    badge = lambda who: p("""(n)=>{const b=document.querySelector('.person[aria-label="'+n+'"] .badge');return b?{t:b.textContent.trim(),c:b.className}:null}""", who)
+    chip = lambda shop: p("""(n)=>{const c=document.querySelector('.spot[aria-label^="'+n+'"] .jobChip');return c?{t:c.textContent.trim(),done:c.classList.contains('done')}:null}""", shop)
+    ticks = lambda: p("document.querySelectorAll('.spot .tag .status').length")
+    assert p('count()') == 3 and p('cleared(0)') and p('cleared(1)') and p('cleared(2)')
+    # Day 1, every lesson cleared for good: the friends still have a "!", Ben has no daily task, the shops show "งาน".
+    assert badge('Mia')['t'] == '!' and 'ready' not in badge('Mia')['c'], badge('Mia')
+    assert badge('Lily')['t'] == '!' and badge('Ben') is None, (badge('Lily'), badge('Ben'))
+    assert chip('Café') == {'t': 'งาน', 'done': False} and chip('Flower') == {'t': 'งาน', 'done': False} and chip('Market')['t'] == 'งาน'
+    assert chip('School') is None and ticks() == 4
+    assert p('shopTaskDone(0,dailyVisitor(0))') is False and p('shopTaskDone(1,-1)') is False   # a cleared lesson is not "done today"
+    assert p('dailyPending()') == 5 and p("document.querySelectorAll('.dock .dot').length") == 1
+    # Doing Mia's task and the café shift turns their marks into today's small ticks.
+    p('dailyState().quests[0]=dailyState().day;jobState().lastDay[0]=jobDay();save();map()')
+    assert badge('Mia')['t'] == '✓' and 'today' in badge('Mia')['c'] and badge('Lily')['t'] == '!'
+    assert chip('Café') == {'t': '✓', 'done': True} and chip('Market')['t'] == 'งาน' and ticks() == 4
+    # The task list and the sleep sheet read the same data.
+    p('quests()')
+    page.get_by_role('button', name='ภารกิจวันนี้').click()
+    text = page.locator('dialog').inner_text()
+    assert 'ภารกิจวันนี้' in text and 'Mia' in text and 'Lily' in text and 'บาริสต้า' in text and 'เหลือ 3 งาน' in text, text
+    assert text.count('✓ ทำแล้ว') == 2, text
+    p('closePanel();enterHouse(0,0)')
+    p('document.querySelectorAll(".homeStar")[1].click()')
+    page.wait_for_selector('dialog[open]')
+    ask = page.locator('dialog').inner_text()
+    assert 'Lily' in ask and 'Mia' not in ask and 'ตลาด' in ask and 'ร้านดอกไม้' in ask and 'คาเฟ่' not in ask, ask
+    page.get_by_role('button', name='Good night! · นอนเลย').click()
+    sleeping_done(page)
+    page.wait_for_selector('dialog[open]')
+    page.get_by_role('button', name='ดูภารกิจวันนี้').click()                  # the morning card leads to the list
+    assert 'เหลือ 5 งาน' in page.locator('dialog').inner_text() and page.locator('dialog').inner_text().count('✓ ทำแล้ว') == 0
+    p('closePanel();map()')
+    assert badge('Mia')['t'] == '!' and 'ready' not in badge('Mia')['c'] and badge('Lily')['t'] == '!'
+    assert chip('Café') == {'t': 'งาน', 'done': False}
+    assert ticks() == 4 and p('cleared(0)') and p('count()') == 3, 'the lesson tick must not reset'
+    # The dot on the task button means "work left today", and goes when all of it is done.
+    assert p("document.querySelectorAll('.dock .dot').length") == 1
+    p('dailyState().quests=[dailyState().day,dailyState().day];jobState().lastDay=[jobDay(),jobDay(),jobDay()];save();map()')
+    assert p("document.querySelectorAll('.dock .dot').length") == 0 and p('dailyPending()') == 0
+    assert badge('Mia')['t'] == '✓' and badge('Lily')['t'] == '✓'
+    # Inside the café (a friend visits): "!" until today's task is done, then the check, and the next day "!" again.
+    p('dailyState().quests=[0,0];save()')
+    p('journey(4)')
+    page.wait_for_selector('.fieldHost .badge')
+    host = lambda: p("(()=>{const b=document.querySelector('.fieldHost .badge');return {t:b.textContent.trim(),hidden:b.hidden}})()")
+    assert host() == {'t': '!', 'hidden': False}, host()
+    p('dailyState().quests[0]=dailyState().day;refreshRegion()')
+    assert host()['hidden'] is True
+    p('goSleep()')
+    sleeping_done(page)
+    page.wait_for_selector('dialog[open]')
+    p('closePanel();journey(4)')
+    page.wait_for_selector('.fieldHost .badge')
+    assert host() == {'t': '!', 'hidden': False}, host()
+    # Ben's market has no visiting friend: a cleared lesson still means nothing is open there.
+    p('journey(5)')
+    page.wait_for_selector('.fieldHost .badge', state='attached')
+    assert host()['hidden'] is True
     page.close()
 
     assert not errors, errors

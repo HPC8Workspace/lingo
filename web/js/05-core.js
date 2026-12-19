@@ -40,17 +40,27 @@ const currency=(n=s.coins,k=14)=>'<span class="cost">'+pic(k)+n+'</span>'
 function paint(){
 const loc=[[23,38.8,19,44.3,20],[79.6,38.7,80,44.6,30],[80.5,71.2,79,68.2,27],[50,34,50,32.7,31],[23.6,70.7,21.5,67.7,12]]
 function xy([x,y,a,b]){return '--x:'+x+'%;--y:'+y+'%;--mx:'+a+'%;--my:'+b+'%'}
+// Above a head: a red "!" while today's friend task is open (it returns every day), a small tick once it is done today,
+// and the old lesson cue only while that shop's lesson is not cleared.
+function npcBadge(i,me,visitor,cue){
+ if(me)return ''
+ if(visitor>=0&&!shopTaskDone(i,visitor))return '<span class="badge" role="img" aria-label="มีภารกิจวันนี้">!</span>'
+ if(!cleared(i))return '<span class="badge '+(cue?'':'ready')+'">'+(cue?'!':'•••')+'</span>'
+ return visitor>=0?'<span class="badge ready today" role="img" aria-label="ภารกิจวันนี้ทำแล้ว">✓</span>':''
+}
 function npc(i,points){
 let me=i===4, cue=i===next()
 const visitor=me?-1:dailyVisitor(i),actor=visitor<0?i:dailyPeople[visitor].shop
 const title=me?'แต่งตัว':places[actor][2]
-return '<button class="person '+(me?'main':'')+'" style="'+xy(points)+'" aria-label="'+title+'" onclick="'+(me?'closet()':'greet('+i+')')+'">'+(me?worn('actor'):pic(actor+4,'actor'))+(me||shopTaskDone(i,visitor)?'':'<span class="badge '+(cue?'':'ready')+'">'+(cue?'!':'•••')+'</span>')+'</button>'
+return '<button class="person '+(me?'main':'')+'" style="'+xy(points)+'" aria-label="'+title+'" onclick="'+(me?'closet()':'greet('+i+')')+'">'+(me?worn('actor'):pic(actor+4,'actor'))+npcBadge(i,me,visitor,cue)+'</button>'
 }
 let dots=[[9,38],[49,41],[51.3,46],[13,87],[33,93],[82,91],[93,86],[6,67],[56,61],[37,56],[65,32],[52,39]]
 world.innerHTML='<div class="map">'+loc.map((p,i)=>{
 let name=i===4?'My Home':places[i][0]
-let status=i===4?'':cleared(i)?33:i===3&&count()<3?32:null
-return '<button class="spot" style="'+xy(p)+'" onclick="visit('+i+')" aria-label="'+name+'"><span class="tag">'+pic(p[4],i===0?'wide':'')+name+(status?pic(status,'status'):'')+'</span></button>'}).join('')+
+let status=i===4?'':cleared(i)?33:i===3&&count()<3?32:null   // the lesson tick: for good, never resets
+// Today's shift (resets when the player sleeps): a small "งาน" chip, a small tick once it is paid today.
+const shift=i<3?(jobPaid(i)?'<span class="jobChip done" role="img" aria-label="กะงานวันนี้ทำแล้ว">✓</span>':'<span class="jobChip">งาน</span>'):''
+return '<button class="spot" style="'+xy(p)+'" onclick="visit('+i+')" aria-label="'+name+(i<3&&!jobPaid(i)?' · มีงานวันนี้':'')+'"><span class="tag">'+pic(p[4],i===0?'wide':'')+name+shift+(status?pic(status,'status'):'')+'</span></button>'}).join('')+
 npc(0,[32.6,46.2,36,49.3])+npc(1,[68.7,45.8,63,49.3])+npc(2,[68.4,68.8,62,78.8])+npc(4,[50,77.7,50,70.3])+
 dots.map(([x,y],i)=>'<i class="shine" style="--x:'+x+'%;--y:'+y+'%;--d:-'+(i*.63)+'s"></i>').join('')+'</div>'+
 '<div class="top"><button class="profile cream" onclick="profile()" aria-label="โปรไฟล์ '+safe(s.name)+'"><span class="portrait">'+worn()+'</span><div class="playerInfo"><div class="playerName"><b>'+safe(s.name)+'</b><span class="lv">Lv. '+playerLevel()+'</span></div><div class="progress" title="'+levelBar()+'"><i style="--p:'+levelInfo().pct+'%"></i></div></div></button>'+
@@ -100,7 +110,7 @@ function taskList(d=s.lv,onlyShops=false){
  return places.slice(0,onlyShops?3:4).map((p,i)=>'<button class="card row" onclick="go('+i+','+d+')">'+pic(i+4,'friend')+'<div><h3>'+p[0]+'</h3><div class="muted">'+(i===3?'ทดสอบฟัง พูด อ่าน พิมพ์':stories[d+1][i])+'</div></div>'+(cleared(i,d)?currency(cleared(i,d),13):i===3&&count()<3?pic(32,'inline'):ico('next'))+'</button>').join('')
 }
 function quests(d=s.lv){
- show(9,'ภารกิจ', '<button class="card row" onclick="companions()">'+pic(40,'inline')+'<div>ภารกิจลับ · สัตว์วิเศษ '+s.pets.length+'/4</div>'+ico('next')+'</button><div class="spread">'+[0,1,2].map(j=>'<button class="'+(d===j?'primary':'soft')+'" onclick="quests('+j+')" '+(j>s.lv?'disabled':'')+'>'+(j>s.lv?pic(32,'inline'):'')+' ขั้น '+(j+1)+'</button>').join('')+'</div><div class="spread"><h3>'+stories[0][d]+'</h3>'+currency(s.stars,13)+'</div><div class="stack">'+taskList(d)+'</div><small>ทำภารกิจทั้ง 3 ร้านให้ครบ แล้วไปโรงเรียนเพื่อผ่านด่าน • เล่นซ้ำเพื่อเก็บดาวเพิ่มได้</small>')
+ show(9,'ภารกิจ', '<button class="card row" onclick="dailyBoard()">'+pic(9,'inline')+'<div>ภารกิจวันนี้</div>'+(dailyPending()?'<span class="chip">เหลือ '+dailyPending()+'</span>':'<span class="chip">✓</span>')+ico('next')+'</button><button class="card row" onclick="companions()">'+pic(40,'inline')+'<div>ภารกิจลับ · สัตว์วิเศษ '+s.pets.length+'/4</div>'+ico('next')+'</button><div class="spread">'+[0,1,2].map(j=>'<button class="'+(d===j?'primary':'soft')+'" onclick="quests('+j+')" '+(j>s.lv?'disabled':'')+'>'+(j>s.lv?pic(32,'inline'):'')+' ขั้น '+(j+1)+'</button>').join('')+'</div><div class="spread"><h3>'+stories[0][d]+'</h3>'+currency(s.stars,13)+'</div><div class="stack">'+taskList(d)+'</div><small>ทำภารกิจทั้ง 3 ร้านให้ครบ แล้วไปโรงเรียนเพื่อผ่านด่าน • เล่นซ้ำเพื่อเก็บดาวเพิ่มได้</small>')
 }
 function overview(){
  show(8,'แผนที่เมือง','<h3>บทเรียนขั้น '+(s.lv+1)+' · '+stories[0][s.lv]+'</h3><p>แตะร้านหรือชาวเมืองเพื่อพูดคุย มองหาเครื่องหมาย ! เพื่อไปภารกิจแนะนำ ลองฟังเสียงแล้วตอบเป็นภาษาอังกฤษ</p><button class="primary" onclick="quests()">ดูภารกิจ '+count()+' / 3 '+ico('next')+'</button><button class="soft" onclick="closePanel()">สำรวจเมืองต่อ</button>')
