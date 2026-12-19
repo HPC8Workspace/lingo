@@ -5,7 +5,31 @@
 ## ซอร์สที่ต้องแก้
 
 - web/frame.html เป็นโครงหน้าจอ แผนที่และกล่องโต้ตอบ ส่วน web/theme.css ดูแลขนาดจอ การซ้อนภาพและแอนิเมชัน
-- web/game.js รวมข้อมูลบทเรียน ตัวละครและตรรกะเกม ค้นหา map() สำหรับแผนที่, record() สำหรับไมค์, dailyBackup() และ dailyRestore() สำหรับเซฟ, decorEditor() สำหรับบ้าน และ seasonCalendar() สำหรับเทศกาล
+- โค้ดเกมอยู่ใน web/js/ เป็นสคริปต์ธรรมดาหลายไฟล์ ชื่อขึ้นต้นด้วยเลขสองหลัก pack.py ต่อไฟล์ตามลำดับชื่อเป็นสคริปต์เดียวฝังลงหน้าเว็บ ทุกไฟล์ใช้ตัวแปรและฟังก์ชันร่วมกัน ไม่มี module ลำดับไฟล์มีผล: ตารางข้อมูล const ต้องมาก่อนโค้ดที่ใช้ และ 80-boot.js ต้องอยู่ท้ายสุดเพราะเรียก map() ทันที ตั้งเลขห่างกันทีละ 5 เพื่อแทรกไฟล์ใหม่ได้ ห้ามมีสองไฟล์เลขเดียวกัน (tests/split_check.py ตรวจ) ไม่มี web/game.js อีกต่อไป
+
+### แผนที่ไฟล์ใน web/js/
+
+| ไฟล์ | เนื้อหา | ฟังก์ชันที่ใช้ค้นหา |
+|---|---|---|
+| 00-data.js | ตาราง art, places, บทสนทนา, ข้อสอบ, คำสั่งซื้อ, ระดับยาก | const art, talk, exam |
+| 05-core.js | ตัวช่วย $ pic ico, สถานะ s และ fresh, save(), toast, แผงเมนู, ตั้งค่า โปรไฟล์ | save, show, stage, bubble |
+| 10-lessons.js | บทเรียน แบบทดสอบ ไมค์ ให้รางวัลบทเรียน ตะกร้า ช่อดอกไม้ เรียงคำ | chat, test, record, finish |
+| 15-town-map.js | สัตว์เลี้ยง ถนน เดินในเมือง สมุดคำ ทบทวน | map, route, walkTo |
+| 20-home.js | คำศัพท์ใหม่ trips ห้องในบ้าน ขยายบ้าน เดินในบ้าน | housePlans, expandHome, enterHouse |
+| 25-field.js | พื้นที่นอกเมือง ร้านในเมือง คำศัพท์ลับ | districts, journey, fieldNotes |
+| 30-town-fun.js | festival, รางวัลมินิเกม, เกมคำศัพท์ | prize, vocab |
+| 35-salon.js | ชุด ทรงผม เครื่องประดับ ราคา แฟชั่นโชว์ | closet, buyLook, prices |
+| 40-social-games.js | มิตรภาพ ของหาย วิ่งแข่ง เก็บของ จัดดอกไม้ ระบายสี | social, race, coloring |
+| 45-travel-pets-mail.js | สมุดเดินทาง ดูแลสัตว์ จดหมาย ความเป็นส่วนตัวของเสียง | passport, mailbox, voiceReply |
+| 50-daily.js | วันและช่วงเวลา โทรศัพท์ ภารกิจรายวัน ร้านของขวัญ | dailyAdvance, townPhone |
+| 55-save.js | สำรอง ส่งออก ตรวจ และกู้เซฟ สะพาน TownSave | dailyBackup, dailyValidateBackup, dailyRestore |
+| 60-pals.js | สัตว์วิเศษ ไข่ สวนหิ่งห้อย | palContent, journey(grove) |
+| 65-jobs.js | งานร้าน ค่าจ้าง เงินออมบ้าน | jobsBoard, payForHome |
+| 70-decor.js | ของแต่งบ้าน ร้าน ตัวแก้ไขตำแหน่ง | decorItems, decorEditor |
+| 75-seasons.js | เทศกาลสี่ฤดู | seasonCalendar, fairBook |
+| 80-boot.js | nativeBack, เริ่มเกม, ลิงก์ ?play=, safetyInfo | map(), safetyInfo |
+
+มีชื่อฟังก์ชันซ้ำสองคู่ที่ตัวหลังทับตัวแรก คือ meet (15-town-map กับ 40-social-games) และ stride (20-home กับ 40-social-games) ลำดับไฟล์จึงมีผลต่อพฤติกรรม ควรเปลี่ยนชื่อในรุ่นถัดไปที่ทำได้ปลอดภัย ไฟล์ใหม่ให้ตั้งเลขแทรกกลาง เช่น 77-levels.js
 - web/assets/webp มีภาพ 209 ไฟล์ ใช้ 210 จุด, mp3 มีเสียง 335 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
 - android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 11 และ applicationId th.lingotown.adventure
@@ -23,6 +47,8 @@
 เปิดอีก terminal บน Linux ที่มี /usr/bin/chromium แล้วรันใน virtual environment
 
     python3 -m pip install playwright==1.62.0
+    python3 tests/split_check.py
+    python3 tests/smoke.py
     python3 tests/seasons.py
     python3 tests/app_bridge.py
 

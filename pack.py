@@ -14,8 +14,13 @@ def embed(match):
     return 'data:' + types[path.suffix] + ';base64,' + base64.b64encode(path.read_bytes()).decode()
 
 page = (web / 'frame.html').read_text(encoding='utf8')
-for name in ('theme.css', 'game.js'):
-    page = page.replace('@@' + name + '@@', (web / name).read_text(encoding='utf8'))
+parts = sorted((web / 'js').glob('*.js'))
+if not parts or any(not re.match(r'\d\d-[\w-]+\.js$', p.name) for p in parts):
+    raise ValueError('web/js needs files named like 00-name.js')
+# The files are one plain script, joined in name order. Keep bytes exact: no separators added.
+script = ''.join(p.read_text(encoding='utf8') for p in parts)
+page = page.replace('@@theme.css@@', (web / 'theme.css').read_text(encoding='utf8'))
+page = page.replace('@@game.js@@', script)
 page = re.sub(r'@@(assets/[\w./-]+)@@', embed, page)
 if '@@' in page or used != {p for p in (web / 'assets').rglob('*') if p.is_file()}:
     raise ValueError('Unresolved template or unused media')

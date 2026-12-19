@@ -1,0 +1,179 @@
+function dailyBackup(){
+ show(15,'สำรองข้อมูลเกม',`
+ <p>เซฟรวมความคืบหน้าและของสะสมในเครื่องนี้</p>
+ ${window.TownSave?`<button class="primary" onclick="dailyExport()">บันทึกไฟล์เซฟ</button>
+ <button class="card" onclick="dailyOpenSave()">เลือกไฟล์เซฟเพื่อกู้คืน</button>`:`<button class="primary" onclick="dailyExport()">ดาวน์โหลดไฟล์เซฟ</button>
+ <label class="card">เลือกไฟล์เซฟเพื่อกู้คืน <input type="file" accept=".json,application/json" onchange="dailyReadSave(this.files[0])"></label>`}
+ <p id="saveStatus" role="status"></p><button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
+}
+// Android WebView has no downloads or file inputs, so the app saves and opens files natively.
+function saveNote(text){const status=$('#saveStatus');if(status)status.textContent=text}
+function dailyOpenSave(){saveNote('เลือกไฟล์เซฟ…');window.TownSave.openSave()}
+function nativeSaveDone(state){saveNote({saved:'บันทึกไฟล์เซฟแล้ว เก็บไฟล์นี้ไว้กู้คืนภายหลังได้',cancel:'',error:'บันทึกไฟล์ไม่ได้ ลองเลือกที่เก็บอื่น'}[state]??'')}
+function nativeSaveText(text,state){
+ if(typeof text==='string')return dailyReadSave(new File([text],'save.json',{type:'application/json'}))
+ saveNote(state==='cancel'?'':'เปิดไฟล์นี้ไม่ได้ กรุณาเลือกไฟล์สำรองของ Magic Lingo Town')
+}
+function dailyExport(){
+ const text=JSON.stringify({game:'Magic Lingo Town',progress:s})
+ if(window.TownSave){saveNote('เลือกที่เก็บไฟล์เซฟ…');window.TownSave.exportSave(text);return}
+ const blob=new Blob([text],{type:'application/json'})
+ const url=URL.createObjectURL(blob)
+ const link=document.createElement('a')
+ link.href=url
+ link.download='Magic-Lingo-Town-save.json'
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+
+function dailyValidateBackup(progress){
+ const invalid=()=>{throw new Error('รูปแบบเซฟไม่ถูกต้อง')}
+ const integer=(n,low=0,high=1000000000)=>Number.isSafeInteger(n)&&n>=low&&n<=high?n:invalid()
+ const array=(list,limit,check)=>{
+  if(!Array.isArray(list)||list.length>limit)invalid()
+  return list.map((value,index)=>check(value,index))
+ }
+ const record=(value,pattern,check)=>{
+  if(!value||typeof value!=='object'||Array.isArray(value))invalid()
+  return Object.fromEntries(Object.entries(value).map(([k,v])=>{
+   if(!pattern.test(k))invalid()
+   return [k,check(v)]
+  }))
+ }
+ if(!progress||typeof progress!=='object'||Array.isArray(progress))invalid()
+ const result=JSON.parse(JSON.stringify(fresh))
+ if(typeof progress.name!=='string'||!/^[A-Za-z ]{1,12}$/.test(progress.name.trim()))invalid()
+ result.name=progress.name.trim()
+ const limits={
+  lv:[0,2],coins:[0,1000000000],stars:[0,1000000000],house:[0,2],mode:[-1,2],ability:[0,1000000000],
+  xp:[0,100],pal:[-1,3],where:[0,points.length-1],hair:[0,2],tone:[0,5],artId:[0,2],best:[0,1000000000]
+ }
+ for(const [key,bounds] of Object.entries(limits))if(key in progress)result[key]=integer(progress[key],...bounds)
+ for(const key of ['auto','night'])if(key in progress){
+  if(typeof progress[key]!=='boolean')invalid()
+  result[key]=progress[key]
+ }
+ if([.75,.9,1,1.15].includes(progress.speed))result.speed=progress.speed
+ if(outfits.includes(progress.wear))result.wear=progress.wear
+ if('own' in progress)result.own=array(progress.own,outfits.length,n=>outfits.includes(n)?n:invalid())
+ if(!result.own.includes(result.wear))result.own.push(result.wear)
+ const indexes={alt:2,book:17,pets:3,met:17,practiced:17,stamps:7,missed:17,gifts:3,homeBook:32,fieldBook:19,dates:3,returned:3,miniWins:4}
+ for(const [key,max] of Object.entries(indexes))if(key in progress)result[key]=[...new Set(array(progress[key],64,n=>integer(n,0,max)))]
+ if('care' in progress){
+  if(![3,4].includes(progress.care?.length))invalid()
+  result.care=array(progress.care,4,n=>integer(n,0,7))
+  if(result.care.length===3)result.care.push(0)
+ }
+ const fixed={skills:[4,1000000000],bonds:[4,5],chats:[4,3]}
+ for(const [key,[length,max]] of Object.entries(fixed))if(key in progress){
+  if(progress[key]?.length!==length)invalid()
+  result[key]=array(progress[key],length,n=>integer(n,0,max))
+ }
+ if(progress.palLog){
+  const log=progress.palLog,day=result.daily?.day||integer(progress.daily?.day??1,1,1000000)
+  if(typeof log.grove!=='boolean')invalid()
+  result.palLog={grove:log.grove,egg:integer(log.egg,0,3),
+   words:[...new Set(array(log.words,5,i=>integer(i,0,4)))],
+   ribbonDay:integer(log.ribbonDay,0,day),pipDay:integer(log.pipDay,0,day),mintDay:integer(log.mintDay,0,day)}
+  if(result.palLog.egg>0&&!log.grove)invalid()
+  if((result.palLog.egg===3)!==result.pets.includes(3))invalid()
+ }
+ if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
+ if(progress.decor){
+  const data=progress.decor
+  const owned=[...new Set([0,...array(data.owned,decorItems.length,n=>integer(n,0,decorItems.length-1))])]
+  if(data.rooms?.length!==3)invalid()
+  const placed=new Set()
+  const rooms=array(data.rooms,3,(entries,room)=>{
+   if(room>result.house&&entries?.length)invalid()
+   const used=new Set()
+   return array(entries,decorItems.length,entry=>{
+    if(!entry||typeof entry.flip!=='boolean')invalid()
+    const item=integer(entry.item,0,decorItems.length-1),slot=integer(entry.slot,0,8)
+    const floorKey=slot*2+Number(!!decorItems[item].flat)
+    if(!owned.includes(item)||placed.has(item)||used.has(floorKey)||slot===6&&!decorItems[item].flat)invalid()
+    used.add(floorKey)
+    placed.add(item)
+    return {item,slot,flip:entry.flip}
+   })
+  })
+  result.decor={owned,rooms}
+ }
+ if(progress.jobs){
+  const work=progress.jobs,day=integer(progress.daily?.day??1,1,1000000)
+  const triple=(values,max)=>{
+   if(values?.length!==3)invalid()
+   return array(values,3,n=>integer(n,0,max))
+  }
+  result.jobs={shifts:triple(work.shifts,1000000),lastDay:triple(work.lastDay,day),
+   savings:integer(work.savings),earned:integer(work.earned),
+   history:array(work.history,10,entry=>({day:integer(entry.day,1,day),shop:integer(entry.shop,0,2),
+    wage:integer(entry.wage,0,48),tip:integer(entry.tip,0,10)}))}
+ }
+ if(progress.wardrobe){
+  const data=progress.wardrobe
+  const items=[...new Set([0,...array(data.items,4,n=>integer(n,0,3))])]
+  const ornament=integer(data.ornament,0,3)
+  if(!items.includes(ornament))invalid()
+  const favorites=array(data.favorites,3,look=>{
+   if(look===null)return null
+   if(!result.own.includes(look.id)||!items.includes(look.a))invalid()
+   return {id:look.id,h:integer(look.h,0,2),t:integer(look.t,0,5),a:look.a}
+  })
+  if(favorites.length!==3)invalid()
+  result.wardrobe={items,ornament,favorites,fashionDay:integer(data.fashionDay,0,1000000)}
+ }
+ if('done' in progress)result.done=record(progress.done,/^[0-2]-[0-3]$/,n=>integer(n,1,3))
+ const paintCheck=items=>array(items,40,n=>n===null?null:integer(n,0,7))
+ if('painting' in progress)result.painting=paintCheck(progress.painting)
+ if('album' in progress)result.album=record(progress.album,/^[12]$/,paintCheck)
+ if(progress.bouquet){
+  result.bouquet={flowers:array(progress.bouquet.flowers,5,n=>integer(n,26,28)),tie:integer(progress.bouquet.tie,0,3)}
+ }
+ if(typeof progress.lastBunch==='string'&&progress.lastBunch.length<40)result.lastBunch=progress.lastBunch
+ if(progress.daily){
+  const d=progress.daily,day=integer(d.day,1,1000000)
+  const pair=(value,max)=>{if(value?.length!==2)invalid();return array(value,2,n=>integer(n,0,max))}
+  const knownWords=new Set(dailyPeople.flatMap(person=>person.orders.flatMap(order=>order.words.map(([word])=>word))))
+  result.daily={
+   day,period:integer(d.period,0,2),friend:pair(d.friend,5),quests:pair(d.quests,day),gifts:pair(d.gifts,day),
+   bag:[...new Set(array(d.bag,2,n=>integer(n,0,1)))],memories:pair(d.memories,day),
+   words:[...new Set(array(d.words,20,word=>knownWords.has(word)?word:invalid()))],
+   surpriseDay:d.surpriseDay===undefined?0:integer(d.surpriseDay,0,day)
+  }
+ }
+ return result
+}
+let dailyPendingSave=null
+async function dailyReadSave(file){
+ const status=$('#saveStatus')
+ if(!file||!status)return
+ try{
+  if(file.size>250000)throw new Error('large file')
+  const data=JSON.parse(await file.text())
+  if(data.game!=='Magic Lingo Town')throw new Error('different game')
+  const imported=dailyValidateBackup(data.progress)
+  if($('#saveStatus')!==status)return
+  dailyPendingSave=imported
+  show(15,'กู้คืนเซฟนี้ไหม',`<p>${safe(imported.name)} · Lv. ${imported.lv+1} · ${imported.coins} เหรียญ · ${imported.stars} ดาว</p>
+  <p>เมื่อยืนยัน เซฟนี้จะใช้แทนความคืบหน้าปัจจุบันในเครื่อง</p><button class="primary" onclick="dailyRestore()">ยืนยันกู้คืน</button>
+  <button class="soft" onclick="dailyBackup()">ยกเลิก</button>`)
+ }catch{
+  if($('#saveStatus')===status)status.textContent='เปิดเซฟนี้ไม่ได้ กรุณาเลือกไฟล์สำรองของ Magic Lingo Town'
+ }
+}
+function dailyRestore(){
+ if(!dailyPendingSave)return
+ try{localStorage.setItem(key,JSON.stringify(dailyPendingSave))}
+ catch{msg('บันทึกไม่ได้ ลองตรวจพื้นที่จัดเก็บของเบราว์เซอร์');return}
+ s=dailyPendingSave
+ fairRun=null
+ jobDrafts.fill(null)
+ dailyPendingSave=null
+ closePanel()
+ map()
+ msg('กู้คืนเซฟเรียบร้อย')
+}
+
