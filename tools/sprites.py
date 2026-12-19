@@ -113,9 +113,17 @@ def hair_mask_girl(rgba, bag, strict=False):
     """All the hair, also below the chin: the biggest brown piece once eyes and bag are taken out.
     strict: only hair-coloured pixels (used to erase the bob from an outfit, so that a tan vest is not taken for hair)."""
     m = without_eyes(brown(rgba), GIRL['eyes']) & ~bag
+    h, s, v = hsv_of(rgba)
     if strict:
-        h, s, v = hsv_of(rgba)
         m &= (s > .5) & (h >= 12) & (h <= 30)
+    # The shadow of the neck and the jaw line are brown too, but they are skin (hue 25+, hair 18-23). Left in the mask they
+    # take the dye colour. Under the chin only hair-coloured pixels count; the hair ends at the sides keep their darker edge.
+    skin = np.zeros(m.shape, bool)
+    skin[735:845, 430:620] = True
+    skin[735:790, 390:710] = True
+    before = m
+    m = m & ~(skin & (h > 24))
+    m |= ndi.binary_closing(m, structure=np.ones((5, 5)), iterations=1) & skin & before     # small gaps between hair strands stay hair
     lab, n = ndi.label(m, structure=np.ones((3, 3)))
     sizes = ndi.sum(m, lab, range(1, n + 1))
     return lab == (int(np.argmax(sizes)) + 1)
