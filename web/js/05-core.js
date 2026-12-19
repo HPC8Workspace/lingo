@@ -14,6 +14,13 @@ try{
  Object.assign(s,JSON.parse(here||prior||'{}'))
  // A save from before V0.19 has no start screen to fill in: it keeps its name and plays as the woman it was.
  s.ready=here!==null||!!prior?s.ready!==false:false
+ // V0.20: a woman's old ids 1-3 (เบเรต์, ชาวสวน, กระต่าย) are now the raincoat, gardener and winter outfits (106-108).
+ if(s.sex!=='m'){
+  const up=n=>({1:106,2:107,3:108})[n]||n
+  s.wear=up(s.wear)
+  if(Array.isArray(s.own))s.own=[...new Set(s.own.map(up))]
+  if(s.wardrobe&&Array.isArray(s.wardrobe.favorites))s.wardrobe.favorites=s.wardrobe.favorites.map(f=>f&&{...f,id:up(f.id)})
+ }
  if(prior){s.wear=0;save()}
 }catch{temp=true}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{temp=true}}

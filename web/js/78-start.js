@@ -20,7 +20,7 @@ function startShow(){
   <div class="hair hair${names.length}">${names.map((label,i)=>`<button type="button" class="${d.hair===i?'primary':'soft'}" aria-pressed="${d.hair===i}" onclick="startPick('hair',${i})">${styled(id,i,d.tone,'',d.hat)}<span>${label}</span></button>`).join('')}</div>
   <b>สีผม · ${dyeNames[d.tone]}</b>
   <div class="paints">${dyeColors.map((color,i)=>`<button type="button" style="background:${color}" aria-label="${dyeNames[i]}" aria-pressed="${d.tone===i}" onclick="startPick('tone',${i})"></button>`).join('')}</div>
-  ${d.sex==='m'?`<label class="spread hatSwitch"><span>หมวกแม่มด</span><input type="checkbox" id="startHat" ${d.hat?'checked':''} onchange="startPick('hat',this.checked)"></label>`:''}
+  <label class="spread hatSwitch"><span>หมวกแม่มด</span><input type="checkbox" id="startHat" ${d.hat?'checked':''} onchange="startPick('hat',this.checked)"></label>
   <small id="startWarn" role="alert"></small>
   <button class="primary">เข้าเกม</button></form>`)
  panel.classList.add('startup')
@@ -39,7 +39,7 @@ function startGo(e){
  if(!startName.test(name))return $('#startWarn').textContent='ใส่ชื่อภาษาอังกฤษ 1–12 ตัวอักษรก่อนนะ'
  startBusy=true
  const id=starterOf(d.sex)
- Object.assign(s,{name,sex:d.sex,hair:d.hair,tone:d.tone,hat:d.sex==='m'?d.hat:true,wear:id,own:d.sex==='m'?[id]:[0,id],ready:true})
+ Object.assign(s,{name,sex:d.sex,hair:d.hair,tone:d.tone,hat:d.hat,wear:id,own:d.sex==='m'?[id]:[0,id],ready:true})
  startDraft=null
  useSex(s.sex)
  save()

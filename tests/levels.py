@@ -124,7 +124,7 @@ with sync_playwright() as pw:
     p('buyLook()')
     assert p('[s.wear,s.coins]') == [100, 101]
     p('closet()')
-    p('styleChange("id",1)')
+    p('styleChange("id",106)')
     assert 'ปลดล็อกที่ Lv 3' in page.locator('.salonDetails').inner_text()
     p('buyLook()')
     assert p('[s.wear,s.own.join(),s.coins]') == [100, '0,100', 101]
