@@ -64,9 +64,13 @@ jobs:
           APP_LABEL: Lingo Town ทดสอบ
         run: bash apk.sh
 
-      # With the secrets LINGO_KEYSTORE_B64 (base64 of a PKCS12 keystore) and LINGO_KEYSTORE_PASSWORD,
-      # every build has the same signature and installs over the last one, keeping the save.
-      # Without them each build gets a new throwaway key: back up the save, uninstall, then install.
+      # With the secrets LINGO_KEYSTORE_B64 (base64 of a PKCS12 keystore with the key alias "trial") and
+      # LINGO_KEYSTORE_PASSWORD (also the key password), every build has the same signature and installs over
+      # the last one, keeping the save. The log and the run summary show SIGNED=stable or SIGNED=throwaway and
+      # the certificate SHA-256, so runs can be compared. The first stable build after setting the secrets
+      # cannot install over an app signed with a throwaway key: back up the save, uninstall the old test app
+      # once, then install. After that every build installs over the previous one.
+      # Without the secrets each build gets a new throwaway key: back up the save, uninstall, then install.
       - name: Sign
         env:
           KEYSTORE_B64: ${{ secrets.LINGO_KEYSTORE_B64 }}
@@ -74,20 +78,39 @@ jobs:
         run: |
           tools="$ANDROID_HOME/build-tools/$TOOLS_VERSION"
           ks="$RUNNER_TEMP/signing.p12"
+          key_alias=trial
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
             printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
             export SIGN_PASS="$KEYSTORE_PASSWORD"
-            echo "SIGNED=stable" >> "$GITHUB_ENV"
+            if ! keytool -list -storetype PKCS12 -keystore "$ks" -storepass:env SIGN_PASS -alias "$key_alias" > /dev/null 2>&1; then
+              rm -f "$ks"
+              echo "::error::The keystore in LINGO_KEYSTORE_B64 cannot be opened with LINGO_KEYSTORE_PASSWORD, or it has no key with alias '$key_alias'."
+              exit 1
+            fi
+            signed=stable
+          elif [ -n "$KEYSTORE_B64" ] || [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Only one of LINGO_KEYSTORE_B64 and LINGO_KEYSTORE_PASSWORD is set. Set both, or remove both."
+            exit 1
           else
             export SIGN_PASS="$(openssl rand -hex 24)"
             keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$ks" -storepass "$SIGN_PASS" \
-              -alias trial -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Lingo Town trial build"
-            echo "SIGNED=throwaway" >> "$GITHUB_ENV"
+              -alias "$key_alias" -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Lingo Town trial build"
+            signed=throwaway
             echo "::warning::Signed with a throwaway key. Uninstall the previous test app before installing this one."
           fi
-          "$tools/apksigner" sign --ks "$ks" --ks-pass env:SIGN_PASS --out build/LingoTown-trial.apk build/unsigned.apk
+          "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$key_alias" --ks-pass env:SIGN_PASS --key-pass env:SIGN_PASS \
+            --out build/LingoTown-trial.apk build/unsigned.apk
           rm -f "$ks"
-          "$tools/apksigner" verify build/LingoTown-trial.apk
+          certs="$("$tools/apksigner" verify --print-certs build/LingoTown-trial.apk)"
+          fp="$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: *//p' | head -n 1)"
+          if [ -z "$fp" ]; then
+            echo "::error::apksigner verify did not print a certificate SHA-256 digest."
+            exit 1
+          fi
+          echo "SIGNED=$signed" >> "$GITHUB_ENV"
+          echo "CERT_SHA256=$fp" >> "$GITHUB_ENV"
+          echo "SIGNED=$signed"
+          echo "CERT_SHA256=$fp"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -103,8 +126,15 @@ jobs:
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"
+            echo ""
+            echo "การลงนาม: **SIGNED=$SIGNED**"
+            echo ""
+            echo "ลายนิ้วมือใบรับรอง (SHA-256): \`$CERT_SHA256\`"
+            echo ""
             if [ "$SIGNED" = throwaway ]; then
-              echo ""
               echo "⚠️ รอบนี้ลงนามด้วยกุญแจชั่วคราว ถ้ามีแอปทดสอบรุ่นก่อนอยู่ ให้สำรองเซฟในเกม แล้วลบแอปทดสอบเดิมก่อนติดตั้ง"
+            else
+              echo "ลงนามด้วยกุญแจถาวร ติดตั้งทับรุ่นก่อนได้โดยเซฟไม่หาย ถ้าลายนิ้วมือตรงกับรอบก่อน"
+              echo "ครั้งแรกหลังตั้ง Secrets: แอปทดสอบเดิมที่เซ็นด้วยกุญแจชั่วคราวติดตั้งทับไม่ได้ ให้สำรองเซฟในเกม ถอนแอปทดสอบเก่าก่อนหนึ่งครั้ง แล้วติดตั้งรุ่นนี้ หลังจากนั้นติดตั้งทับได้ทุกรอบ"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
