@@ -44,6 +44,14 @@ CHECK = """()=>{
   if(!(top===b||b.contains(top)))bad.push('bubble of '+who+' is covered by '+(top&&(top.className||top.tagName)))
   if(r.l<0||r.r>innerWidth||r.t<0)bad.push('bubble of '+who+' is off screen')
  }
+ // Sparkle (explore) markers sit under every character: on a face or a head the sparkle must not be the top element.
+ for(const w of document.querySelectorAll('.person img.actor,.follower img,.person.main img')){
+  const r=box(w);if(r.r-r.l<2)continue
+  for(const f of [.15,.3,.45]){
+   const top=document.elementFromPoint((r.l+r.r)/2,r.t+(r.b-r.t)*f)
+   if(top&&top.closest&&top.closest('.beacon'))bad.push('a sparkle covers a character at '+f+' '+(w.alt||w.className||w.src.slice(-20)))
+  }
+ }
  return {bad,signs:signs.length,chips:signs.filter(s=>s.chip).length,bubbles:document.querySelectorAll('.person .badge').length}
 }"""
 with sync_playwright() as pw:
