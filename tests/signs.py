@@ -1,5 +1,5 @@
 """Shop signs and the marks around them on the town map (V0.20 PR A, after the phone test).
-The "งาน" chip and the tick hang on the corner of a sign without widening it, no sign or chip covers a speech bubble
+The "งาน" chip (top edge, middle) and the tick (top-right corner) hang on a sign without widening it, no sign or chip covers a speech bubble
 (! or tick) above a head, and the bubbles are on top. Checked in portrait and landscape, at three times of day:
 Mia and Lily swap shops in the afternoon. Boxes of the sprites themselves are not compared: they include
 transparent margins, and the people stand beside the signs by design.
@@ -25,7 +25,10 @@ CHECK = """()=>{
    const w2=s.tag.getBoundingClientRect().width
    s.chip.style.display=''
    if(Math.abs(w-w2)>.5)bad.push(s.name+': chip widens the sign '+w2+' to '+w)
-   if(c.l>tag.l+(tag.r-tag.l)*.3||c.b>tag.t+(tag.b-tag.t)*.6)bad.push(s.name+': chip is not on the top-left corner')
+   const mid=(c.l+c.r)/2
+   if(mid<tag.l+(tag.r-tag.l)*.35||mid>tag.l+(tag.r-tag.l)*.65||c.b>tag.t+(tag.b-tag.t)*.6)bad.push(s.name+': chip is not on the middle of the top edge')
+   // No character (people, the player, the pet) may stand on it: their boxes are checked here because a chip is small.
+   for(const w of document.querySelectorAll('.person img.actor,.follower'))if(hit(c,box(w)))bad.push(s.name+': chip is under a character '+(w.alt||w.className))
    const range=document.createRange()
    for(const n of s.tag.childNodes)if(n.nodeType===3&&n.textContent.trim()){range.selectNodeContents(n);const r=range.getBoundingClientRect()
     if(hit(c,{l:r.left,t:r.top,r:r.right,b:r.bottom}))bad.push(s.name+': chip covers the name')}
