@@ -76,7 +76,7 @@ svg{width:1.3em;height:1.3em;vertical-align:middle;flex-shrink:0}
  .profile{font-size:clamp(10px,2.65vw,19px);padding-right:.89em}
  .wallet,.settings{font-size:clamp(12px,3.45vw,24px)}
  .wallet{min-width:4em;padding-right:.53em}
- .logo{top:9%;width:min(50vw,24vh)}
+ .logo{top:max(9%,calc(var(--sat) + 13.5vw));width:min(50vw,24vh)}
  .dock{font-size:min(3.23vw,1.9vh);width:95%;justify-content:space-around;bottom:max(2.4%,env(safe-area-inset-bottom))}
  .dock button{width:19%}
  .badge{font-size:min(3.7vw,2vh)}
@@ -237,7 +237,7 @@ dialog.excursion{width:min(820px,95vw)}
 .dayOptions .on{background:#86dbbc;color:#264d3e}
 @media(max-aspect-ratio:1.32/1){.tripBar{font-size:1.56vw;left:2%;gap:6px}.tripBar button{padding:0 .62em}}
 @media(max-aspect-ratio:9/10){
- .tripBar{left:4%;right:4%;bottom:auto;top:10%;justify-content:space-between;font-size:clamp(11px,2.8vw,20px);pointer-events:none}
+ .tripBar{left:4%;right:4%;bottom:auto;top:var(--tb);justify-content:space-between;font-size:clamp(10px,2.55vw,19px);pointer-events:none}
  .tripBar button{flex-direction:column;gap:1px;padding:0;pointer-events:auto;height:5.2em;width:5.2em;font-size:1em;border-radius:1.4em}
  .tripBar .clock{width:4.2em;height:4.2em}
  .album{gap:11px}.postcard .spread{padding:6px 7px}.postcard small{font-size:11px}
@@ -246,6 +246,7 @@ dialog.excursion{width:min(820px,95vw)}
 @media(max-height:500px) and (orientation:landscape){.tripBar{font-size:2.6vh}.excursion .pad{padding:10px}.excursion .bar{padding:5px 12px}.excursion .album{grid-template-columns:repeat(4,1fr)}.excursion .postcard b{font-size:13px}}
 
 @media(max-aspect-ratio:9/10){.tripBar{z-index:8}}
+:root{--sat:env(safe-area-inset-top,0px);--tb:max(10%,calc(var(--sat) + 17vw))}
 
 .houseView{position:absolute;inset:0;background:#fbd8ab;font-size:clamp(14px,2.15vh,24px)}
 .houseScene{position:absolute;inset:0 auto 0 0;height:100%;background:center/100% 100%;cursor:pointer;touch-action:manipulation}
@@ -515,7 +516,7 @@ dialog.excursion{width:min(820px,95vw)}
  .suitors .card>img{height:min(14vh,115px)}
 }
 @media(max-aspect-ratio:9/10){
- .funEntry{top:calc(10% + 5.6em);bottom:auto;right:4%;font-size:clamp(11px,2.8vw,20px);width:5.2em;height:5.2em;gap:1px;padding:0;flex-direction:column;border-radius:1.4em}
+ .funEntry{top:calc(var(--tb) + 5.6em);bottom:auto;right:4%;font-size:clamp(10px,2.55vw,19px);width:5.2em;height:5.2em;gap:1px;padding:0;flex-direction:column;border-radius:1.4em}
  .funEntry img{width:2.6em;height:2.6em}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -701,7 +702,7 @@ dialog.excursion{width:min(820px,95vw)}
 @keyframes seasonDrift{to{transform:translate(23px,50px) rotate(34deg);opacity:.25}}
 .seasonCity{position:absolute;z-index:8;right:3.5%;bottom:13%;display:flex;align-items:center;gap:.20em;padding:.35em .7em;background:linear-gradient(#fff9e8,#fbe0c6);font-size:clamp(12px,1.7vw,18px);white-space:nowrap}
 .seasonCity img{width:1.55em;height:1.55em;object-fit:contain}
-@media(max-aspect-ratio:9/10){.seasonCity{left:3.6%;right:auto;top:27%;bottom:auto;max-width:24%;font-size:clamp(9px,2.6vw,14px)}}
+@media(max-aspect-ratio:9/10){.seasonCity{left:3.6%;right:auto;top:max(27%,calc(var(--tb) + 29vw));bottom:auto;max-width:24%;font-size:clamp(9px,2.6vw,14px)}}
 @media(max-height:480px) and (orientation:landscape){.seasonCity{bottom:16%}}
 
 .lockTag{display:inline-flex;align-items:center;gap:4px;background:#ece3d8;color:#7a5a48;border-radius:3em;padding:.2em .6em;font-size:.82em;font-weight:900;white-space:nowrap}

@@ -53,6 +53,7 @@ jobs:
           python tests/music.py
           python tests/sleep.py
           python tests/signs.py
+          python tests/portrait.py
 
       - name: Android SDK 36
         run: |
