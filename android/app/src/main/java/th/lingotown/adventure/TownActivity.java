@@ -45,13 +45,21 @@ public final class TownActivity extends Activity {
         if(Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             root.setOnApplyWindowInsetsListener((v,win) -> {
-                android.graphics.Insets inset = win.getInsets(WindowInsets.Type.systemBars() |
-                    WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                // Portrait stays clear of the bars and the camera; landscape uses the whole screen.
+                android.graphics.Insets inset = win.getInsets(landscape() ? WindowInsets.Type.ime() :
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 v.setPadding(inset.left,inset.top,inset.right,inset.bottom);
                 return win;
             });
         }
+        // Landscape: draw beside the camera cutout too, so no empty strip is left at the edge.
+        if(Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
         setContentView(root);
+        fullScreen();
         WebSettings cfg = game.getSettings();
         cfg.setJavaScriptEnabled(true);
         cfg.setDomStorageEnabled(true);
@@ -84,6 +92,32 @@ public final class TownActivity extends Activity {
         game.addJavascriptInterface(new ClockControl(),"TownClock");
         game.loadUrl("https://"+HOST+"/index.html");
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
+    }
+
+    private boolean landscape(){
+        return getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+    }
+    // Hides the status and navigation bars in landscape (a swipe from the edge shows them for a moment).
+    private void fullScreen(){
+        boolean full=landscape();
+        if(Build.VERSION.SDK_INT>=30){
+            WindowInsetsController bars=getWindow().getInsetsController();
+            if(bars==null)return;
+            bars.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            if(full)bars.hide(WindowInsets.Type.systemBars());else bars.show(WindowInsets.Type.systemBars());
+        }else{
+            getWindow().getDecorView().setSystemUiVisibility(full ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+                View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION : 0);
+        }
+    }
+    @Override public void onConfigurationChanged(android.content.res.Configuration config){
+        super.onConfigurationChanged(config);
+        fullScreen();
+        if(Build.VERSION.SDK_INT>=30)getWindow().getDecorView().requestApplyInsets();
+    }
+    @Override public void onWindowFocusChanged(boolean focus){
+        super.onWindowFocusChanged(focus);
+        if(focus)fullScreen();
     }
 
     private void back(){

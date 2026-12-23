@@ -102,7 +102,13 @@ with sync_playwright() as pw:
     page.wait_for_selector('dialog[open]')
     assert 'Lamp' in page.locator('dialog').inner_text() and 'นอนพักไหม' not in page.locator('dialog').inner_text()
     p('closePanel()')
-    p('document.querySelectorAll(".homeStar")[1].click()')          # the sofa asks
+    words = p('s.homeBook.length')
+    p('document.querySelectorAll(".homeStar")[1].click()')          # a new sofa gives its word first
+    page.wait_for_selector('dialog[open]')
+    assert 'Sofa' in page.locator('dialog').inner_text() and p('s.homeBook.length') == words + 1 and p('s.homeBook.includes(1)')
+    assert page.get_by_role('button', name='นอนพัก', exact=True).count() == 1
+    p('closePanel()')
+    p('document.querySelectorAll(".homeStar")[1].click()')          # from then on the sofa asks
     page.wait_for_selector('dialog[open]')
     text = page.locator('dialog').inner_text()
     assert 'นอนพักไหม' in text and 'Good night! · นอนเลย' in text and 'ยังก่อน' in text and 'ดูคำศัพท์' in text and 'โซฟา' in text, text
@@ -110,9 +116,8 @@ with sync_playwright() as pw:
     assert p('dailyState().day') == day0 and not p('panel.open')
     p('document.querySelectorAll(".homeStar")[1].click()')
     page.wait_for_selector('dialog[open]')
-    words = p('s.homeBook.length')
     page.get_by_role('button', name='ดูคำศัพท์').click()
-    assert 'Sofa' in page.locator('dialog').inner_text() and p('s.homeBook.length') == words + 1 and p('s.homeBook.includes(1)')
+    assert 'Sofa' in page.locator('dialog').inner_text()
     p('closePanel()')
     p('document.querySelectorAll(".homeStar")[1].click()')
     page.wait_for_selector('dialog[open]')
@@ -142,6 +147,10 @@ with sync_playwright() as pw:
     p('closePanel()')
     p('enterHouse(1,1)')
     day0 = p('dailyState().day')
+    p('document.querySelectorAll(".homeStar")[0].click()')           # a new bed gives its word first
+    page.wait_for_selector('dialog[open]')
+    assert 'Bed' in page.locator('dialog').inner_text() and p('s.homeBook.includes(3)')
+    p('closePanel()')
     p('document.querySelectorAll(".homeStar")[0].click()')           # the bed
     page.wait_for_selector('dialog[open]')
     assert 'นอนพักไหม' in page.locator('dialog').inner_text() and 'เตียงในห้องนอน' in page.locator('dialog').inner_text()
@@ -322,7 +331,7 @@ with sync_playwright() as pw:
     text = page.locator('dialog').inner_text()
     assert 'ภารกิจวันนี้' in text and 'Mia' in text and 'Lily' in text and 'บาริสต้า' in text and 'เหลือ 3 งาน' in text, text
     assert text.count('✓ ทำแล้ว') == 2, text
-    p('closePanel();enterHouse(0,0)')
+    p('closePanel();s.homeBook.includes(1)||s.homeBook.push(1);enterHouse(0,0)')   # the sofa word is collected already
     p('document.querySelectorAll(".homeStar")[1].click()')
     page.wait_for_selector('dialog[open]')
     ask = page.locator('dialog').inner_text()

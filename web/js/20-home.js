@@ -205,7 +205,7 @@ function changeRoom(i){
 function exitDoor(){indoorWalk(50,55,leaveHome)}
 function visitObject(i){
  const room=indoors.room
- indoorWalk(cottageWords[room][i][0],64,()=>isSleepSpot(room,i)?sleepAsk():homeWord(room*3+i))
+ indoorWalk(cottageWords[room][i][0],64,()=>isSleepSpot(room,i)&&s.homeBook.includes(room*3+i)?sleepAsk():homeWord(room*3+i))
 }
 function homeWord(id){
  const [x,y,en,th,line,thai]=cottageWords[Math.floor(id/3)][id%3]
@@ -218,7 +218,7 @@ function homeWord(id){
  }
  show(31,first?'พบคำศัพท์ในบ้าน':'ทบทวนคำศัพท์',`<div class="title"><h2 lang="en">${en}</h2>
  <button class="link" onclick="play('${en}')">${ico('play')} ฟังคำศัพท์</button> <button class="link" onclick="this.textContent='${th}'">ดูความหมาย</button></div>
- ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>`,first?currency('+5')+xpChip(gain):currency())
+ ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>${isSleepSpot(Math.floor(id/3),id%3)?'<button class="soft" onclick="sleepAsk()">นอนพัก</button>':''}`,first?currency('+5')+xpChip(gain):currency())
  if(s.auto)play()
 }
 function roomBook(){
