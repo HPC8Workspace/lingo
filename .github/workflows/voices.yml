@@ -1,8 +1,11 @@
-# Makes the voice files of docs/audio-todo.md with Piper. Runs only when someone presses "Run workflow", never on a push,
-# and commits nothing: the result is an artifact to listen to first. GitHub shows the button once this file is on main.
+# Makes the voice files of docs/audio-todo.md with Piper. Runs when someone presses "Run workflow" (GitHub shows the button
+# once this file is on main) or pushes a branch named voices/...; voices/redo-joe also makes the old male lines again.
+# It commits nothing: the result is an artifact to check first.
 name: Voice files (by hand)
 
 on:
+  push:
+    branches: ['voices/**']
   workflow_dispatch:
     inputs:
       redo_joe:
@@ -36,7 +39,7 @@ jobs:
           sha256sum models/*.onnx
       - name: Make the files
         env:
-          REDO: ${{ inputs.redo_joe && '--redo-joe' || '' }}
+          REDO: ${{ (inputs.redo_joe || github.ref_name == 'voices/redo-joe') && '--redo-joe' || '' }}
         run: |
           # The script stops if a model card is not the version checked in licenses/.
           python tools/voices.py models $REDO

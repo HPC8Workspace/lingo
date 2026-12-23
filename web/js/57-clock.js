@@ -2,6 +2,7 @@
 // sleeping again and again still trains English but does not print coins. The game is offline, so a determined player can
 // always cheat the clock: the aim is only that it does not pay.
 const clockKey='lingo-town-clock-v1',clockSlack=10*60*1000,dayMs=86400000
+const holdMax=7*dayMs                                  // after this long on hold the device clock is believed again
 
 // Every daily limit in one place. The count of today is in s.clock.used and is cleared when the real day changes.
 const realQuota={shift:3,quest:2,pal:1,surprise:1,mini:5,style:1,speak:3}
@@ -11,8 +12,9 @@ const againXp=5,againCap=10                            // XP after the limit: sh
 
 //  seen  highest device time ever seen (ms)     at/el/boot  last trusted time with the phone's uptime and boot number
 //  day   real day being counted 'YYYY-MM-DD'    hold  the device clock was changed: no morning letter until it is right again
+//  held  how long the hold has lasted (ms)       last  device time at the last check
 //  used  rewards of this real day               mail  real day of the last morning letter    orders  Ben's orders of this day
-const clockFresh=()=>({seen:0,day:'',hold:false,at:0,el:0,boot:-1,used:{},mail:'',orders:[]})
+const clockFresh=()=>({seen:0,day:'',hold:false,at:0,el:0,boot:-1,used:{},mail:'',orders:[],held:0,last:0})
 function clock(){
  const c=s.clock&&typeof s.clock==='object'?s.clock:(s.clock=clockFresh())
  for(const [k,v] of Object.entries(clockFresh()))if(typeof c[k]!==typeof v||c[k]===null)c[k]=v
@@ -27,11 +29,11 @@ function seenCopy(){try{return Number(localStorage.getItem(clockKey))||0}catch{r
 function clockCheck(){
  const c=clock(),now=Date.now()
  c.seen=Math.max(c.seen,seenCopy())
- let time=now,el=0,boot=-1
+ let time=now,el=0,boot=-1,passed=Math.max(0,now-c.last)
  try{if(window.TownClock){el=Number(TownClock.elapsed());boot=Number(TownClock.boot())}}catch{boot=-1}
  if(boot>=0&&c.boot===boot&&el>=c.el&&c.at>0){
   // Same boot of the phone: its uptime cannot be changed by the user, so it says how much time really passed.
-  time=c.at+el-c.el
+  time=c.at+el-c.el;passed=el-c.el
   c.hold=Math.abs(now-time)>clockSlack
   if(!c.hold)time=now
  }else{
@@ -39,7 +41,13 @@ function clockCheck(){
   c.hold=now<c.seen-clockSlack
   if(c.hold)time=c.seen
  }
- c.at=time;c.el=el;c.boot=boot
+ // A clock that was once far in the future must not freeze the rewards for months: after a week on hold, start again from now.
+ c.held=c.hold?c.held+(c.last?passed:0):0
+ if(c.held>=holdMax){
+  c.hold=false;c.held=0;time=now
+  c.seen=now;c.day='';c.used={};c.orders=[]
+ }
+ c.last=now;c.at=time;c.el=el;c.boot=boot
  c.seen=Math.max(c.seen,time)
  // The copy outside the save: restoring an old backup must not turn the clock back.
  try{localStorage.setItem(clockKey,String(c.seen))}catch{}

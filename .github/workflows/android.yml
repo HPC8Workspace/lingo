@@ -4,6 +4,7 @@ name: Android test APK
 
 on:
   push:
+    branches-ignore: ['voices/**']
   workflow_dispatch:
 
 permissions:
