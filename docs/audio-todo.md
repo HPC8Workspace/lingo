@@ -20,16 +20,16 @@
 
 | ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
 |---|---|---|---|
-| Your plants grew overnight! | การ์ดเช้า | ผู้บรรยาย | ร่าง |
-| Your carrots are ready to harvest! | การ์ดเช้า (เปลี่ยนชื่อพืชได้ 6 แบบ: carrots, daisies, tulips, corn, roses, pumpkins) | ผู้บรรยาย | ร่าง |
-| Don't forget to water your plants. | การ์ดเช้า เมื่อมีแปลงยังไม่รด | ผู้บรรยาย | ร่าง |
-| These carrots are crunchy and sweet. | สมุดผัก แครอต | ผู้บรรยาย | ร่าง |
-| Daisies grow well in the sun. | สมุดผัก เดซี่ | ผู้บรรยาย | ร่าง |
-| This pink tulip opened today. | สมุดผัก ทิวลิป | ผู้บรรยาย | ร่าง |
-| The corn is tall and yellow. | สมุดผัก ข้าวโพด | ผู้บรรยาย | ร่าง |
-| Roses need lots of water. | สมุดผัก กุหลาบ | ผู้บรรยาย | ร่าง |
-| What a big, round pumpkin! | สมุดผัก ฟักทอง | ผู้บรรยาย | ร่าง |
-| Water | ปุ่มในแปลง (แตะฟังคำ) | ผู้บรรยาย | ร่าง |
+| Your plants grew overnight! | การ์ดเช้า | ผู้บรรยาย | ในโค้ด |
+| Your carrots are ready to harvest! | การ์ดเช้า (เปลี่ยนชื่อพืชได้ 6 แบบ: carrots, daisies, tulips, corn, roses, pumpkins) | ผู้บรรยาย | ในโค้ด |
+| Don't forget to water your plants. | การ์ดเช้า เมื่อมีแปลงยังไม่รด | ผู้บรรยาย | ในโค้ด |
+| These carrots are crunchy and sweet. | สมุดผัก แครอต | ผู้บรรยาย | ในโค้ด |
+| Daisies grow well in the sun. | สมุดผัก เดซี่ | ผู้บรรยาย | ในโค้ด |
+| This pink tulip opened today. | สมุดผัก ทิวลิป | ผู้บรรยาย | ในโค้ด |
+| The corn is tall and yellow. | สมุดผัก ข้าวโพด | ผู้บรรยาย | ในโค้ด |
+| Roses need lots of water. | สมุดผัก กุหลาบ | ผู้บรรยาย | ในโค้ด |
+| What a big, round pumpkin! | สมุดผัก ฟักทอง | ผู้บรรยาย | ในโค้ด |
+| Water | ปุ่มในแปลง (แตะฟังคำ) | ผู้บรรยาย | ในโค้ด |
 | daisy seeds / tulip seeds ฯลฯ | ไม่ต้องสร้าง ใช้คำเดี่ยวที่มีแล้ว | – | – |
 
 ## V0.20 จดหมายตอนเช้าจาก Ben (PR C)

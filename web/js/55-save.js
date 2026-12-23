@@ -100,7 +100,7 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3])$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5])$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   const by=record(data.today.by,/^(replay|miniAgain|care|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:integer(data.today.day,0,day),by},
@@ -126,6 +126,18 @@ function dailyValidateBackup(progress){
    })
   })
   result.decor={owned,rooms}
+ }
+ if(progress.farm){
+  const data=progress.farm,day=integer(progress.daily?.day??1,1,1000000)
+  if(typeof data!=='object'||Array.isArray(data)||typeof data.gift!=='boolean')invalid()
+  const each=values=>{if(values?.length!==cropTable.length)invalid();return array(values,cropTable.length,n=>integer(n,0,cropKeep))}
+  if(data.plots?.length!==plotMax)invalid()
+  const plots=array(data.plots,plotMax,p=>{
+   const c=integer(p?.c,-1,cropTable.length-1)
+   return c<0?{c,g:0,w:0}:{c,g:integer(p.g,0,cropTable[c].days),w:integer(p.w,0,day)}
+  })
+  result.farm={plots,seeds:each(data.seeds),box:each(data.box),book:[...new Set(array(data.book,cropTable.length,n=>integer(n,0,cropTable.length-1)))],
+   gift:data.gift,sold:integer(data.sold),grown:integer(data.grown)}
  }
  if(progress.jobs){
   const work=progress.jobs,day=integer(progress.daily?.day??1,1,1000000)

@@ -176,6 +176,7 @@ function journey(d){
  bindField(r)
  refreshRegion()
  sizeRegion()
+ if(d===farmTrip)farmArrive()
 }
 
 function fieldPins(){
@@ -191,7 +192,7 @@ function refreshRegion(){
  const {d,shop,who}=region
  const activeWho=dailyHostPosition(region)
  const ready=shop||allFound(d),stamped=shop?shopMarkDone(who,region.dailyIndex):s.stamps.includes(mark(d))
- $('.fieldPins').innerHTML=fieldPins()
+ $('.fieldPins').innerHTML=fieldPins()+farmPin()
  $('.fieldTime').innerHTML=iconTime()
  $('.fieldTime').setAttribute('aria-label',s.night?'เปลี่ยนเป็นกลางวัน':'เปลี่ยนเป็นกลางคืน')
  const badge=$('.fieldHost .badge')
@@ -202,6 +203,7 @@ function refreshRegion(){
  const side=[3,4].filter(j=>!shop&&known(d,j)).length
  $('.fieldDock').innerHTML=`<button onclick="guideNext()" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${n}/3</b></span></button>
  ${shop?'':`<button class="clues" onclick="bonusNext()"><i>?</i> ${side}/2</button>`}
+ ${farmDock()}
  ${groveGate()?'<button class="clues" onclick="approachGrove()">สวนลับ</button>':''}
  <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localIcon(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
 }
@@ -401,6 +403,7 @@ function fieldTap(p){
   if(near>=0)return fieldStop(near)
  }
 
+ if(inFarmBed(p))return farmWalk()
  if(metric(p,r.land.host)<5)return seekHost()
  const idx=r.land.stops.findIndex(([x,y],j)=>metric(p,[x,y])<(j>=3?6:8)||metric(p,r.stops[j])<3)
  if(idx!==-1)return fieldStop(idx)

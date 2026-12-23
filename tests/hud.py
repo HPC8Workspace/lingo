@@ -51,6 +51,18 @@ with sync_playwright() as pw:
                 o = box(page, other)
                 for i, b in enumerate(boxes):
                     assert not overlap(b, o), f'{where}: button {i} overlaps {other}'
+            # The bottom row: the farm has one more button in the dock, and it must still fit between the round buttons.
+            dock = box(page, '.fieldDock')
+            for other in ('.fieldPassport', '.fieldOverview'):
+                assert not overlap(dock, box(page, other)), f'{where}: the dock overlaps {other}'
+            if scene == 'farm':
+                assert page.locator('.farmShort').count() == 1 and page.locator('.farmPin').count() == 1, where
+                for own in ('.farmPin',):
+                    pin = box(page, own)
+                    assert pin['l'] >= 0 and pin['r'] <= w, f'{where}: the farm sign is cut off {pin}'
+                    assert not any(overlap(pin, b) for b in boxes), f'{where}: the farm sign is under a corner button'
+            else:
+                assert page.locator('.farmShort, .farmPin').count() == 0, where
             if scene == 'farm':
                 assert 'Finn' in kids.nth(2).inner_text() or kids.nth(2).get_attribute('class').startswith('fieldLove') or 'fieldLove' in kids.nth(2).get_attribute('class')
             page.close()

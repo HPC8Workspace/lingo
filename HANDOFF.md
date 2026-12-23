@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.20.0-a
+# ส่งต่อ Magic Lingo Town • V0.20.0-b
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -29,6 +29,7 @@
 | 60-pals.js | สัตว์วิเศษ ไข่ สวนหิ่งห้อย | palContent, journey(grove) |
 | 65-jobs.js | งานร้าน ค่าจ้าง เงินออมบ้าน | jobsBoard, payForHome |
 | 70-decor.js | ของแต่งบ้าน ร้าน ตัวแก้ไขตำแหน่ง | decorItems, decorEditor |
+| 72-farm.js | ไร่: ตารางพืช แปลง รดน้ำ เก็บเกี่ยว กล่องเก็บของ สมุดผัก | cropTable, farm, farmNight, farmBoard |
 | 75-seasons.js | เทศกาลสี่ฤดู | seasonCalendar, fairBook |
 | 77-levels.js | เลเวลผู้เล่น: ตาราง XP ราคา ด่านปลดล็อก, grantXp, หน้าต่างเลเวลอัป, ด่านพื้นที่นอกเมือง | grantXp, priceTable, gates, levelInfo, areaGate |
 | 78-start.js | หน้าเริ่มเกมของเซฟใหม่: ชื่อ เพศ ทรงผม สีผม หมวก | startScreen, startGo |
@@ -40,7 +41,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 341 ไฟล์, mp3 มีเสียง 335 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 14 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 15 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -68,6 +69,9 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/start.py
     python3 tests/music.py
     python3 tests/sleep.py
+    python3 tests/signs.py
+    python3 tests/portrait.py
+    python3 tests/farm.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -162,3 +166,15 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 - งานรายวันกับบทเรียนถาวรแยกกัน: `shopTaskDone()` ดูแค่ `quests[visitor]===day` (กลับมาทุกวันหลังนอน) บทเรียนที่ผ่านแล้ว (`cleared()`, ติ๊กบนป้ายร้าน) ไม่รีเซ็ต ในร้านใช้ `shopMarkDone()` (ร้านที่ไม่มีเพื่อนมาเยี่ยม เช่นตลาดของ Ben ใช้สถานะบทเรียน) บนแผนที่: "!" เหนือหัว Mia/Lily เมื่อภารกิจวันนี้ยังไม่ทำ ติ๊กเล็กเมื่อทำแล้ว ชิป "งาน" บนป้ายร้านที่กะวันนี้ยังไม่ทำ (ติ๊กเล็กเมื่อจบกะ) จุดแดงบนปุ่มภารกิจหมายถึงมีงานวันนี้เหลือ (`dailyPending()`)
 - `dailyTasks()` ใน 50-daily.js เป็นข้อมูลชุดเดียวของงานวันนี้ ใช้โดยรายการ "ภารกิจวันนี้" (`dailyBoard()` เปิดจากปุ่มภารกิจและโทรศัพท์ชาวเมือง และปุ่มในการ์ดเช้า) หน้าต่างนอน การ์ดเช้า และจุดแดง
 - ป้ายร้านบนแผนที่: ชิป "งาน"/✓ (`.jobChip`) อยู่กลางขอบบนของ `.tag` แบบ absolute (มุมบนซ้ายถูกหมวกเบนบัง) ไม่เพิ่มความกว้างป้าย ห้ามย้ายกลับเข้าแถวชื่อร้าน `tests/signs.py` ตรวจว่าป้ายและชิปไม่ทับฟองเหนือหัว (และฟองอยู่ชั้นบน) ในแนวตั้ง/นอน 4 ขนาดจอ × เช้า/บ่าย/เย็น
+
+## V0.20 PR B: แปลงปลูก (0.20.0-b, versionCode 15)
+
+กิ่ง `v0.20-farm` ต่อจาก `v0.20-sleep` (PR A ยังไม่ merge) ยังไม่มีร้านเมล็ด จดหมายเช้า และโควตาวันจริง
+
+- ทั้งหมดอยู่ใน web/js/72-farm.js ข้อมูลพืชอยู่ใน `cropTable` ที่เดียว ดัชนีถูกบันทึกในเซฟ เพิ่มพืชใหม่ได้เฉพาะท้ายตาราง ไฟล์นี้โหลดก่อน 77-levels.js ห้ามอ่าน `gates`/`priceTable` ที่ระดับบนสุด
+- เซฟเพิ่ม `s.farm` สร้างเมื่อใช้ไร่ครั้งแรก (`farm()`) จำนวนแปลงไม่เก็บ คำนวณจากเลเวล (`plotCount()`: 4 / Lv8 = 6 / Lv12 = 8) `dailyValidateBackup()` ตรวจและกู้ `farm` ไฟล์เก่าที่ไม่มี `farm` กู้ได้
+- พืชโตใน `farmNight(day)` ซึ่ง `sleepNight()` เรียกก่อนเพิ่มวัน เฉพาะแปลงที่ `w` เท่ากับวันที่กำลังจบ ไม่รดไม่โตแต่ไม่ตาย ข้อความเช้ามาจาก `farmMorning()`
+- ทางเข้า: แตะแปลงผักในฉาก (`farmBed`) หรือป้าย `.farmPin` เดินไปก่อน และปุ่มลัด `.farmShort` ในแถบล่างเปิดทันที ตัวเลข = แปลงที่รอรดน้ำหรือพร้อมเก็บ
+- เมล็ดแครอตฟรี 4 ซองครั้งเดียว (`farmArrive()`, `farm.gift`) ทั้งตอนเปิดไร่และเซฟเก่าที่เปิดไร่ไว้แล้ว
+- ภาพชั่วคราว: ดินเป็น CSS ต้นอ่อน ข้าวโพด และฟักทองเป็นอีโมจิ เมื่อได้ภาพจริงให้เพิ่มคีย์ในตาราง `art`: `soilDry`, `soilWet`, `cropSprout`, `crop0grow`..`crop5ready` (0 แครอต 1 เดซี่ 2 ทิวลิป 3 ข้าวโพด 4 กุหลาบ 5 ฟักทอง), `crop3item`, `crop5item` โค้ดใช้ภาพเองทันที
+- แผงทดสอบเพิ่มปุ่ม "+เมล็ดอย่างละ 5"
