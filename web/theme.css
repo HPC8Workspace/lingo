@@ -779,3 +779,27 @@ img.guy{object-fit:contain}
 .jobChip{position:absolute;left:50%;transform:translateX(-50%);top:-1.65em;font-size:.58em;font-weight:800;line-height:1;white-space:nowrap;padding:.26em .5em;border-radius:999px;background:#ff9b5e;color:#fff;border:.12em solid #fffef3;box-shadow:0 1px 0 #b85e2d;pointer-events:none}
 .jobChip.done{background:#58c49a;box-shadow:0 1px 0 #2f8f68;padding:.26em .42em}
 .badge.today{color:#2f8f68}
+
+/* Farm (72-farm.js). The soil is CSS until the owner's soil art is in the art table. */
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-aspect-ratio:1/1){.plots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.plot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 7px 10px;text-align:center}
+.plot>button:not(.link){width:100%;padding:.5em .2em;font-size:clamp(12px,3.5vw,15px);margin-top:auto}
+.plot .link{font-size:clamp(11px,3.4vw,14px);padding:2px;white-space:nowrap}
+.plot .link svg{width:1em;height:1em;vertical-align:-.12em}
+.plot .water:not(:disabled){background:linear-gradient(#a9e2fb,#62b9e8);box-shadow:inset 0 -3px #3d92c4;color:#173f57}
+.soil{position:relative;width:100%;max-width:150px;aspect-ratio:3/2;border-radius:14px;border:4px solid #b98046;display:grid;place-items:end center;overflow:hidden;
+ background:repeating-linear-gradient(0deg,#c99a68 0 10px,#b98552 10px 13px)}
+.soil.wet{background:repeating-linear-gradient(0deg,#8b5c38 0 10px,#744a2b 10px 13px);box-shadow:inset 0 0 14px #5fb8e766}
+.soil.drawn{border:0;border-radius:0;background-color:transparent;background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:none}
+.soil .plant{position:absolute;left:50%;bottom:6%;height:82%;max-width:90%;transform:translateX(-50%);object-fit:contain}
+.cropEmoji{display:inline-grid;place-items:center;line-height:1;font-size:34px}
+.cropEmoji.wordart{font-size:74px}
+.cropEmoji.plant{font-size:44px;height:auto}
+.cropEmoji.plant.sprout{font-size:30px}
+.farmNews span{display:block}.farmNews small{display:block}
+.farmPin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.25em;padding:.2em .7em .2em .35em;font-size:clamp(11px,1.7vh,16px);white-space:nowrap;z-index:1}
+.farmPin img{height:1.7em;width:2.2em;object-fit:contain}
+.farmShort{position:relative}
+.farmShort em{position:absolute;top:-.45em;right:-.1em;min-width:1.55em;height:1.55em;line-height:1.45em;padding:0 .3em;border-radius:1em;background:#fc5367;color:#fff;border:1.5px solid #fffcf1;font-style:normal;font-size:.78em;font-weight:800;text-align:center}
+@media(max-aspect-ratio:9/10){.farmShort span{display:none}.fieldDock .farmShort img{width:2.1em}}

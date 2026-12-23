@@ -60,6 +60,7 @@ const sleepRoom=()=>s.house>=1?1:0
 // render=false is for the sleep scene, which changes the screen itself while it is dark.
 function sleepNight(render=true){
  const state=dailyState()
+ farmNight(state.day)
  state.day++;state.period=0;s.night=false
  save()
  if(render)sleepRefresh()
@@ -86,7 +87,7 @@ function sleepAsk(){
  const spot=s.house>=1?'เตียงในห้องนอน':'โซฟาในห้องนั่งเล่น'
  show(65,'นอนพักไหม',`<div class="title">${pic(65,'tryon')}<h3>${spot}</h3></div>
  <p>นอนแล้วจะขึ้นวันที่ ${day+1} ตื่นมาเป็นเช้าที่บ้าน</p>
- <div class="card">${openTasksText()}</div>
+ <div class="card">${openTasksText()}${farmDry()?'<br>แปลงผักที่ยังไม่รดน้ำ '+farmDry()+' แปลง':''}</div>
  <button class="primary" onclick="sleepConfirm()">Good night! · นอนเลย</button>
  <button class="soft" onclick="closePanel()">ยังก่อน</button>
  <button class="link" onclick="homeWord(${s.house>=1?3:1})">ดูคำศัพท์</button>`)
@@ -126,6 +127,7 @@ function morningCard(day=dailyState().day){
  show(65,'Good morning! · Day '+day,`<div class="title"><h2 lang="en">Day ${day}</h2><small>วันที่ ${day}</small></div>
  ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',false)}
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
+ ${farmMorning()}
  <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
  ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
 }

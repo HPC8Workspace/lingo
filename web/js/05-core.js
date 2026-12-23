@@ -4,7 +4,7 @@ const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img 
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
-const appVersion='0.20.0-a'
+const appVersion='0.20.0-b'
 // The build number of the GitHub Actions run that made this app. pack.py writes it in; a local build has none.
 const buildRun='@@run@@'
 // True only in a test build (package th.lingotown.adventure.trial). pack.py leaves the test panel out of every other build.
