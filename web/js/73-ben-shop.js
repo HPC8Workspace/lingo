@@ -61,15 +61,15 @@ function benShop(tab='buy',keep=false){
 // tail: one more argument for the handler (the order number).
 const stepper=(c,n,fn,max,tail='')=>`<div class="workQuantity"><button class="soft" aria-label="ลด ${cropTable[c].th}" onclick="${fn}(${c},-1${tail})" ${n<=0?'disabled':''}>−</button>
  <output aria-label="จำนวน ${cropTable[c].th}">${n}</output><button class="soft" aria-label="เพิ่ม ${cropTable[c].th}" onclick="${fn}(${c},1${tail})" ${n>=max?'disabled':''}>+</button></div>`
-const goodsRow=(c,sub,right)=>`<div class="card row goods">${cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>${sub}</small></div>${right}</div>`
+const goodsRow=(c,sub,right,seeds=false)=>`<div class="card row goods">${seeds?seedPic(c,'friend'):cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>${sub}</small></div>${right}</div>`
 function redraw(tab){const y=panel.scrollTop;benShop(tab,true);panel.scrollTop=y}
 
 function benBuyTab(){
  const total=cartSum(benCart,'seed'),kinds=kindsIn(benCart)
  show(5,'ร้านเมล็ดพันธุ์ของ Ben',benTabs('buy')+bubble('Welcome to my seed shop!','ยินดีต้อนรับสู่ร้านเมล็ดพันธุ์ของฉัน',!!voice['Welcome to my seed shop!'])+
  `<div class="stack">${cropTable.map((crop,c)=>hasLevel(crop.lv)
-  ?goodsRow(c,`${currency(crop.seed)} / ซอง<br>โต ${crop.days} คืน · มี ${s.farm?.seeds[c]||0} ซอง`,stepper(c,benCart[c],'benCartStep',!benCart[c]&&kinds.length>=cartKinds||total+crop.seed>s.coins?benCart[c]:cartEach))
-  :goodsRow(c,'ปลดล็อกที่ Lv '+crop.lv,pic(32,'inline'))).join('')}</div>
+  ?goodsRow(c,`${currency(crop.seed)} / ซอง<br>โต ${crop.days} คืน · มี ${s.farm?.seeds[c]||0} ซอง`,stepper(c,benCart[c],'benCartStep',!benCart[c]&&kinds.length>=cartKinds||total+crop.seed>s.coins?benCart[c]:cartEach),true)
+  :goodsRow(c,'ปลดล็อกที่ Lv '+crop.lv,pic(32,'inline'),true)).join('')}</div>
  <small>ซื้อได้ครั้งละไม่เกิน ${cartKinds} ชนิด</small>
  <button class="primary benPay" onclick="benCheckout()" ${total?'':'disabled'}>จ่ายเงิน ${currency(total)}</button>${areaOpen(farmTrip)?'':'<small>ไร่เปิดที่ Lv '+gates.farm+' ซื้อเมล็ดเก็บไว้ก่อนได้</small>'}`,currency())
 }
@@ -103,7 +103,7 @@ function benBought(bonus=''){
  const got=kinds.map(c=>[c,benCart[c]])
  benCart=noItems()
  show(5,'ซื้อเรียบร้อย',bubble('Here you are. Happy planting!','นี่เลย ขอให้สนุกกับการปลูกนะ',!!voice['Here you are. Happy planting!'])+bonus+
- `<div class="stack">${got.map(([c,n])=>goodsRow(c,'ได้เมล็ด '+n+' ซอง · มี '+f.seeds[c]+' ซอง','')).join('')}</div>
+ `<div class="stack">${got.map(([c,n])=>goodsRow(c,'ได้เมล็ด '+n+' ซอง · มี '+f.seeds[c]+' ซอง','',true)).join('')}</div>
  <button class="primary" onclick="benShop('buy')">ซื้อต่อ</button><button class="soft" onclick="closePanel()">กลับไปที่ร้าน</button>`,currency())
 }
 

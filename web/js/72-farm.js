@@ -54,6 +54,9 @@ function cropPic(c,cls=''){
  const item=cropTable[c],own=art['crop'+c+'item']?'crop'+c+'item':item.icon
  return own===null?'<span class="cropEmoji '+cls+'" aria-hidden="true">'+item.emoji+'</span>':pic(own,cls)
 }
+// A packet with the crop on it. Until the packet art is there, the crop alone.
+const seedPic=(c,cls='')=>art.seedPacket?'<span class="seedPack '+cls+'">'+pic('seedPacket')+cropPic(c)+'</span>':cropPic(c,cls)
+const canPic=()=>art.wateringCan?pic('wateringCan','inline')+' ':''
 function plotPic(p){
  const wet=p.c>=0&&p.w===dailyState().day&&!cropReady(p),soil=art[wet?'soilWet':'soilDry']
  let plant=''
@@ -67,7 +70,7 @@ function plotPic(p){
 function farmBoard(keep=false){
  const f=farm(),n=plotCount(),y=keep?panel.scrollTop:0,dry=farmDry(),day=dailyState().day
  show(24,'แปลงผัก',`<div class="spread"><b>วันที่ ${day} · ${n} แปลง</b><span class="chip">เมล็ด ${f.seeds.reduce((a,b)=>a+b,0)} ซอง</span></div>
- ${hasLevel(gates.plot6)?`<button class="primary" onclick="farmWaterAll()" ${dry?'':'disabled'}>Water all · รดทั้งหมด${dry?' ('+dry+')':''}</button>`:''}
+ ${hasLevel(gates.plot6)?`<button class="primary" onclick="farmWaterAll()" ${dry?'':'disabled'}>${canPic()}Water all · รดทั้งหมด${dry?' ('+dry+')':''}</button>`:''}
  <div class="plots">${f.plots.slice(0,n).map(plotCard).join('')}</div>
  ${n<plotMax?`<small>แปลงเพิ่มเป็น ${n===4?6:8} แปลงที่ Lv ${n===4?gates.plot6:gates.plot8}</small>`:''}
  <small>รดน้ำแล้วไปนอน พืชจะโตขึ้นหนึ่งขั้น คืนที่ไม่ได้รดพืชจะไม่โต แต่ไม่ตาย</small>
@@ -80,12 +83,12 @@ function plotCard(p,i){
  const crop=cropTable[p.c],button=(cls,act,text,off='')=>`<button class="${cls}" onclick="${act}" ${off}>${text}</button>`
  return `<div class="card plot" data-plot="${i}">${plotPic(p)}
  ${crop?`<button class="link" onclick="play(cropTable[${p.c}].say)" aria-label="ฟังคำว่า ${crop.en}">${ico('play')} <span lang="en">${crop.en}</span> · ${crop.th}</button><small>${cropReady(p)?'พร้อมเก็บแล้ว':'โตแล้ว '+p.g+'/'+crop.days+' คืน'}</small>`:`<b>แปลง ${i+1}</b><small>ว่าง</small>`}
- ${!crop?button('soft','farmSeeds('+i+')','Plant · ปลูก'):cropReady(p)?button('primary','farmHarvest('+i+')','Harvest · เก็บเกี่ยว'):cropDry(p)?button('primary water','farmWater('+i+')','Water · รดน้ำ'):button('soft','','Watered · รดแล้ว','disabled')}</div>`
+ ${!crop?button('soft','farmSeeds('+i+')','Plant · ปลูก'):cropReady(p)?button('primary','farmHarvest('+i+')','Harvest · เก็บเกี่ยว'):cropDry(p)?button('primary water','farmWater('+i+')',canPic()+'Water · รดน้ำ'):button('soft','','Watered · รดแล้ว','disabled')}</div>`
 }
 function farmSeeds(i){
  const f=farm(),have=cropTable.map((_,c)=>c).filter(c=>f.seeds[c]>0)
  show(31,'Plant · ปลูก',`<h3>แปลง ${i+1} · เลือกเมล็ด</h3>
- ${have.length?bubble('Plant a seed in the soil.','ปลูกเมล็ดพันธุ์ลงในดิน')+`<div class="stack">${have.map(c=>`<button class="card row" onclick="farmPlant(${i},${c})">${cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>รดน้ำ ${cropTable[c].days} คืนจึงเก็บได้</small></div><span class="chip">${f.seeds[c]} ซอง</span></button>`).join('')}</div>`
+ ${have.length?bubble('Plant a seed in the soil.','ปลูกเมล็ดพันธุ์ลงในดิน')+`<div class="stack">${have.map(c=>`<button class="card row" onclick="farmPlant(${i},${c})">${seedPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>รดน้ำ ${cropTable[c].days} คืนจึงเก็บได้</small></div><span class="chip">${f.seeds[c]} ซอง</span></button>`).join('')}</div>`
   :`<p>${farmNoSeeds()}</p>`}
  <button class="soft" onclick="farmBoard()">กลับแปลงผัก</button>`)
 }

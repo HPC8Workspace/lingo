@@ -46,10 +46,10 @@ with sync_playwright() as pw:
     copy = Path(tempfile.mkdtemp()) / 'lingo'
     shutil.copytree(root, copy, ignore=shutil.ignore_patterns('.git', 'build', 'shots', 'android'))
 
-    # ---- The art tool: 18 pictures in two parts, wrong files refused, the plot shows them.
+    # ---- The art tool: 19 pictures (18 and the watering can) in two parts, wrong files refused, the plot shows them.
     art = tool(copy, 'farm_art')
     folder = Path(tempfile.mkdtemp())
-    assert len(art.files) == 18
+    assert len(art.files) == 19
 
     def draw(name, size, shade=0):
         im = Image.new('RGBA', size, (0, 0, 0, 0))
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
         draw(n, tuple(2 * v for v in art.files[n][1]), 40)
     art.main(folder)
     table = (copy / 'web/js/71-farm-art.js').read_text(encoding='utf8')
-    assert table.count('@@assets/webp/') == 18
+    assert table.count('@@assets/webp/') == 19
     solid = Path(tempfile.mkdtemp())
     Image.new('RGB', (256, 256)).save(solid / 'crop-sprout.png')
     try:

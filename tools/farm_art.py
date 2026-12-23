@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 table = root / 'web/js/71-farm-art.js'
 crops = ['carrot', 'daisy', 'tulip', 'corn', 'rose', 'pumpkin']       # the order of cropTable
 files = {'farm-soil-dry': ('soilDry', (384, 256)), 'farm-soil-wet': ('soilWet', (384, 256)), 'crop-sprout': ('cropSprout', (256, 256)),
-         'item-corn': ('crop3item', (240, 176)), 'item-pumpkin': ('crop5item', (240, 176)), 'seed-packet': ('seedPacket', (180, 180))}
+         'item-corn': ('crop3item', (240, 176)), 'item-pumpkin': ('crop5item', (240, 176)), 'seed-packet': ('seedPacket', (180, 180)), 'icon-watering-can': ('wateringCan', (180, 180))}
 for i, crop in enumerate(crops):
     for step in ('grow', 'ready'):
         files[f'crop-{crop}-{step}'] = (f'crop{i}{step}', (256, 256))

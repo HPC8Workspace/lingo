@@ -89,7 +89,7 @@ function benLetter(){
  const farmOpen=areaOpen(farmTrip),got=ready?mailGift(farmOpen):[]
  const letter=farmOpen?benLetters[Math.floor(Date.parse(c.day)/dayMs)%benLetters.length]:benWaiting
  show(44,'จดหมายจาก Ben',`<div class="title">${pic(5,'wordart')}</div>${bubble(...letter,!!voice[letter[0]])}
- ${got.length?`<div class="card stack"><b>แนบเมล็ดมา 2 ซอง</b>${got.map(i=>`<span class="spread">${cropPic(i,'inline')}<span><span lang="en">${cropTable[i].en} seeds</span> · เมล็ด${cropTable[i].th}</span></span>`).join('')}</div>`:''}
+ ${got.length?`<div class="card stack"><b>แนบเมล็ดมา 2 ซอง</b>${got.map(i=>`<span class="spread">${seedPic(i,'friend')}<span><span lang="en">${cropTable[i].en} seeds</span> · เมล็ด${cropTable[i].th}</span></span>`).join('')}</div>`:''}
  <button class="primary" onclick="mailbox()">กลับกล่องจดหมาย</button>`)
  if(s.auto)play()
 }
