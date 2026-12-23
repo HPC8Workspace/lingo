@@ -125,7 +125,7 @@ function morningNotes(){
 function morningCard(day=dailyState().day){
  const notes=morningNotes()
  show(65,'Good morning! · Day '+day,`<div class="title"><h2 lang="en">Day ${day}</h2><small>วันที่ ${day}</small></div>
- ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',false)}
+ ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',!!voice["Good morning! It's a new day."])}
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
  ${farmMorning()}
  ${mailReady()?'<button class="soft" onclick="mailbox()">มีจดหมายตอนเช้าจาก Ben</button>':''}

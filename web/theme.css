@@ -824,3 +824,4 @@ img.guy{object-fit:contain}
 .benGoods{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px}
 .benGoods .cropEmoji.inline,.stack .cropEmoji.inline{font-size:1.2em}
 .benPay .cost{margin-left:.3em}
+.farmNews .link svg{width:1.1em;height:1.1em;vertical-align:-.15em}

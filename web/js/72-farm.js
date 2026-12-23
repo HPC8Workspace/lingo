@@ -45,7 +45,7 @@ function farmMorning(){
  if(farmNews?.grew)rows.push(['Your plants grew overnight!','ต้นไม้ของคุณโตขึ้นเมื่อคืน'])
  farmNews?.ripe.forEach(c=>rows.push(['Your '+cropTable[c].plural+(cropTable[c].plural==='corn'?' is':' are')+' ready to harvest!',cropTable[c].th+'พร้อมเก็บเกี่ยวแล้ว']))
  if(farmDry())rows.push(["Don't forget to water your plants.",'อย่าลืมรดน้ำต้นไม้นะ'])
- return rows.length?'<div class="card stack farmNews">'+rows.map(([en,th])=>'<span><b lang="en">'+en+'</b><small>'+th+'</small></span>').join('')+
+ return rows.length?'<div class="card stack farmNews">'+rows.map(([en,th])=>'<span><b lang="en">'+en+'</b>'+(voice[en]?' <button class="link" aria-label="ฟังประโยคนี้" onclick="play(this.previousElementSibling.textContent)">'+ico('play')+'</button>':'')+'<small>'+th+'</small></span>').join('')+
   '<button class="soft" onclick="closePanel();journey('+farmTrip+')">ไปที่ไร่</button></div>':''
 }
 

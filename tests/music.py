@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     assert not p('musicStats().running')
     # Settings shows the version.
     p('settings()')
-    assert '0.20.0-d' in page.locator('dialog').inner_text()
+    assert '0.20.0' in page.locator('dialog').inner_text()
     page.close()
 
     # ---- 3. Backgrounding the page stops the music; coming back starts it.

@@ -1,0 +1,51 @@
+# Makes the voice files of docs/audio-todo.md with Piper. Runs only when someone presses "Run workflow", never on a push,
+# and commits nothing: the result is an artifact to listen to first. GitHub shows the button once this file is on main.
+name: Voice files (by hand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      redo_joe:
+        description: 'Also make the 64 old male-voice lines again (see licenses/README.md)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Piper, ffmpeg and the two voices
+        run: |
+          python -m pip install --quiet piper-tts==1.9.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir models
+          for v in joe ljspeech; do
+            base="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/$v/medium"
+            curl -fsSL "$base/en_US-$v-medium.onnx" -o "models/en_US-$v-medium.onnx"
+            curl -fsSL "$base/en_US-$v-medium.onnx.json" -o "models/en_US-$v-medium.onnx.json"
+            curl -fsSL "$base/MODEL_CARD" -o "models/$v.MODEL_CARD"
+          done
+          sha256sum models/*.onnx
+      - name: Make the files
+        env:
+          REDO: ${{ inputs.redo_joe && '--redo-joe' || '' }}
+        run: |
+          # The script stops if a model card is not the version checked in licenses/.
+          python tools/voices.py models $REDO
+          python pack.py
+          git status --short | tee voices-changed.txt
+          mkdir out && cp models/*.MODEL_CARD voices-changed.txt out/
+          git add -A web && git diff --cached --name-only --diff-filter=AM | xargs -I{} cp --parents {} out/
+          git diff --cached --name-only --diff-filter=D > out/deleted.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingo-voices-${{ github.run_number }}
+          path: out
