@@ -38,6 +38,16 @@ with sync_playwright() as pw:
         p('dailyMeet(0,0)')
         page.locator('.leaveShop').click()
         assert p('!region&&!panel.open') and page.locator('.map').count() == 1
+        # Tapping a friend talks on the spot; the sign goes inside.
+        p('map();greet(0)')
+        page.wait_for_function('panel.open')
+        assert p('!region') and 'ช่วยงาน' in page.locator('dialog').inner_text() or 'ทบทวนงาน' in page.locator('dialog').inner_text()
+        p('closePanel();visit(0)')
+        page.wait_for_function('region&&region.d===4')
+        # After handing in, the green button leaves.
+        p('dailyState().quests=[0,0];dailyChallenge(0,0);dailyReply(dailyOrder(0).answers[0]);dailyRun.items=[...dailyOrder(0).sequence];dailyFinish()')
+        assert 'primary' in page.locator('.leaveShop').get_attribute('class')
+        assert 'soft' in page.get_by_role('button', name='กลับไปคุย').get_attribute('class')
         page.close()
     assert not errors, errors
     browser.close()

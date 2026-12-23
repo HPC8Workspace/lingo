@@ -121,7 +121,13 @@ document.addEventListener('keydown',e=>{
  if(choose!==null)walkTo(choose,()=>arrival(choose))
 })
 function visit(i){walkTo(8+i,()=>i===4?home():journey(i+4))}
-function greet(i){walkTo(8+i,()=>i===0||i===2?journey(i+4):go(i))}
+// Tapping a friend talks to them where they stand; only the building or its sign goes inside.
+function greet(i){walkTo(8+i,()=>{
+ const visitor=dailyVisitor(i)
+ if(visitor<0)return go(i)
+ dailyMeet(visitor,i)
+ if(i===0)dailySurprise()
+})}
 function explore(j){if(j>=6)return journey(Math.floor((j-6)/3));walkTo(targets[j],()=>wordPage(j))}
 function seek(j){walkTo(secretNodes[j],()=>meetPet(j))}
 function wordPage(j){
