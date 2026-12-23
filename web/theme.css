@@ -845,3 +845,7 @@ img.guy{object-fit:contain}
 .stallSpot.empty{border:2px dashed #a9713f;font-size:.85em}
 .stallPicks{display:flex;flex-wrap:wrap;gap:6px}
 .stallPicks button{flex:1 1 30%;padding:.55em .3em}
+/* Town map taps: the pet never takes a tap, Mochi's pin has no button box. */
+.map .follower{pointer-events:none}
+.map .palBeacon{background:none;border:0;box-shadow:none;padding:0}
+.map .palBeacon img{width:80%;height:80%;object-fit:contain;position:relative}
