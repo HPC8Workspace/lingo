@@ -1,6 +1,6 @@
 // Ben's seed shop at his market stall (V0.20 PR D): buy seeds, sell the harvest, and two written orders a real day.
 // One English answer per visit to the stall, whichever comes first: paying for seeds or selling. Ben's prices are in
-// cropTable (72-farm.js), his daily budget and the other limits in 57-clock.js. New lines are text only (docs/audio-todo.md).
+// cropTable (72-farm.js), his daily budget and the other limits in 57-clock.js. Every sentence is listed in docs/audio-todo.md.
 
 // Each order: the sentence, its translation and what to bring as [crop, number]. The index is kept in s.clock.orders.
 const benOrders=[
@@ -56,19 +56,20 @@ function benShop(tab='buy',keep=false){
  if(!atBen())return
  if(!keep){benCart=noItems();benSell=noItems();benGive=noItems()}
  ;({buy:benBuyTab,sell:benSellTab,orders:benOrdersTab})[tab]()
+ if(!keep&&tab==='buy'&&s.auto)play()
 }
 // tail: one more argument for the handler (the order number).
 const stepper=(c,n,fn,max,tail='')=>`<div class="workQuantity"><button class="soft" aria-label="ลด ${cropTable[c].th}" onclick="${fn}(${c},-1${tail})" ${n<=0?'disabled':''}>−</button>
  <output aria-label="จำนวน ${cropTable[c].th}">${n}</output><button class="soft" aria-label="เพิ่ม ${cropTable[c].th}" onclick="${fn}(${c},1${tail})" ${n>=max?'disabled':''}>+</button></div>`
-const goodsRow=(c,sub,right)=>`<div class="card row goods">${cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>${sub}</small></div>${right}</div>`
+const goodsRow=(c,sub,right,seeds=false)=>`<div class="card row goods">${seeds?seedPic(c,'friend'):cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>${sub}</small></div>${right}</div>`
 function redraw(tab){const y=panel.scrollTop;benShop(tab,true);panel.scrollTop=y}
 
 function benBuyTab(){
  const total=cartSum(benCart,'seed'),kinds=kindsIn(benCart)
  show(5,'ร้านเมล็ดพันธุ์ของ Ben',benTabs('buy')+bubble('Welcome to my seed shop!','ยินดีต้อนรับสู่ร้านเมล็ดพันธุ์ของฉัน',!!voice['Welcome to my seed shop!'])+
  `<div class="stack">${cropTable.map((crop,c)=>hasLevel(crop.lv)
-  ?goodsRow(c,`${currency(crop.seed)} / ซอง<br>โต ${crop.days} คืน · มี ${s.farm?.seeds[c]||0} ซอง`,stepper(c,benCart[c],'benCartStep',!benCart[c]&&kinds.length>=cartKinds||total+crop.seed>s.coins?benCart[c]:cartEach))
-  :goodsRow(c,'ปลดล็อกที่ Lv '+crop.lv,pic(32,'inline'))).join('')}</div>
+  ?goodsRow(c,`${currency(crop.seed)} / ซอง<br>โต ${crop.days} คืน · มี ${s.farm?.seeds[c]||0} ซอง`,stepper(c,benCart[c],'benCartStep',!benCart[c]&&kinds.length>=cartKinds||total+crop.seed>s.coins?benCart[c]:cartEach),true)
+  :goodsRow(c,'ปลดล็อกที่ Lv '+crop.lv,pic(32,'inline'),true)).join('')}</div>
  <small>ซื้อได้ครั้งละไม่เกิน ${cartKinds} ชนิด</small>
  <button class="primary benPay" onclick="benCheckout()" ${total?'':'disabled'}>จ่ายเงิน ${currency(total)}</button>${areaOpen(farmTrip)?'':'<small>ไร่เปิดที่ Lv '+gates.farm+' ซื้อเมล็ดเก็บไว้ก่อนได้</small>'}`,currency())
 }
@@ -102,7 +103,7 @@ function benBought(bonus=''){
  const got=kinds.map(c=>[c,benCart[c]])
  benCart=noItems()
  show(5,'ซื้อเรียบร้อย',bubble('Here you are. Happy planting!','นี่เลย ขอให้สนุกกับการปลูกนะ',!!voice['Here you are. Happy planting!'])+bonus+
- `<div class="stack">${got.map(([c,n])=>goodsRow(c,'ได้เมล็ด '+n+' ซอง · มี '+f.seeds[c]+' ซอง','')).join('')}</div>
+ `<div class="stack">${got.map(([c,n])=>goodsRow(c,'ได้เมล็ด '+n+' ซอง · มี '+f.seeds[c]+' ซอง','',true)).join('')}</div>
  <button class="primary" onclick="benShop('buy')">ซื้อต่อ</button><button class="soft" onclick="closePanel()">กลับไปที่ร้าน</button>`,currency())
 }
 
@@ -150,6 +151,7 @@ function benAsk(task){
  ${level===0?options:level===1?`<details class="benMore"><summary>ดูตัวเลือก</summary>${options}</details>`:`<details class="benMore" hidden><summary>ดูตัวเลือก</summary>${options}</details>`}
  ${form('ตอบเป็นภาษาอังกฤษ…','benReply')}<small>ตอบด้วยไมค์ถูกได้ +${speakBonus} เหรียญ${quotaLeft('speak')?'':' (ครบโควตาวันนี้แล้ว)'} ไม่บังคับ</small>${warning}
  <button class="soft" onclick="benShop('${task.tab}',true)">กลับไปแก้รายการ</button></div>`,'',true)
+ if(s.auto)play()
 }
 const speakBonus=2
 function benReply(reply,how){
@@ -203,6 +205,7 @@ function benOrder(n,fresh=false){
  `${warning}<button class="primary benPay" onclick="benDeliver(${n})" ${kindsIn(benGive).length?'':'disabled'}>ส่งของ ${currency(orderPay(order))}</button>
  <button class="soft" onclick="benShop('orders')">กลับใบสั่งซื้อ</button>`,currency())
  panel.scrollTop=y
+ if(fresh&&s.auto)play()
 }
 function benGiveStep(c,step,n){
  benGive[c]=Math.max(0,Math.min(s.farm?.box[c]||0,cartEach,benGive[c]+step))

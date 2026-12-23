@@ -85,6 +85,24 @@ with sync_playwright() as pw:
     assert p('clockCheck().hold') is True and p('realDay()') == '2026-12-22'
     page.close()
 
+    # A phone whose date was years ahead: on hold after the correction, and believed again after seven days, not years.
+    for phone in (False, True):
+        page = open_page(phone=phone)
+        p = page.evaluate
+        p('tAdjust(%d);tReboot();clockCheck();quotaTake("shift");save();tAdjust(%d);tReboot()' % (1000 * DAY, -1000 * DAY))
+        assert p('clockCheck().hold') is True and p('mailReady()') is False and p('quotaLeft("shift")') == 2
+        for _ in range(6):
+            p('tPass(%d);clockCheck();save()' % DAY)
+        assert p('clock().hold') is True, phone
+        page.reload()
+        page.wait_for_selector('#world')
+        p('tPass(%d)' % DAY)
+        assert p('clockCheck().hold') is False and p('realDay()') == '2026-12-28', (phone, p('clock()'))
+        assert p('quotaLeft("shift")') == 3 and p('mailReady()') is True and p("Number(localStorage.getItem('%s'))===Date.now()" % COPY)
+        p('tPass(%d)' % DAY)
+        assert p('realDay()') == '2026-12-29' and p('clock().hold') is False
+        page.close()
+
     # ---- 4. Limits. The first three shifts of a real day pay in full, later ones a fifth with no tip and 5 XP.
     page = open_page()
     p = page.evaluate
@@ -132,7 +150,7 @@ with sync_playwright() as pw:
     page.locator('.morningMail').click()
     letter = text(page)
     assert '— Ben' in letter and 'แนบเมล็ดมา 2 ซอง' in letter and page.locator('#translation').is_hidden()
-    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 0
+    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 1
     page.get_by_role('button', name='ดูคำแปล').click()
     assert page.locator('#translation').is_visible() and 'เบน' in page.locator('#translation').inner_text()
     seeds = p('s.farm.seeds')

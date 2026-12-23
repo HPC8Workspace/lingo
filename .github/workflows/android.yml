@@ -4,6 +4,7 @@ name: Android test APK
 
 on:
   push:
+    branches-ignore: ['voices/**']
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
     timeout-minutes: 30
     env:
       TOOLS_VERSION: 36.0.0
-      # pack.py writes this run number into the game, so Settings shows "0.20.0-d (run N)".
+      # pack.py writes this run number into the game, so Settings shows "0.20.0 (run N)".
       LINGO_RUN: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +36,7 @@ jobs:
 
       - name: Web tests (Chrome)
         run: |
-          python -m pip install --quiet playwright==1.62.0
+          python -m pip install --quiet playwright==1.62.0 pillow
           [ -x /usr/bin/chromium ] || sudo ln -s "$(command -v google-chrome)" /usr/bin/chromium
           python pack.py
           python -m http.server 8000 --bind 127.0.0.1 --directory build > /dev/null 2>&1 &
@@ -57,6 +58,7 @@ jobs:
           python tests/farm.py
           python tests/clock.py
           python tests/shop.py
+          python tests/voices.py
 
       - name: Android SDK 36
         run: |
@@ -149,7 +151,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LingoTown-trial-0.20.0-d-run${{ github.run_number }}
+          name: LingoTown-trial-0.20.0-run${{ github.run_number }}
           path: build/LingoTown-trial.apk
           retention-days: 30
           compression-level: 0
@@ -157,7 +159,7 @@ jobs:
       - name: Summary
         run: |
           {
-            echo "## Lingo Town ทดสอบ 0.20.0-d (run ${{ github.run_number }})"
+            echo "## Lingo Town ทดสอบ 0.20.0 (run ${{ github.run_number }})"
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"

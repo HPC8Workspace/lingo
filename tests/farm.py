@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     coins, xp = p('s.coins'), p('growth().xp')
     plot(0).get_by_role('button', name='Harvest · เก็บเกี่ยว').click()
     assert 'These carrots are crunchy and sweet.' in text(page) and '+15 XP' in text(page)
-    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 0, 'a new sentence has no sound yet'
+    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 1, 'it has a sound since PR E'
     assert p('s.coins') == coins + 5 and p('growth().xp') == xp + 15 and p('s.farm.box[0]') == 1 and p('s.farm.book') == [0]
     assert p('s.farm.plots[0].c') == -1
     p('farmHarvest(0)')

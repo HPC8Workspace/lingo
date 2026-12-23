@@ -791,7 +791,7 @@ img.guy{object-fit:contain}
 .soil{position:relative;width:100%;max-width:150px;aspect-ratio:3/2;border-radius:14px;border:4px solid #b98046;display:grid;place-items:end center;overflow:hidden;
  background:repeating-linear-gradient(0deg,#c99a68 0 10px,#b98552 10px 13px)}
 .soil.wet{background:repeating-linear-gradient(0deg,#8b5c38 0 10px,#744a2b 10px 13px);box-shadow:inset 0 0 14px #5fb8e766}
-.soil.drawn{border:0;border-radius:0;background-color:transparent;background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:none}
+.soil.drawn{border:0;border-radius:0;overflow:visible;aspect-ratio:1/1;max-width:132px;background-color:transparent;background-position:bottom;background-repeat:no-repeat;background-size:contain;box-shadow:none}
 .soil .plant{position:absolute;left:50%;bottom:6%;height:82%;max-width:90%;transform:translateX(-50%);object-fit:contain}
 .cropEmoji{display:inline-grid;place-items:center;line-height:1;font-size:34px}
 .cropEmoji.wordart{font-size:74px}
@@ -824,3 +824,9 @@ img.guy{object-fit:contain}
 .benGoods{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px}
 .benGoods .cropEmoji.inline,.stack .cropEmoji.inline{font-size:1.2em}
 .benPay .cost{margin-left:.3em}
+.farmNews .link svg{width:1.1em;height:1.1em;vertical-align:-.15em}
+.soil.drawn .plant{height:74%;max-width:none;bottom:24%}
+.seedPack{position:relative;display:inline-block;width:44px;height:44px;flex:none}
+.seedPack>img:first-child{width:100%;height:100%;object-fit:contain}
+.seedPack>:last-child{position:absolute;left:47%;top:60%;transform:translate(-50%,-50%);width:54%;height:54%;object-fit:contain}
+.plot button img.inline{height:1.5em;width:1.5em;object-fit:contain;vertical-align:-.4em}
