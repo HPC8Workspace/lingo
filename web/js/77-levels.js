@@ -12,7 +12,7 @@ const xpRules={
  lesson:40,exam:80,star:10,replay:5,replayCap:4,
  quest:20,shift:25,skilledShift:30,
  mini:30,miniAgain:8,miniAgainCap:5,
- word:5,crop:15,stamp:15,fair:40,care:10,careCap:3
+ word:5,crop:15,order:10,stamp:15,fair:40,care:10,careCap:3
 }
 
 // Level needed for each locked thing. Everything not listed here stays open from Lv1.
@@ -21,12 +21,15 @@ const gates={closet:3,farm:4,hair:5,mountain:7,plot6:8,floor2:10,cave:12,plot8:1
 const levelUnlocks=[
  [gates.closet,'เปลี่ยนชุดและซื้อเครื่องประดับที่ห้องแต่งตัว'],
  [gates.farm,'ไร่แสงอุ่น'],
+ [5,'เมล็ดทิวลิปที่ร้านของ Ben'],
  [gates.hair,'ร้านทำผม (เปลี่ยนทรงและสีผม)'],
  [gates.mountain,'เขาต้นสน'],
+ [7,'เมล็ดข้าวโพด'],
  [gates.plot6,'แปลงผัก 6 แปลง และปุ่มรดน้ำทั้งหมด'],
+ [9,'เมล็ดกุหลาบ'],
  [gates.floor2,'ต่อเติมชั้นสอง'],
  [gates.cave,'ถ้ำประกายดาว'],
- [gates.plot8,'แปลงผัก 8 แปลง'],
+ [gates.plot8,'แปลงผัก 8 แปลง และเมล็ดฟักทอง'],
  [gates.greenhouse,'เพิ่มเรือนกระจก'],
  [gates.badge,'ตรา Town Star ในโปรไฟล์']
 ]

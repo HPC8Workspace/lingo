@@ -89,7 +89,7 @@ function farmSeeds(i){
   :`<p>${farmNoSeeds()}</p>`}
  <button class="soft" onclick="farmBoard()">กลับแปลงผัก</button>`)
 }
-const farmNoSeeds=()=>'ตอนนี้เมล็ดหมดแล้ว'
+const farmNoSeeds=()=>'เมล็ดหมดแล้ว ซื้อได้ที่แผงของ Ben ในตลาด และ Ben แนบมากับจดหมายตอนเช้าด้วย</p><button class="primary" onclick="closePanel();journey(5)">ไปที่แผงของ Ben</button><p>'
 function farmPlant(i,c){
  const f=farm(),p=f.plots[i]
  if(i>=plotCount()||!p||p.c>=0||!(f.seeds[c]>0))return farmBoard()

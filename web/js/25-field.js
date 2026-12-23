@@ -167,7 +167,7 @@ function journey(d){
  <div class="fieldCorner"><button class="fieldTime cream" onclick="toggleFieldTime()"></button>${phoneButton()}${shop||grove?'':`<button class="fieldLove cream" aria-label="ทำความรู้จัก ${locals[d][0]}" onclick="walkField(region.host,()=>meet(${d}))">${pic(29)}<b>${locals[d][0]}</b></button>`}</div></div>
  <button class="fieldPassport cream" onclick="passport()">${pic(8)}<span>เดินทาง</span></button>
  <div class="fieldDock cream"></div>
- ${shop&&who<3?`<button class="cream shopWork" onclick="jobDetails(${who})">${pic(9)}<span>ทำงานที่ร้าน</span></button>`: ''}
+ ${shop&&who<3?`<button class="cream shopWork" onclick="jobDetails(${who})">${pic(9)}<span>ทำงานที่ร้าน</span></button>`: ''}${d===5?benShopButton():''}
  <button class="fieldOverview cream" aria-label="ดูแผนที่ทั้งหมด" onclick="fieldOverview()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>แผนที่</span></button></section>`
  r.plane=$('.fieldPlane');r.hero=$('.fieldHero');r.dot=$('.floorDot');r.pal=$('.fieldPet')
  const host=$('.fieldHost')

@@ -14,6 +14,7 @@ function trialPanel(){
  <button class="soft" onclick="trialLevel()">ตั้งเลเวล</button></div>
  <button class="soft" onclick="trialCoins()">+200 เหรียญ</button>
  <button class="soft" onclick="trialSeeds()">+เมล็ดอย่างละ 5</button>
+ <button class="soft" onclick="trialBox()">+ผลผลิตอย่างละ 5</button>
  <button class="soft" onclick="trialDay()">เลื่อนวันจริง +1</button>
  <button class="soft" onclick="trialQuota()">ล้างโควตาวันนี้</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
@@ -27,6 +28,7 @@ function trialLevel(){
 }
 function trialCoins(){s.coins+=200;save();trialPanel();msg('+200 เหรียญ')}
 function trialSeeds(){const f=farm();f.seeds=f.seeds.map(n=>keepMax(n+5));save();trialPanel();msg('+เมล็ดอย่างละ 5 ซอง')}
+function trialBox(){const f=farm();f.box=f.box.map(n=>keepMax(n+5));save();trialPanel();msg('+ผลผลิตอย่างละ 5')}
 function trialDay(){s.test={realShift:(s.test?.realShift||0)+1};clockCheck();save();trialPanel();msg('วันจริงเลื่อนไป 1 วัน')}
-function trialQuota(){const c=clockCheck();c.used={};c.mail='';growth().today={day:'',by:{}};save();trialPanel();msg('ล้างโควตาแล้ว')}
+function trialQuota(){const c=clockCheck();c.used={};c.mail='';c.orders=[];growth().today={day:'',by:{}};save();trialPanel();msg('ล้างโควตาแล้ว')}
 function trialSleep(){closePanel();goSleep()}

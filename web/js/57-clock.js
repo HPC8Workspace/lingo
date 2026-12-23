@@ -4,15 +4,15 @@
 const clockKey='lingo-town-clock-v1',clockSlack=10*60*1000,dayMs=86400000
 
 // Every daily limit in one place. The count of today is in s.clock.used and is cleared when the real day changes.
-const realQuota={shift:3,quest:2,pal:1,surprise:1,mini:5,style:1}
+const realQuota={shift:3,quest:2,pal:1,surprise:1,mini:5,style:1,speak:3}
 const quotaShare=.2                                    // what a reward pays after its limit
 const lessPay=n=>Math.max(1,Math.round(n*quotaShare))
 const againXp=5,againCap=10                            // XP after the limit: shifts and friend tasks together
 
 //  seen  highest device time ever seen (ms)     at/el/boot  last trusted time with the phone's uptime and boot number
 //  day   real day being counted 'YYYY-MM-DD'    hold  the device clock was changed: no morning letter until it is right again
-//  used  rewards of this real day               mail  real day of the last morning letter
-const clockFresh=()=>({seen:0,day:'',hold:false,at:0,el:0,boot:-1,used:{},mail:''})
+//  used  rewards of this real day               mail  real day of the last morning letter    orders  Ben's orders of this day
+const clockFresh=()=>({seen:0,day:'',hold:false,at:0,el:0,boot:-1,used:{},mail:'',orders:[]})
 function clock(){
  const c=s.clock&&typeof s.clock==='object'?s.clock:(s.clock=clockFresh())
  for(const [k,v] of Object.entries(clockFresh()))if(typeof c[k]!==typeof v||c[k]===null)c[k]=v
@@ -44,7 +44,7 @@ function clockCheck(){
  // The copy outside the save: restoring an old backup must not turn the clock back.
  try{localStorage.setItem(clockKey,String(c.seen))}catch{}
  const day=dayText(time+testShift())
- if(day>c.day){c.day=day;c.used={};save()}           // forward only, so changing the time zone back and forth gives nothing
+ if(day>c.day){c.day=day;c.used={};c.orders=[];save()}           // forward only, so changing the time zone back and forth gives nothing
  return c
 }
 const realDay=()=>clockCheck().day
