@@ -7,7 +7,7 @@
 const levelSteps=[60,90,120,150,180,210,240,270,300,330,360,390,420,450,480,510,540,570,600]
 const levelMax=levelSteps.length+1
 
-// What each source pays. "Again" and "replay" sources have a cap per game day (see grantXp).
+// What each source pays. "Again" and "replay" sources have a cap per real day (see grantXp).
 const xpRules={
  lesson:40,exam:80,star:10,replay:5,replayCap:4,
  quest:20,shift:25,skilledShift:30,
@@ -46,14 +46,14 @@ const priceTable={
 }
 const priceOf=(kind,i=0)=>priceTable[kind][i]??null
 
-const growthFresh=()=>({xp:0,shown:1,got:{},today:{day:0,by:{}},open:[]})
+const growthFresh=()=>({xp:0,shown:1,got:{},today:{day:'',by:{}},open:[]})
 // Old saves have no growth: they start at Lv1 and keep everything they already own.
 function growth(){
  const g=s.growth&&typeof s.growth==='object'&&!Array.isArray(s.growth)?s.growth:(s.growth=growthFresh())
  if(!Number.isFinite(g.xp)||g.xp<0)g.xp=0
  if(!Number.isInteger(g.shown)||g.shown<1)g.shown=1
  if(!g.got||typeof g.got!=='object')g.got={}
- if(!g.today||typeof g.today!=='object'||!g.today.by)g.today={day:0,by:{}}
+ if(!g.today||typeof g.today!=='object'||!g.today.by)g.today={day:'',by:{}}
  if(!Array.isArray(g.open))g.open=[]
  return g
 }
@@ -75,7 +75,7 @@ const xpChip=n=>n>0?'<span class="chip">+'+n+' XP</span>':''
 const unlocksAt=lv=>levelUnlocks.filter(([need])=>need===lv).map(([,text])=>text)
 
 // The one place XP is given. Without cap the reward is once ever per key (growth.got).
-// With cap it is limited to that many per game day per key (growth.today), cleared on a new day, so
+// With cap it is limited to that many per real day per key (growth.today, realDay() in 57-clock.js), cleared on a new day, so
 // the save does not grow. Same call as the coin reward, so pressing twice or reloading pays nothing twice.
 function grantXp(key,amount,cap){
  const g=growth()
@@ -83,7 +83,7 @@ function grantXp(key,amount,cap){
   if(g.got[key])return 0
   g.got[key]=1
  }else{
-  const day=dailyState().day
+  const day=realDay()
   if(g.today.day!==day)g.today={day,by:{}}
   const used=g.today.by[key]||0
   if(used>=cap)return 0

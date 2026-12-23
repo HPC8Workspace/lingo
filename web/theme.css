@@ -803,3 +803,7 @@ img.guy{object-fit:contain}
 .farmShort{position:relative}
 .farmShort em{position:absolute;top:-.45em;right:-.1em;min-width:1.55em;height:1.55em;line-height:1.45em;padding:0 .3em;border-radius:1em;background:#fc5367;color:#fff;border:1.5px solid #fffcf1;font-style:normal;font-size:.78em;font-weight:800;text-align:center}
 @media(max-aspect-ratio:9/10){.farmShort span{display:none}.fieldDock .farmShort img{width:2.1em}}
+.townPhone,.mailShort{position:relative}
+.townPhone .dot{top:-.1em;right:-.1em;font-size:.9em}
+.mailShort .dot{top:-.15em;right:.4em}
+.morningMail{border-color:#f2b66f}

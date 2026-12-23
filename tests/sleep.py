@@ -8,7 +8,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 KEY = 'lingo-town-homes-v1'
 # A save as V0.17 wrote it: no start screen fields, no growth, no daily.
 # Fields older code creates on first use (phone, jobs board, house, wardrobe). Sleeping must add nothing else.
-LAZY = {'daily', 'jobs', 'wardrobe', 'decor'}
+LAZY = {'daily', 'jobs', 'wardrobe', 'decor', 'clock'}
 OLD = {'name': 'Mali', 'coins': 300, 'wear': 100, 'own': [0, 100], 'hair': 1, 'tone': 2}
 
 
@@ -311,7 +311,7 @@ with sync_playwright() as pw:
     assert chip('Café') == {'t': 'งาน', 'done': False} and chip('Flower') == {'t': 'งาน', 'done': False} and chip('Market')['t'] == 'งาน'
     assert chip('School') is None and ticks() == 4
     assert p('shopTaskDone(0,dailyVisitor(0))') is False and p('shopTaskDone(1,-1)') is False   # a cleared lesson is not "done today"
-    assert p('dailyPending()') == 5 and p("document.querySelectorAll('.dock .dot').length") == 1
+    assert p('dailyPending()') == 5 and p("document.querySelectorAll('.dock button:nth-child(2) .dot').length") == 1
     # Doing Mia's task and the café shift turns their marks into today's small ticks.
     p('dailyState().quests[0]=dailyState().day;jobState().lastDay[0]=jobDay();save();map()')
     assert badge('Mia')['t'] == '✓' and 'today' in badge('Mia')['c'] and badge('Lily')['t'] == '!'
@@ -337,9 +337,9 @@ with sync_playwright() as pw:
     assert chip('Café') == {'t': 'งาน', 'done': False}
     assert ticks() == 4 and p('cleared(0)') and p('count()') == 3, 'the lesson tick must not reset'
     # The dot on the task button means "work left today", and goes when all of it is done.
-    assert p("document.querySelectorAll('.dock .dot').length") == 1
+    assert p("document.querySelectorAll('.dock button:nth-child(2) .dot').length") == 1
     p('dailyState().quests=[dailyState().day,dailyState().day];jobState().lastDay=[jobDay(),jobDay(),jobDay()];save();map()')
-    assert p("document.querySelectorAll('.dock .dot').length") == 0 and p('dailyPending()') == 0
+    assert p("document.querySelectorAll('.dock button:nth-child(2) .dot').length") == 0 and p('dailyPending()') == 0
     assert badge('Mia')['t'] == '✓' and badge('Lily')['t'] == '✓'
     # Inside the café (a friend visits): "!" until today's task is done, then the check, and the next day "!" again.
     p('dailyState().quests=[0,0];save()')

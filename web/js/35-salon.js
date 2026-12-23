@@ -265,21 +265,22 @@ function fashionShow(){
  const look=wornLook(),entered=wardrobe().fashionDay===day
  const pass=themeDresses(theme).includes(look.id)&&theme.accessories.includes(look.a)
  show(11,'แต่งตัวตามธีม',`<div class="salonTop"><div class="mirror salonMirror">${worn()}</div><div class="salonDetails">
- <h3>${theme.name}</h3><small>${themeHelp(theme)}</small><small>รางวัล ${currency(25)} ${currency(1,13)}</small></div></div>
+ <h3>${theme.name}</h3><small>${themeHelp(theme)}</small><small>รางวัล ${quotaLeft('style')?currency(25)+' '+currency(1,13):currency(lessPay(25))+' · '+quotaText('ประกวดแต่งตัว')}</small></div></div>
  <button class="primary" onclick="enterFashion()" ${entered||!pass?'disabled':''}>${entered?'รับรางวัลวันนี้แล้ว':pass?'ส่งลุคเข้าประกวด':'เปลี่ยนชุดให้ตรงธีม'}</button>
  <button class="soft" onclick="closet()">กลับห้องแต่งตัว</button>`)
 }
 function enterFashion(){
  const day=dailyState().day,theme=stylePrompts[(day-1)%stylePrompts.length]
  if(wardrobe().fashionDay===day||!themeDresses(theme).includes(s.wear)||!theme.accessories.includes(wardrobe().ornament))return
+ const full=quotaTake('style'),pay=full?25:lessPay(25)
  wardrobe().fashionDay=day
- s.coins+=25
- s.stars++
+ s.coins+=pay
+ if(full)s.stars++
  save()
  if(!region&&!indoors)map()
  ring()
  fashionShow()
- msg('ได้รางวัล 25 เหรียญและ 1 ดาว')
+ msg(full?'ได้รางวัล 25 เหรียญและ 1 ดาว':'ได้รางวัล '+pay+' เหรียญ')
 }
 
 

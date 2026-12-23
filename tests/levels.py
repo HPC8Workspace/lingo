@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     page.wait_for_selector('#world')
     assert p('[s.growth.xp,s.growth.shown,playerLevel()]') == [200, 3, 3]
 
-    # ---- 4. Daily caps. Replays: 4 a day. Repeat mini game wins: 5 a day. A new game day clears them.
+    # ---- 4. Daily caps. Replays: 4 a day. Repeat mini game wins: 5 a day. Only a new real day clears them, not sleeping (V0.20 PR C).
     def replay():
         before = p('s.growth.xp')
         p('go(0,0)')   # stage 1 again: the exam moved the player to stage 2
@@ -99,9 +99,10 @@ with sync_playwright() as pw:
     assert [mini() for _ in range(7)] == [30, 8, 8, 8, 8, 8, 0]
     assert p('s.miniWins') == [0]
     p('for(let i=0;i<3;i++)dailyAdvance()')
-    assert p('s.growth.today.day') != p('dailyState().day')
+    assert p('dailyState().day') == 2 and replay() == 0 and mini() == 0
+    p('Date.now=(now=>()=>now()+864e5)(Date.now)')
     assert replay() == 5 and mini() == 8
-    assert p('s.growth.today.day') == p('dailyState().day')
+    assert p('s.growth.today.day') == p('realDay()')
     assert p('Object.keys(s.growth.today.by).sort()') == ['miniAgain', 'replay']
     # Friend quests and shifts are once a day per person / shop.
     assert p('[grantXp("quest:0",xpRules.quest,1),grantXp("quest:0",xpRules.quest,1),grantXp("shift:1",xpRules.shift,1),grantXp("shift:1",xpRules.shift,1)]') == [20, 0, 25, 0]
@@ -258,6 +259,6 @@ with sync_playwright() as pw:
 
     # ---- 9. Version text.
     p('safetyInfo()')
-    assert '0.20.0-b' in dialog_text(page) and '0.19.0' not in dialog_text(page)
+    assert '0.20.0-c' in dialog_text(page) and '0.19.0' not in dialog_text(page)
     assert not errors, errors
 print('levels ok')
