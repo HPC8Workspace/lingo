@@ -1,6 +1,6 @@
 # Makes the voice files of docs/audio-todo.md with Piper. Runs when someone presses "Run workflow" (GitHub shows the button
 # once this file is on main) or pushes a branch named voices/...; voices/redo-joe also makes the old male lines again.
-# It commits nothing: the result is an artifact to check first.
+# The result is an artifact, and on a voices/ branch also a commit on that branch only. It never touches main or a PR branch.
 name: Voice files (by hand)
 
 on:
@@ -14,7 +14,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write      # only for the commit on the voices/ branch, see the last step
 
 jobs:
   voices:
@@ -52,3 +52,10 @@ jobs:
         with:
           name: lingo-voices-${{ github.run_number }}
           path: out
+      - name: Commit on the voices branch
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/voices/')
+        run: |
+          cp models/*.MODEL_CARD licenses/
+          git add licenses
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Voice files made by run ${{ github.run_number }}"
+          git push origin "HEAD:${{ github.ref }}"
