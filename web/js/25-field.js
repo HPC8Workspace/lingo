@@ -190,7 +190,7 @@ function refreshRegion(){
  if(region.grove){groveRefresh();return}
  const {d,shop,who}=region
  const activeWho=dailyHostPosition(region)
- const ready=shop||allFound(d),stamped=shop?shopTaskDone(who,region.dailyIndex):s.stamps.includes(mark(d))
+ const ready=shop||allFound(d),stamped=shop?shopMarkDone(who,region.dailyIndex):s.stamps.includes(mark(d))
  $('.fieldPins').innerHTML=fieldPins()
  $('.fieldTime').innerHTML=iconTime()
  $('.fieldTime').setAttribute('aria-label',s.night?'เปลี่ยนเป็นกลางวัน':'เปลี่ยนเป็นกลางคืน')
@@ -219,6 +219,7 @@ function toggleFieldTime(){
  s.night=!s.night;dailySyncNight();save()
  document.body.classList.toggle('night',s.night)
  if(region)refreshRegion()
+ if(s.night)nightHint()
 }
 function fieldOverview(){
  if(region.grove){groveOverview();return}

@@ -5,7 +5,8 @@ function addTravel(){
 function changeTime(n=!s.night,menu=false){
  if(region){if(n!==s.night)toggleFieldTime()}else{s.night=n;dailySyncNight();save();map()}
  if(menu)passport()
- else msg(n?'กลางคืนแล้ว • ไปตามหาภารกิจใต้แสงดาว':'เช้าแล้ว • ลองแวะทักทายชาวเมือง')
+ if(s.night){if(!region)nightHint()}   // in the field, toggleFieldTime() shows the hint
+ else if(!menu)msg('เช้าแล้ว • ลองแวะทักทายชาวเมือง')
 }
 function passport(){
  show(8,'สมุดเดินทาง',regionTabs()+'<div class="spread"><b>ตราประทับ '+s.stamps.length+' / 8</b><div class="dayOptions"><button class="'+(!s.night?'on':'')+'" onclick="changeTime(false,true)">กลางวัน</button><button class="'+(s.night?'on':'')+'" onclick="changeTime(true,true)">กลางคืน</button></div></div><div class="album">'+trips.map(([th,en],d)=>'<button class="postcard" onclick="journey('+d+')">'+pic('place'+d)+'<div class="spread"><span><b>'+th+'</b><small>'+en+'</small></span>'+(areaOpen(d)?pic(s.stamps.includes(mark(d))?33:8):areaTag(d))+'</div></button>').join('')+'</div><small>แตะทางเดินหรือใช้ลูกศร / WASD เก็บดาวสีทอง 3 ดวงแล้วคุยกับชาวเมือง ลองกลับมาอีกช่วงเวลาเพื่อเก็บตราอีกดวง</small>')

@@ -21,7 +21,7 @@ const pending=j=>unlocked(j)&&!s.pets.includes(j)
 const xyTrail=v=>portrait.matches?v.slice(2):v.slice(0,2)
 const pinStyle=([x,y,mx,my])=>'--x:'+x+'%;--y:'+y+'%;--mx:'+mx+'%;--my:'+my+'%'
 function dockHTML(){
- return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+(i===4&&!closetOpen()?'<span class="dockLock" role="img" aria-label="ปลดล็อกที่ Lv '+gates.closet+'">'+pic(32)+'</span>':'')+((i===2&&pets.some((_,j)=>pending(j))||i===1&&next()!=null)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
+ return '<nav class="dock cream">'+['สมุดศัพท์','ภารกิจ','คู่ใจ','ชาวเมือง','แต่งตัว','บ้าน'].map((t,i)=>'<button onclick="'+['notebook','quests','companions','friends','closet','home'][i]+'()">'+pic([31,9,s.pal<0?40:petArt(s.pal),10,11,12][i])+t+(i===4&&!closetOpen()?'<span class="dockLock" role="img" aria-label="ปลดล็อกที่ Lv '+gates.closet+'">'+pic(32)+'</span>':'')+((i===2&&pets.some((_,j)=>pending(j))||i===1&&dailyPending()>0)?'<span class="dot"></span>':'')+'</button>').join('')+'</nav>'
 }
 let frame,mode=false,heroPos,petPos,dest=-1
 function put(el,p){if(!el)return;el.style.left=p[0]+'%';el.style.top=p[1]+'%'}

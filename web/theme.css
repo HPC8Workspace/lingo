@@ -76,7 +76,7 @@ svg{width:1.3em;height:1.3em;vertical-align:middle;flex-shrink:0}
  .profile{font-size:clamp(10px,2.65vw,19px);padding-right:.89em}
  .wallet,.settings{font-size:clamp(12px,3.45vw,24px)}
  .wallet{min-width:4em;padding-right:.53em}
- .logo{top:9%;width:min(50vw,24vh)}
+ .logo{top:max(9%,calc(var(--sat) + 13.5vw));width:min(50vw,24vh)}
  .dock{font-size:min(3.23vw,1.9vh);width:95%;justify-content:space-around;bottom:max(2.4%,env(safe-area-inset-bottom))}
  .dock button{width:19%}
  .badge{font-size:min(3.7vw,2vh)}
@@ -150,7 +150,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#41a681}
 .crown img{width:66px;height:66px}
 .crown img:nth-child(2){width:88px;height:88px;margin-top:-14px}
 .dim{filter:grayscale(1);opacity:.32}
-#toast{position:fixed;inset:auto 0 8%;margin:auto;background:#603f32;color:white;width:fit-content;max-width:88vw;padding:10px 20px;border-radius:20px;font-weight:700;box-shadow:0 3px 10px #36281855;z-index:50;pointer-events:none;border:none;text-align:center}
+#toast{white-space:pre-line;position:fixed;inset:auto 0 8%;margin:auto;background:#603f32;color:white;width:fit-content;max-width:88vw;padding:10px 20px;border-radius:20px;font-weight:700;box-shadow:0 3px 10px #36281855;z-index:50;pointer-events:none;border:none;text-align:center}
 .hearts img{width:24px}
 @media(max-width:550px),(max-height:660px){dialog{font-size:14px;border-radius:25px}.pad,.chat{padding:15px;gap:11px}.bar{padding:9px 13px;gap:6px}.bar>img{width:32px;height:32px}.stage{height:clamp(103px,21vh,168px)}.bar h2{font-size:1.28em}.card{padding:9px}.entry input{font-size:16px}.stageGuy b{bottom:-4px}.shelf .card{padding:7px 2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -163,11 +163,11 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#41a681}
 .dock{font-size:clamp(12px,calc(1.79 * var(--u)),24px)}
 .dock button:nth-child(2):before{display:block}
 .dock .dot{right:.55em}
-.beacon{position:absolute;z-index:5;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(38px,calc(6.4 * var(--u)),72px);aspect-ratio:1;display:grid;place-items:center}
+.beacon{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(38px,calc(6.4 * var(--u)),72px);aspect-ratio:1;display:grid;place-items:center}
 .beacon:before{content:'';position:absolute;background:radial-gradient(#fffcec,#fff7c8aa 40%,#ffda5500 72%);inset:-16%;animation:bob 2.3s infinite ease-in-out}
 .beacon span{width:69%;height:69%;border-radius:45% 55% 50% 50%;background:linear-gradient(#ffde54,#ffac2c);box-shadow:inset 0 -2px 1px #de7017,0 2px 2px #b5692e99;border:2px solid white;display:grid;place-items:center;position:relative;animation:bob 2.3s infinite ease-in-out}
 .beacon span:before{content:'';background:white;width:78%;height:85%;clip-path:polygon(50% 0,64% 34%,98% 50%,65% 63%,50% 100%,35% 65%,0 50%,35% 35%)}
-.beacon.mystery{width:clamp(45px,calc(8 * var(--u)),94px);z-index:6}
+.beacon.mystery{width:clamp(45px,calc(8 * var(--u)),94px);z-index:2}
 .beacon.mystery span{background:linear-gradient(#ca9bff,#9767ed);font-size:clamp(16px,calc(3.2 * var(--u)),34px);color:white;font-weight:900;box-shadow:inset 0 -2px 1px #8142b0,0 1px 15px #b46aff}
 .beacon.mystery span:before{display:none}
 .beacon.found:before{display:none}
@@ -205,7 +205,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#41a681}
 @keyframes fadeout{to{opacity:0}}
 .dock{z-index:7}
 #toast{bottom:18%}
-.beacon.found{z-index:3}
+.beacon.found{z-index:2}
 @media(min-aspect-ratio:2/1){.map{top:-5%;height:105%}.beacon{width:7.8vh}.beacon.mystery{width:9vh}.logo{width:29vh}.person.main{height:16.2%}}
 @media(max-aspect-ratio:9/10){.follower{height:min(5.9%,12.4vw)}}
 
@@ -237,7 +237,7 @@ dialog.excursion{width:min(820px,95vw)}
 .dayOptions .on{background:#86dbbc;color:#264d3e}
 @media(max-aspect-ratio:1.32/1){.tripBar{font-size:1.56vw;left:2%;gap:6px}.tripBar button{padding:0 .62em}}
 @media(max-aspect-ratio:9/10){
- .tripBar{left:4%;right:4%;bottom:auto;top:10%;justify-content:space-between;font-size:clamp(11px,2.8vw,20px);pointer-events:none}
+ .tripBar{left:4%;right:4%;bottom:auto;top:var(--tb);justify-content:space-between;font-size:clamp(10px,2.55vw,19px);pointer-events:none}
  .tripBar button{flex-direction:column;gap:1px;padding:0;pointer-events:auto;height:5.2em;width:5.2em;font-size:1em;border-radius:1.4em}
  .tripBar .clock{width:4.2em;height:4.2em}
  .album{gap:11px}.postcard .spread{padding:6px 7px}.postcard small{font-size:11px}
@@ -246,6 +246,7 @@ dialog.excursion{width:min(820px,95vw)}
 @media(max-height:500px) and (orientation:landscape){.tripBar{font-size:2.6vh}.excursion .pad{padding:10px}.excursion .bar{padding:5px 12px}.excursion .album{grid-template-columns:repeat(4,1fr)}.excursion .postcard b{font-size:13px}}
 
 @media(max-aspect-ratio:9/10){.tripBar{z-index:8}}
+:root{--sat:env(safe-area-inset-top,0px);--tb:max(10%,calc(var(--sat) + 17vw))}
 
 .houseView{position:absolute;inset:0;background:#fbd8ab;font-size:clamp(14px,2.15vh,24px)}
 .houseScene{position:absolute;inset:0 auto 0 0;height:100%;background:center/100% 100%;cursor:pointer;touch-action:manipulation}
@@ -515,7 +516,7 @@ dialog.excursion{width:min(820px,95vw)}
  .suitors .card>img{height:min(14vh,115px)}
 }
 @media(max-aspect-ratio:9/10){
- .funEntry{top:calc(10% + 5.6em);bottom:auto;right:4%;font-size:clamp(11px,2.8vw,20px);width:5.2em;height:5.2em;gap:1px;padding:0;flex-direction:column;border-radius:1.4em}
+ .funEntry{top:calc(var(--tb) + 5.6em);bottom:auto;right:4%;font-size:clamp(10px,2.55vw,19px);width:5.2em;height:5.2em;gap:1px;padding:0;flex-direction:column;border-radius:1.4em}
  .funEntry img{width:2.6em;height:2.6em}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -701,7 +702,7 @@ dialog.excursion{width:min(820px,95vw)}
 @keyframes seasonDrift{to{transform:translate(23px,50px) rotate(34deg);opacity:.25}}
 .seasonCity{position:absolute;z-index:8;right:3.5%;bottom:13%;display:flex;align-items:center;gap:.20em;padding:.35em .7em;background:linear-gradient(#fff9e8,#fbe0c6);font-size:clamp(12px,1.7vw,18px);white-space:nowrap}
 .seasonCity img{width:1.55em;height:1.55em;object-fit:contain}
-@media(max-aspect-ratio:9/10){.seasonCity{left:3.6%;right:auto;top:27%;bottom:auto;max-width:24%;font-size:clamp(9px,2.6vw,14px)}}
+@media(max-aspect-ratio:9/10){.seasonCity{left:3.6%;right:auto;top:max(27%,calc(var(--tb) + 29vw));bottom:auto;max-width:24%;font-size:clamp(9px,2.6vw,14px)}}
 @media(max-height:480px) and (orientation:landscape){.seasonCity{bottom:16%}}
 
 .lockTag{display:inline-flex;align-items:center;gap:4px;background:#ece3d8;color:#7a5a48;border-radius:3em;padding:.2em .6em;font-size:.82em;font-weight:900;white-space:nowrap}
@@ -749,3 +750,32 @@ img.guy{object-fit:contain}
 /* V0.19: the chibi NPCs (Mia, Ben, Lily, Mr Leo) have bigger heads than the player, so at the same height they look bigger.
    They are drawn 12% smaller, standing on the same spot. The romance guys are not touched. */
 .fieldHost img:not(.guy),.miniHost img:not(.guy),.stageGuy img:not(.fig):not(.guy){transform:scale(.88);transform-origin:50% 100%}
+/* Full-screen scene (52-sleep.js): the sleep scene now, reward scenes later. Dark and still by default, so reduced motion gets a plain dark screen. */
+.scene{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;display:grid;place-items:center;overflow:hidden;z-index:100;color:#fff;text-align:center;cursor:pointer;background:#0a0f2c var(--bg,none) center/cover}
+.scene::before{content:"";position:absolute;inset:0;background:#0a0f2ce6}
+.scene.celebrate{color:#603f32;background:#fff1d3}
+.scene.celebrate::before{background:linear-gradient(#fff6dcf2,#ffd9a0e6)}
+.sceneBody{position:relative;display:grid;gap:.6em;justify-items:center;padding:1em}
+.sceneBody h2{margin:0;font-size:2em}
+.sceneBody p{margin:0;opacity:.9}
+.sceneBody small{opacity:.7}
+.sceneIcon{width:min(34vw,160px);height:auto}
+.sceneMarks i{display:inline-block;font-style:normal;font-weight:800;font-size:1.6em;margin:0 .15em}
+@media(prefers-reduced-motion:reduce){.sceneBody{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.scene{animation:sceneShade var(--ms) ease-in-out both}
+.scene::before{animation:sceneDawn var(--ms) ease-in-out both}
+.scene .sceneIcon{animation:sceneRise var(--ms) ease-out both}
+.sceneMarks i{animation:sceneZ var(--ms) ease-in-out both}
+.sceneMarks i:nth-child(2){animation-delay:.25s}.sceneMarks i:nth-child(3){animation-delay:.5s}
+@keyframes sceneShade{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+@keyframes sceneDawn{0%,60%{background:#0a0f2ce6}100%{background:#f7d9a0e6}}
+@keyframes sceneRise{0%,12%{opacity:0;transform:translateY(46px)}45%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sceneZ{0%,20%{opacity:0;transform:translateY(10px)}50%{opacity:1;transform:translateY(-8px)}80%,100%{opacity:0;transform:translateY(-22px)}}
+}
+/* Today's marks on the map: the chip on a shop sign and the tick above a head. They reset when the player sleeps; the lesson tick does not. */
+/* The chip sits on the top edge of the sign, in the middle: it adds nothing to the sign's width, and unlike the corners
+   no one stands there (Ben's hat covered the left corner on a phone). The lesson tick keeps the top-right corner. */
+.jobChip{position:absolute;left:50%;transform:translateX(-50%);top:-1.65em;font-size:.58em;font-weight:800;line-height:1;white-space:nowrap;padding:.26em .5em;border-radius:999px;background:#ff9b5e;color:#fff;border:.12em solid #fffef3;box-shadow:0 1px 0 #b85e2d;pointer-events:none}
+.jobChip.done{background:#58c49a;box-shadow:0 1px 0 #2f8f68;padding:.26em .42em}
+.badge.today{color:#2f8f68}

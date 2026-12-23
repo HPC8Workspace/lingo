@@ -6,8 +6,8 @@ android {
         applicationId 'th.lingotown.adventure'
         minSdk 26
         targetSdk 36
-        versionCode 13
-        versionName '0.19.0'
+        versionCode 14
+        versionName '0.20.0-a'
     }
     buildTypes { debug { applicationIdSuffix '.trial' } }
     compileOptions {
@@ -16,12 +16,16 @@ android {
     }
 }
 
+// Only a debug build (package suffix .trial) gets the test panel. A release build never contains its code.
+def trialBuild = gradle.startParameter.taskNames.any { it.toLowerCase().contains('debug') }
 def packGame = tasks.register('packGame', Exec) {
     workingDir rootProject.projectDir.parentFile
+    environment 'LINGO_TRIAL', trialBuild ? '1' : '0'
     commandLine (System.getenv('PYTHON') ?: 'python3'), 'pack.py'
     inputs.dir '../../web'
     inputs.file '../../pack.py'
     inputs.property 'run', System.getenv('LINGO_RUN') ?: ''
+    inputs.property 'trial', trialBuild
     outputs.file '../../build/trails/index.html'
 }
 android.sourceSets.main.assets.srcDir '../../build/trails'
