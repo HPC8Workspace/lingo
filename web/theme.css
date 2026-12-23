@@ -849,3 +849,17 @@ img.guy{object-fit:contain}
 .map .follower{pointer-events:none}
 .map .palBeacon{background:none;border:0;box-shadow:none;padding:0}
 .map .palBeacon img{width:80%;height:80%;object-fit:contain;position:relative}
+
+/* Phone on its side: a wider, tighter window; a word card puts the picture beside the sentence; the main button stays in view. */
+@media(max-height:500px) and (orientation:landscape){
+ dialog{width:min(760px,94vw);max-height:98vh;max-height:98dvh}
+ dialog .bar{padding:5px 12px}
+ dialog .pad{padding:9px 13px;gap:8px}
+ dialog .pad>.primary{position:sticky;bottom:6px;z-index:1}
+ dialog .pad:has(>.title+.bubble){grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}
+ dialog .pad:has(>.title+.bubble)>*{grid-column:1/-1}
+ dialog .pad:has(>.title+.bubble)>.title{grid-column:1}
+ dialog .pad:has(>.title+.bubble)>.bubble{grid-column:2}
+ dialog .pad:has(>.title+.bubble) .wordart{width:72px;height:72px}
+ dialog .pad .tryon{max-height:20vh}
+}
