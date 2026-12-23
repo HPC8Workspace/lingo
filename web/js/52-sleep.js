@@ -131,4 +131,5 @@ function morningCard(day=dailyState().day){
  ${mailReady()?'<button class="soft" onclick="mailbox()">มีจดหมายตอนเช้าจาก Ben</button>':''}
  <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
  ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
+ if(s.auto)play("Good morning! It's a new day.")
 }

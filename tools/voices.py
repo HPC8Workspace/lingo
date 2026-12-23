@@ -12,9 +12,9 @@ table = root / 'web/js/58-voices.js'
 settings = {'joe': ['--noise-scale', '0.5', '--noise-w-scale', '0.333'], 'ljspeech': []}
 
 
-def wanted(text):
+def wanted(text, states=('ในโค้ด',)):
     rows = [[c.strip() for c in line.strip().strip('|').split('|')] for line in text.splitlines() if line.startswith('| ')]
-    rows = [r for r in rows if len(r) == 4 and r[3] == 'ในโค้ด']
+    rows = [r for r in rows if len(r) == 4 and r[3] in states]
     bad = [r for r in rows if r[1] not in settings]
     if bad:
         raise SystemExit('unknown voice: ' + str(bad))
@@ -73,6 +73,8 @@ def main(args):
     items = wanted((root / 'docs/audio-todo.md').read_text(encoding='utf8'))
     if '--redo-joe' in args:
         items += [(t, 'joe') for t in (root / 'docs/voices-joe.txt').read_text(encoding='utf8').splitlines() if t]
+    if not items:
+        raise SystemExit('nothing to do: no row has the status ในโค้ด')
     for voice in {v for _, v in items}:
         check_card(folder, voice)
     write(make(folder, items))

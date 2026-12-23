@@ -1,6 +1,6 @@
 // Ben's seed shop at his market stall (V0.20 PR D): buy seeds, sell the harvest, and two written orders a real day.
 // One English answer per visit to the stall, whichever comes first: paying for seeds or selling. Ben's prices are in
-// cropTable (72-farm.js), his daily budget and the other limits in 57-clock.js. New lines are text only (docs/audio-todo.md).
+// cropTable (72-farm.js), his daily budget and the other limits in 57-clock.js. Every sentence is listed in docs/audio-todo.md.
 
 // Each order: the sentence, its translation and what to bring as [crop, number]. The index is kept in s.clock.orders.
 const benOrders=[
@@ -56,6 +56,7 @@ function benShop(tab='buy',keep=false){
  if(!atBen())return
  if(!keep){benCart=noItems();benSell=noItems();benGive=noItems()}
  ;({buy:benBuyTab,sell:benSellTab,orders:benOrdersTab})[tab]()
+ if(!keep&&tab==='buy'&&s.auto)play()
 }
 // tail: one more argument for the handler (the order number).
 const stepper=(c,n,fn,max,tail='')=>`<div class="workQuantity"><button class="soft" aria-label="ลด ${cropTable[c].th}" onclick="${fn}(${c},-1${tail})" ${n<=0?'disabled':''}>−</button>
@@ -150,6 +151,7 @@ function benAsk(task){
  ${level===0?options:level===1?`<details class="benMore"><summary>ดูตัวเลือก</summary>${options}</details>`:`<details class="benMore" hidden><summary>ดูตัวเลือก</summary>${options}</details>`}
  ${form('ตอบเป็นภาษาอังกฤษ…','benReply')}<small>ตอบด้วยไมค์ถูกได้ +${speakBonus} เหรียญ${quotaLeft('speak')?'':' (ครบโควตาวันนี้แล้ว)'} ไม่บังคับ</small>${warning}
  <button class="soft" onclick="benShop('${task.tab}',true)">กลับไปแก้รายการ</button></div>`,'',true)
+ if(s.auto)play()
 }
 const speakBonus=2
 function benReply(reply,how){
@@ -203,6 +205,7 @@ function benOrder(n,fresh=false){
  `${warning}<button class="primary benPay" onclick="benDeliver(${n})" ${kindsIn(benGive).length?'':'disabled'}>ส่งของ ${currency(orderPay(order))}</button>
  <button class="soft" onclick="benShop('orders')">กลับใบสั่งซื้อ</button>`,currency())
  panel.scrollTop=y
+ if(fresh&&s.auto)play()
 }
 function benGiveStep(c,step,n){
  benGive[c]=Math.max(0,Math.min(s.farm?.box[c]||0,cartEach,benGive[c]+step))

@@ -124,7 +124,7 @@ with sync_playwright() as pw:
     assert 'Good morning! · Day %d' % (day0 + 1) in text and "Good morning! It's a new day." in text, text
     assert 'ภารกิจเพื่อนเปิดใหม่: Mia และ Lily' in text and 'งานพิเศษเปิดใหม่: คาเฟ่ · ตลาด · ร้านดอกไม้' in text, text
     assert 'ดูภารกิจวันนี้' in text
-    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 0       # new sentence: text only, no sound
+    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 1       # it has a sound since PR E
     page.get_by_role('button', name='เริ่มวันใหม่').click()
     assert p('!!indoors') and p('indoors.room') == 0 and p('indoors.size') == 0 and not p('document.body.classList.contains("night")')
     assert set(p('Object.keys(s)')) - keys_before <= LAZY, 'sleeping must not add save fields'

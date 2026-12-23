@@ -150,7 +150,7 @@ with sync_playwright() as pw:
     page.locator('.morningMail').click()
     letter = text(page)
     assert '— Ben' in letter and 'แนบเมล็ดมา 2 ซอง' in letter and page.locator('#translation').is_hidden()
-    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 0
+    assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 1
     page.get_by_role('button', name='ดูคำแปล').click()
     assert page.locator('#translation').is_visible() and 'เบน' in page.locator('#translation').inner_text()
     seeds = p('s.farm.seeds')

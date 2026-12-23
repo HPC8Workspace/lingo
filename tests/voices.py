@@ -17,7 +17,7 @@ def tool(project, name):
 
 
 voices = tool(root, 'voices')
-listed = dict(voices.wanted((root / 'docs/audio-todo.md').read_text(encoding='utf8')))
+listed = dict(voices.wanted((root / 'docs/audio-todo.md').read_text(encoding='utf8'), ('ในโค้ด', 'มีเสียง')))
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page = browser.new_page()
@@ -38,6 +38,8 @@ with sync_playwright() as pw:
     # Single lines said in the shop, the letters and the morning card.
     for text in re.findall(r'''!!voice\[(?:'([^']+)'|"([^"]+)")\]''', code):
         assert (text[0] or text[1]) in listed or (text[0] or text[1]) in known, text
+    todo = dict(voices.wanted((root / 'docs/audio-todo.md').read_text(encoding='utf8')))
+    assert all((text in known) == (text not in todo) for text in listed), 'the status column does not match the sounds in the game'
     for line in (root / 'docs/voices-joe.txt').read_text(encoding='utf8').splitlines():
         assert line in known, line
 
@@ -82,7 +84,6 @@ with sync_playwright() as pw:
         old = next(t for t in old if '’' in t)            # one that the source writes with an escape
         v.write(v.make('', [*listed.items(), (old, 'joe')], beep))
         assert not any('— Ben' in t for t in spoken) and len(spoken) == len(listed) + 1
-        assert old not in (copy / 'web/js/58-voices.js').read_text(encoding='utf8')
         cards = Path(tempfile.mkdtemp())
         for card, fine in (('Finetuned from the rdh base model', True), ('Finetuned from U.S. English lessac voice', False)):
             (cards / 'joe.MODEL_CARD').write_text(card)
@@ -107,4 +108,4 @@ with sync_playwright() as pw:
         assert page.locator('dialog button', has_text='ฟังอีกครั้ง').count() == 1, 'a sentence with a sound gets its play button'
     assert not errors, errors
     browser.close()
-print('voices ok', len(listed), 'lines waiting')
+print('voices ok', len(listed), 'lines,', len(todo), 'waiting')
