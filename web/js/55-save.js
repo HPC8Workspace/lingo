@@ -104,7 +104,7 @@ function dailyValidateBackup(progress){
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
-  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|speak|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
    open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
  }
@@ -157,7 +157,11 @@ function dailyValidateBackup(progress){
   })
   const c=integer(data.sign?.c,-1,cropTable.length-1),open=data.sign.open
   if(typeof open!=='boolean'||c>=0&&!used.has(c)||open&&c<0)invalid()
-  result.stall={tier,shelf,sign:{c,open},day:integer(data.day,0,integer(progress.daily?.day??1,1,1000000)),guests:array(data.guests,3,x=>x)}
+  result.stall={tier,shelf,sign:{c,open},day:integer(data.day,0,integer(progress.daily?.day??1,1,1000000)),guests:array(data.guests,3,g=>{
+   const order=g?.order===null?null:[integer(g?.order?.[0],0,cropTable.length-1),integer(g.order[1],1,guestItems)]
+   if(!['','sold','practice'].includes(g.done))invalid()
+   return {who:integer(g.who,4,7),greet:integer(g.greet,0,guestGreets.length-1),thanks:integer(g.thanks,0,guestThanks.length-1),pay:integer(g.pay,0,guestPays.length-1),order,done:g.done}
+  })}
  }
  if(progress.jobs){
   const work=progress.jobs,day=integer(progress.daily?.day??1,1,1000000)

@@ -27,13 +27,16 @@ with sync_playwright() as pw:
     ben = p('''[...benLetters.map(x=>x[0]),benWaiting[0],...benOrders.map(x=>x[0]),
       ...cropTable.map((c,i)=>'How many '+(i===3?'ears of corn':c.plural)+' do you have?')]''')
     other = p('''[...cropTable.map(c=>c.line),...cropTable.map(c=>'Your '+c.plural+(c.plural==='corn'?' is':' are')+' ready to harvest!')]''')
-    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[234]-*.js')) + (root / 'web/js/52-sleep.js').read_text(encoding='utf8')
+    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[2346]-*.js')) + (root / 'web/js/52-sleep.js').read_text(encoding='utf8')
     known = p('Object.keys(voice)')
     for text in ben:
         assert listed.get(text) == 'joe' or text in known, text
     for text in other:
         assert listed.get(text) == 'ljspeech' or text in known, text
-    for text in set(listed) - set(ben) - set(other):
+    orders = p('[0,1,2,3,4,5].flatMap(c=>[1,2,3].map(n=>guestOrderText(c,n)))')
+    for text in orders:
+        assert text in listed or text in known, text
+    for text in set(listed) - set(ben) - set(other) - set(orders):
         assert text in code, 'listed but not in the game: ' + text
     # Single lines said in the shop, the letters and the morning card.
     for text in re.findall(r'''!!voice\[(?:'([^']+)'|"([^"]+)")\]''', code):

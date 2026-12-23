@@ -1,8 +1,8 @@
 // The player's own market stall (V0.21 PR A): buy it, put harvest on the shelf, write the English sign, open or close.
-// No customers and no coins earned yet (PR B). Opened from a button in the market, next to Ben.
+// The customers are in 76-shop-talk.js. Opened from a button in the market, next to Ben.
 // This file is loaded before 77-levels.js: never read gates or priceTable at the top level.
 
-// s.stall exists only after the stall is bought. day and guests are kept for PR B's customers.
+// s.stall exists only after the stall is bought. day and guests hold that game day's customers.
 const stallSlots=tier=>tier+1,stallEach=9,stallRate=1.2
 const stallFresh=()=>({tier:1,shelf:Array.from({length:stallSlots(1)},()=>({c:-1,n:0})),sign:{c:-1,open:false},day:0,guests:[]})
 const stallSlot=c=>s.stall?.shelf.find(x=>x.c===c)
@@ -26,7 +26,8 @@ function myShop(keep=false){
  ${bubble('Welcome to my shop!','ยินดีต้อนรับสู่ร้านของฉัน',!!voice['Welcome to my shop!'])}
  ${sign.c>=0?`<div class="duos"><button class="primary" onclick="stallFlip()">${sign.open?'ปิดร้าน':'เปิดร้าน'}</button><button class="soft" onclick="stallWrite()">เขียนป้ายใหม่</button></div>`
   :`<button class="primary" onclick="stallWrite()" ${shop.shelf.some(x=>x.c>=0)?'':'disabled'}>เขียนป้าย</button>`}
- <small>${sign.open?'ร้านเปิดแล้ว ลูกค้าจะมาในรุ่นถัดไป':sign.c>=0?'ป้ายพร้อมแล้ว พลิกป้ายเพื่อเปิดร้าน':'วางของบนชั้น แล้วเขียนป้ายภาษาอังกฤษให้ถูกจึงเปิดร้านได้'}</small>
+ ${sign.open?guestPanel():''}
+ <small>${sign.open?'ร้านเปิดแล้ว':sign.c>=0?'ป้ายพร้อมแล้ว พลิกป้ายเพื่อเปิดร้าน':'วางของบนชั้น แล้วเขียนป้ายภาษาอังกฤษให้ถูกจึงเปิดร้านได้'}</small>
  <h3>วางของบนชั้น (ช่องละไม่เกิน ${stallEach})</h3>
  ${rows.length?`<div class="stack">${rows.map(c=>goodsRow(c,'ในกล่อง '+f.box[c],`<div class="workQuantity"><button class="soft" aria-label="เก็บ ${cropTable[c].th} คืน" onclick="stallMove(${c},-1)" ${stallCount(c)&&f.box[c]<cropKeep?'':'disabled'}>−</button>
   <output aria-label="บนชั้น ${cropTable[c].th}">${stallCount(c)}</output><button class="soft" aria-label="วาง ${cropTable[c].th}" onclick="stallMove(${c},1)" ${f.box[c]&&room(c)?'':'disabled'}>+</button></div>`)).join('')}</div>`

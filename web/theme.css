@@ -863,3 +863,5 @@ img.guy{object-fit:contain}
  dialog .pad:has(>.title+.bubble) .wordart{width:72px;height:72px}
  dialog .pad .tryon{max-height:20vh}
 }
+.stallBuilt{min-height:2.6em;padding:.6em .8em;border:2px dashed #a9713f;border-radius:12px;background:#fff;font-weight:800;color:#4a2d17}
+@media(max-height:500px) and (orientation:landscape){dialog .guestStage{display:none}}

@@ -86,3 +86,45 @@
 | Welcome to my shop! | ljspeech | หน้าร้านของผู้เล่น | ในโค้ด |
 
 ข้อความอย่างเดียว ไม่สร้างเสียง: ป้ายร้าน (สร้างจากแม่แบบ จำนวน × ชนิดพืช) และ "Open" / "Closed"
+
+## V0.21 ลูกค้าที่ร้านของผู้เล่น (PR B)
+
+ลูกค้ามีทั้งชายและหญิง ตารางนี้ลงเสียงหนึ่งแบบต่อประโยค ส่วนเสียงครบสองเพศทำใน PR E
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Hello! Is your shop open? | ljspeech | ลูกค้าทักทาย | ในโค้ด |
+| Good morning! What do you have today? | ljspeech | ลูกค้าทักทาย | ในโค้ด |
+| Hi! Your shop looks lovely. | ljspeech | ลูกค้าทักทาย | ในโค้ด |
+| Excuse me. Can you help me? | ljspeech | ลูกค้าทักทาย | ในโค้ด |
+| I'd like one carrot, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like two carrots, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three carrots, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like one daisy, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three daisies, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like one tulip, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like two tulips, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three tulips, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like one ear of corn, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like two ears of corn, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three ears of corn, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like one rose, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like two roses, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three roses, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like one pumpkin, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like two pumpkins, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| I'd like three pumpkins, please. | ljspeech | ลูกค้าสั่งของ | ในโค้ด |
+| How much is that? | ljspeech | ลูกค้าถามราคา | ในโค้ด |
+| How much are they? | ljspeech | ลูกค้าถามราคา | ในโค้ด |
+| What's the total, please? | ljspeech | ลูกค้าถามราคา | ในโค้ด |
+| Here you are. | ljspeech | ลูกค้าจ่ายเงิน | ในโค้ด |
+| Here are the coins. | ljspeech | ลูกค้าจ่ายเงิน | ในโค้ด |
+| Thank you! See you tomorrow. | ljspeech | ลูกค้าขอบคุณ | ในโค้ด |
+| Perfect, thanks! | ljspeech | ลูกค้าขอบคุณ | ในโค้ด |
+| That's very kind of you. | ljspeech | ลูกค้าขอบคุณ | ในโค้ด |
+| Have a nice day! | ljspeech | ลูกค้าขอบคุณ | ในโค้ด |
+| Sorry, I asked for something else. | ljspeech | หยิบผิดชนิด | ในโค้ด |
+| Sorry, that's not the right number. | ljspeech | หยิบผิดจำนวน | ในโค้ด |
+| Oh, is it sold out? Maybe next time. | ljspeech | ชั้นว่าง | ในโค้ด |
+
+ข้อความอย่างเดียว ไม่สร้างเสียง: คำตอบของผู้เล่นและประโยคบอกราคา (สร้างจากแม่แบบ)
