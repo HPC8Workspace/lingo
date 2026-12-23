@@ -66,10 +66,10 @@ function dailySyncNight(){
  updatePhone()
 }
 function phoneButton(){
- return '<button class="cream townPhone" onclick="townPhone()" aria-label="โทรศัพท์ชาวเมือง">'+pic(44)+'<span>'+dailyPeriods[dailyState().period][0]+'</span></button>'
+ return '<button class="cream townPhone" onclick="townPhone()" aria-label="โทรศัพท์ชาวเมือง'+(mailReady()?' · มีจดหมายใหม่':'')+'">'+mailDot()+pic(44)+'<span>'+dailyPeriods[dailyState().period][0]+'</span></button>'
 }
 function updatePhone(){
- const phone=$('.townPhone span')
+ const phone=$('.townPhone span:not(.dot)')
  if(phone)phone.textContent=dailyPeriods[dailyState().period][0]
 }
 function townPhone(){
@@ -79,7 +79,7 @@ function townPhone(){
  ${state.period===2?sleepNote():''}
  <div class="stack dailyCards">${dailyPeople.map((person,index)=>`<button class="card row" onclick="dailyContact(${index})">
  ${pic(person.icon,'friend')}<div><h3>${person.name}</h3><small>${places[dailyLocation(index)][1]} · ${state.quests[index]===state.day?'ช่วยแล้ววันนี้':'มีงานให้ช่วย'}</small></div><span class="chip">♥ ${state.friend[index]}</span></button>`).join('')}</div>
- <div class="grid"><button class="soft" onclick="dailyBoard()">ภารกิจวันนี้${dailyPending()?' · '+dailyPending():''}</button><button class="soft" onclick="jobsBoard()">งานพิเศษ</button><button class="soft" onclick="seasonCalendar()">ปฏิทินฤดูกาล</button><button class="soft" onclick="dailyStore()">ร้านของขวัญ</button><button class="soft" onclick="dailyMemories()">ความทรงจำ</button><button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${state.words.length}</button><button class="soft" onclick="social()">เพื่อนต่างเมือง</button></div>`)
+ <div class="grid"><button class="soft" onclick="dailyBoard()">ภารกิจวันนี้${dailyPending()?' · '+dailyPending():''}</button><button class="soft" onclick="jobsBoard()">งานพิเศษ</button><button class="soft" onclick="seasonCalendar()">ปฏิทินฤดูกาล</button><button class="soft" onclick="dailyStore()">ร้านของขวัญ</button><button class="soft" onclick="dailyMemories()">ความทรงจำ</button><button class="soft mailShort" onclick="mailbox()">กล่องจดหมาย${mailDot()}</button><button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${state.words.length}</button><button class="soft" onclick="social()">เพื่อนต่างเมือง</button></div>`)
 }
 function dailyContact(index){
  const state=dailyState(),person=dailyPeople[index],shop=dailyLocation(index)
@@ -126,6 +126,8 @@ function dailyScene(index,shop){
  return `<div class="stage dailyScene" style="background-image:url(${art['room'+shop]})">
  <span class="stageGuy">${pic(person.icon)}<b>${person.name}</b></span><span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>`
 }
+const questPay=25
+const quotaText=what=>what+'ครบโควตาของวันจริงวันนี้แล้ว รางวัลลดลงจนถึงพรุ่งนี้'
 let dailyRun
 function dailyChallenge(index,shop){
  const order=dailyOrder(index),person=dailyPeople[index]
@@ -183,23 +185,24 @@ function dailyFinish(){
   return
  }
  const earns=state.quests[index]!==day
- let xpGain=0
+ let xpGain=0,full=true
  const learned=order.words.filter(([word])=>!state.words.includes(word))
  state.words.push(...learned.map(([word])=>word))
  if(earns){
   state.quests[index]=day
-  state.friend[index]=Math.min(5,state.friend[index]+1)
-  s.coins+=25
-  xpGain=grantXp('quest:'+index,xpRules.quest,1)
+  full=quotaTake('quest')
+  if(full)state.friend[index]=Math.min(5,state.friend[index]+1)
+  s.coins+=full?questPay:lessPay(questPay)
+  xpGain=full&&grantXp('quest:'+index,xpRules.quest,1)||grantXp('workAgain',againXp,againCap)
   s.skills[method==='typed'?3:0]++
   const other=state.quests[1-index]
-  if(other===day)s.stars++
+  if(full&&other===day)s.stars++
   ring()
  }
  save()
  if(region?.shop)refreshRegion()
  dailyRun=null
- show(33,'ส่งงานให้ '+dailyPeople[index].name,`<p>${earns?'ได้รับ 25 เหรียญ และเพิ่มหัวใจ 1 ดวงจนถึงระดับสูงสุด'+(state.quests[1-index]===day?' · ทำครบสองงานวันนี้ รับ 1 ดาว':'')+' '+xpChip(xpGain):'ทบทวนงานวันนี้เรียบร้อย'}</p>
+ show(33,'ส่งงานให้ '+dailyPeople[index].name,`<p>${earns&&!full?quotaText('ภารกิจเพื่อน')+' ได้รับ '+lessPay(questPay)+' เหรียญ '+xpChip(xpGain):earns?'ได้รับ 25 เหรียญ และเพิ่มหัวใจ 1 ดวงจนถึงระดับสูงสุด'+(state.quests[1-index]===day?' · ทำครบสองงานวันนี้ รับ 1 ดาว':'')+' '+xpChip(xpGain):'ทบทวนงานวันนี้เรียบร้อย'}</p>
  ${learned.length?`<button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${learned.map(([word])=>word).join(', ')}</button>`:''}
  <button class="primary" onclick="dailyMeet(${index},${shop})">กลับไปคุย</button>`)
 }
@@ -252,7 +255,8 @@ function dailyMemory(index,accepted=false){
 
 function dailySurprise(){
  const state=dailyState()
- if(state.day<2||state.day%3!==2||state.period!==1||state.surpriseDay===state.day)return
+ if(state.day<2||state.day%3!==2||state.period!==1||state.surpriseDay===state.day||!quotaLeft('surprise'))return
+ quotaTake('surprise')
  state.surpriseDay=state.day
  s.coins+=10
  save()

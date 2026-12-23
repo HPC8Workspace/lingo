@@ -1,4 +1,5 @@
 function nativeBack(){if(!s.ready)return true;if(sceneNow){if(sceneNow.skippable)sceneNow.finish();return true}if(panel.open){closePanel();return true}if(region){map();return true}if(indoors){leaveHome();return true}return false}
+clockCheck()
 map()
 if(!s.ready)startScreen()
 // Optional direct preview, leaving the saved town location intact.

@@ -38,14 +38,14 @@
 
 | # | จดหมาย | สถานะ |
 |---|---|---|
-| 1 | Good morning! Here are two seed packets for your farm. Have a nice day! — Ben | ร่าง |
-| 2 | Hi there! The sun is shining today. Don't forget to water your plants. — Ben | ร่าง |
-| 3 | Hello! I found some extra seeds in my shop. I hope they grow big and strong. — Ben | ร่าง |
-| 4 | Good morning! It might rain later, so bring an umbrella. Here are some seeds for you. — Ben | ร่าง |
-| 5 | Hi! My customers love fresh vegetables. Please bring me some when they're ready. — Ben | ร่าง |
-| 6 | Hello, neighbor! These seeds are a little gift. See you at the market! — Ben | ร่าง |
-| 7 | Good morning! I planted carrots behind my shop yesterday. Let's grow a garden together! — Ben | ร่าง |
-| – | Your farm opens at level 4. Keep practicing, and I'll send you seeds! — Ben (ฉบับเมื่อยังไม่เปิดไร่) | ร่าง |
+| 1 | Good morning! Here are two seed packets for your farm. Have a nice day! — Ben | ในโค้ด |
+| 2 | Hi there! The sun is shining today. Don't forget to water your plants. — Ben | ในโค้ด |
+| 3 | Hello! I found some extra seeds in my shop. I hope they grow big and strong. — Ben | ในโค้ด |
+| 4 | Good morning! It might rain later, so bring an umbrella. Here are some seeds for you. — Ben | ในโค้ด |
+| 5 | Hi! My customers love fresh vegetables. Please bring me some when they're ready. — Ben | ในโค้ด |
+| 6 | Hello, neighbor! These seeds are a little gift. See you at the market! — Ben | ในโค้ด |
+| 7 | Good morning! I planted carrots behind my shop yesterday. Let's grow a garden together! — Ben | ในโค้ด |
+| – | Your farm opens at level 4. Keep practicing, and I'll send you seeds! — Ben (ฉบับเมื่อยังไม่เปิดไร่) | ในโค้ด |
 
 ## V0.20 ร้านเมล็ดพันธุ์ของ Ben (PR D)
 

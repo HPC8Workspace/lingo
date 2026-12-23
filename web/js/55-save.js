@@ -102,8 +102,10 @@ function dailyValidateBackup(progress){
   const xp=integer(data.xp,0,10000000)
   const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5])$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
-  const by=record(data.today.by,/^(replay|miniAgain|care|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
-  result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:integer(data.today.day,0,day),by},
+  // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
+  const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
+  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|speak|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
    open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
  }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
@@ -205,6 +207,8 @@ async function dailyReadSave(file){
 }
 function dailyRestore(){
  if(!dailyPendingSave)return
+ // The clock belongs to the device, not to the file: today's counts stay as they are.
+ clockCheck();dailyPendingSave.clock=s.clock
  try{localStorage.setItem(key,JSON.stringify(dailyPendingSave))}
  catch{msg('บันทึกไม่ได้ ลองตรวจพื้นที่จัดเก็บของเบราว์เซอร์');return}
  s=dailyPendingSave

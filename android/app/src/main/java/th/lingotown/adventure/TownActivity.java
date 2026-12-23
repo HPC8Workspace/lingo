@@ -81,6 +81,7 @@ public final class TownActivity extends Activity {
         game.addJavascriptInterface(new SaveControl(),"TownSave");
         sound = (AudioManager)getSystemService(AUDIO_SERVICE);
         game.addJavascriptInterface(new AudioControl(),"TownAudio");
+        game.addJavascriptInterface(new ClockControl(),"TownClock");
         game.loadUrl("https://"+HOST+"/index.html");
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
     }
@@ -108,6 +109,7 @@ public final class TownActivity extends Activity {
         game.removeJavascriptInterface("TownVoice");
         game.removeJavascriptInterface("TownSave");
         game.removeJavascriptInterface("TownAudio");
+        game.removeJavascriptInterface("TownClock");
         game.destroy();super.onDestroy();
     }
 
@@ -132,6 +134,15 @@ public final class TownActivity extends Activity {
         // True when another app is playing music right now. Asked once when the game starts and on every return.
         @JavascriptInterface public boolean otherMusicActive(){
             return sound!=null && sound.isMusicActive();
+        }
+    }
+
+    // Real time for daily rewards. The user can change the clock but not the uptime, so the game compares the two
+    // while the phone has not been restarted. Neither value needs a permission or leaves the phone.
+    public final class ClockControl {
+        @JavascriptInterface public double elapsed(){return SystemClock.elapsedRealtime();}
+        @JavascriptInterface public int boot(){
+            return android.provider.Settings.Global.getInt(getContentResolver(),android.provider.Settings.Global.BOOT_COUNT,-1);
         }
     }
 

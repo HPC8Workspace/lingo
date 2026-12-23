@@ -9,13 +9,15 @@ const jobPaid=i=>jobState().lastDay[i]===jobDay()
 const jobLevel=i=>skilledAt(i)?'ชำนาญงาน':'ฝึกงาน'
 const jobWage=skilled=>skilled?48:28
 const jobTip=skilled=>skilled?10:7
+// What a shift finished now would pay: full for the first shifts of the real day, then a fifth and no tip.
+const jobPay=(skilled,full=quotaLeft('shift')>0)=>full?{wage:jobWage(skilled),tip:jobTip(skilled),full}:{wage:lessPay(jobWage(skilled)),tip:0,full}
 function jobsBoard(){
  const completed=jobState().lastDay.filter(day=>day===jobDay()).length
  show(9,'งานพิเศษในเมือง',`
- <div class="workSummary"><b>วันที่ ${jobDay()}</b><small>จบกะแล้ว ${completed}/3 ร้าน · รับค่าจ้างที่ละหนึ่งครั้งต่อวัน</small></div>
+ <div class="workSummary"><b>วันที่ ${jobDay()}</b><small>จบกะแล้ว ${completed}/3 ร้าน · รับค่าจ้างที่ละหนึ่งครั้งต่อวัน</small><small>${quotaLeft('shift')?'ค่าจ้างเต็มวันนี้เหลืออีก '+quotaLeft('shift')+' กะ (นับตามวันจริง)':quotaText('กะงานร้าน')}</small></div>
  <div class="workPlaces">${jobsData.map((job,i)=>`<button class="card row workPlace" onclick="jobDetails(${i})">
   ${pic(jobMarks[i],'friend')}<div><h3>${job.title}</h3><small>${places[i][1]} · ${jobLevel(i)}</small></div>
-  ${jobPaid(i)?'<span class="chip">รับค่าจ้างแล้ว</span>':currency(jobWage(skilledAt(i)))}</button>`).join('')}</div>
+  ${jobPaid(i)?'<span class="chip">รับค่าจ้างแล้ว</span>':currency(jobPay(skilledAt(i)).wage)}</button>`).join('')}</div>
  <div class="duos"><button class="soft" onclick="jobsLedger()">สมุดรายได้</button><button class="soft" onclick="homeSavings()">เงินออมต่อเติมบ้าน</button></div>
  ${completed===jobsData.length?'<button class="soft" onclick="townPhone()">เปิดโทรศัพท์แล้วกลับบ้านไปนอน</button>':''}`)
 }
@@ -24,7 +26,8 @@ function jobDetails(i){
  const atShop=region?.d===i+4,draft=jobDrafts[i]
  show(jobMarks[i],job.title,`<div class="workHero" style="background-image:url(${art['room'+i]})"><span>${places[i][1]}</span></div>
  <div class="workSummary"><b>${jobLevel(i)} · ${skilled?3:2} ออร์เดอร์</b><small>${skilled?'ปลดล็อกออร์เดอร์ชุดใหญ่แล้ว':'ทำกะที่ร้านนี้ครบ 2 ครั้งเพื่อปลดล็อกระดับชำนาญงาน ('+count+'/2)'}</small></div>
- <div class="spread"><span>ค่าจ้าง ${currency(jobWage(skilled))}</span><span>ทิปสูงสุด ${currency(jobTip(skilled))}</span></div>
+ <div class="spread"><span>ค่าจ้าง ${currency(jobPay(skilled).wage)}</span><span>ทิปสูงสุด ${currency(jobPay(skilled).tip)}</span></div>
+ ${quotaLeft('shift')||done?'':'<small>'+quotaText('กะงานร้าน')+'</small>'}
  <button class="primary" onclick="${atShop?'clockIn('+i+')':'walkToJob('+i+')'}" ${done?'disabled':''}>
  ${done?'รับค่าจ้างวันนี้แล้ว':atShop?(draft?.day===jobDay()?'ทำกะต่อ':'เริ่มกะงาน'):'เดินไปทำงาน'}</button>
  <button class="soft" onclick="jobsBoard()">กลับกระดานงาน</button>`)
@@ -99,14 +102,14 @@ function jobDeliver(i){
  else draft.read++
  draft.number++
  if(draft.number<draft.orders.length){draft.items=[0,0,0];showJobOrder(i,true);return}
- const wage=jobWage(draft.skilled),tip=draft.errors===0?jobTip(draft.skilled):0
+ const pay=jobPay(draft.skilled,quotaTake('shift')),wage=pay.wage,tip=draft.errors===0?pay.tip:0
  state.lastDay[i]=draft.day
  state.shifts[i]++
  state.earned+=wage+tip
  state.history.unshift({day:draft.day,shop:i,wage,tip})
  state.history=state.history.slice(0,10)
  s.coins+=wage+tip
- const xp=grantXp('shift:'+i,draft.skilled?xpRules.skilledShift:xpRules.shift,1)
+ const xp=pay.full&&grantXp('shift:'+i,draft.skilled?xpRules.skilledShift:xpRules.shift,1)||grantXp('workAgain',againXp,againCap)
  s.skills[0]+=draft.read
  s.skills[1]+=draft.heard
  const promoted=state.shifts[i]===2
@@ -115,7 +118,7 @@ function jobDeliver(i){
  save()
  ring()
  show(33,'จบกะที่'+places[i][1],`
- <div class="workSummary"><b>ค่าจ้าง ${currency(wage)} ทิป ${currency(tip)} ${xpChip(xp)}</b><small>${promoted?'ปลดล็อกกะระดับชำนาญงานและได้รับ 1 ดาว':tip?'ส่งทุกออร์เดอร์ถูกตั้งแต่ครั้งแรก':'ส่งออร์เดอร์ครบแล้ว'}</small></div>
+ <div class="workSummary"><b>ค่าจ้าง ${currency(wage)} ทิป ${currency(tip)} ${xpChip(xp)}</b><small>${promoted?'ปลดล็อกกะระดับชำนาญงานและได้รับ 1 ดาว':tip?'ส่งทุกออร์เดอร์ถูกตั้งแต่ครั้งแรก':'ส่งออร์เดอร์ครบแล้ว'}</small>${pay.full?'':'<small>'+quotaText('กะงานร้าน')+'</small>'}</div>
  <button class="primary" onclick="jobsBoard()">เลือกงานร้านอื่น</button><button class="soft" onclick="homeSavings()">เก็บเงินต่อเติมบ้าน</button>`,currency())
 }
 function jobsLedger(){

@@ -63,11 +63,11 @@ function careAnswer(j,k,x){
  if(before!==7&&s.care[j]===7)msg(pets[j][0]+' เปลี่ยนร่างแล้ว!')
 }
 function mailButton(){
- let count=places.filter((p,i)=>heart(i)>0&&!s.gifts.includes(i)).length
- return '<button class="soft" onclick="mailbox()">'+pic(44,'inline')+' จดหมายจากเพื่อน'+(count?' • ใหม่ '+count:'')+'</button>'
+ let count=places.filter((p,i)=>heart(i)>0&&!s.gifts.includes(i)).length+(mailReady()?1:0)
+ return '<button class="soft" onclick="mailbox()">'+pic(44,'inline')+' จดหมายจากเพื่อน'+(count?' • ใหม่ '+count:'')+mailDot()+'</button>'
 }
 function mailbox(){
- show(44,'จดหมายของฉัน',places.map((p,i)=>'<button class="card row" '+(heart(i)?'onclick="readLetter('+i+')"':'disabled')+'>'+pic(i+4,'friend')+'<div><h3>'+p[2]+'</h3><small>'+(heart(i)?(s.gifts.includes(i)?'อ่านอีกครั้ง':'จดหมายใหม่พร้อมของขวัญ'):'ผ่านภารกิจแรกที่ '+p[0])+'</small></div></button>').join('')+'<button class="soft" onclick="friends()">กลับไปดูชาวเมือง</button>')
+ show(44,'จดหมายของฉัน',morningMail()+places.map((p,i)=>'<button class="card row" '+(heart(i)?'onclick="readLetter('+i+')"':'disabled')+'>'+pic(i+4,'friend')+'<div><h3>'+p[2]+'</h3><small>'+(heart(i)?(s.gifts.includes(i)?'อ่านอีกครั้ง':'จดหมายใหม่พร้อมของขวัญ'):'ผ่านภารกิจแรกที่ '+p[0])+'</small></div></button>').join('')+'<button class="soft" onclick="friends()">กลับไปดูชาวเมือง</button>')
 }
 function readLetter(i){
  if(!heart(i))return

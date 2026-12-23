@@ -1,6 +1,6 @@
 // Test panel (V0.20). Only a test build contains this file: pack.py reads it when LINGO_TRIAL=1, and apk.sh sets that
-// only for the package th.lingotown.adventure.trial. Later V0.20 PRs add their own buttons here (real day, quota).
-// It adds nothing to the save, so a save from a test build opens in a normal build.
+// only for the package th.lingotown.adventure.trial.
+// The only thing it adds to the save is s.test (days the real day was moved), which other builds ignore, so a save from a test build opens in a normal build.
 {
  const base=settings
  settings=function(){
@@ -14,8 +14,10 @@ function trialPanel(){
  <button class="soft" onclick="trialLevel()">ตั้งเลเวล</button></div>
  <button class="soft" onclick="trialCoins()">+200 เหรียญ</button>
  <button class="soft" onclick="trialSeeds()">+เมล็ดอย่างละ 5</button>
+ <button class="soft" onclick="trialDay()">เลื่อนวันจริง +1</button>
+ <button class="soft" onclick="trialQuota()">ล้างโควตาวันนี้</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
- <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}</small>
+ <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
 }
 function trialLevel(){
@@ -25,4 +27,6 @@ function trialLevel(){
 }
 function trialCoins(){s.coins+=200;save();trialPanel();msg('+200 เหรียญ')}
 function trialSeeds(){const f=farm();f.seeds=f.seeds.map(n=>keepMax(n+5));save();trialPanel();msg('+เมล็ดอย่างละ 5 ซอง')}
+function trialDay(){s.test={realShift:(s.test?.realShift||0)+1};clockCheck();save();trialPanel();msg('วันจริงเลื่อนไป 1 วัน')}
+function trialQuota(){const c=clockCheck();c.used={};c.mail='';growth().today={day:'',by:{}};save();trialPanel();msg('ล้างโควตาแล้ว')}
 function trialSleep(){closePanel();goSleep()}

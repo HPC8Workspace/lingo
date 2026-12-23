@@ -58,7 +58,6 @@ function mochiSearch(){
  walkTo(mochiSite().node,()=>{
   if(s.pal!==0||palProgress().ribbonDay===today())return
   palProgress().ribbonDay=today()
-  s.coins+=12
   palWord(3,true)
  })
 }
@@ -122,7 +121,8 @@ function groveOverview(){
 function palWord(index,bonus=false){
  const log=palProgress()
  const [en,th,line,translation,icon]=palContent[index]
- const first=!log.words.includes(index)
+ const first=!log.words.includes(index),found=bonus&&quotaTake('pal')?12:0   // the coins come once per real day
+ s.coins+=found
  if(first){log.words.push(index);s.coins+=5}
  save()
  if(region)refreshRegion()
@@ -132,7 +132,7 @@ function palWord(index,bonus=false){
  <button class="link" onclick="play(palContent[${index}][0])">ฟังคำศัพท์</button>
  <button class="link" onclick="this.textContent=palContent[${index}][1]">ดูความหมาย</button></div>
  ${bubble(line,translation)}
- ${bonus?'<div class="center">'+currency(first?'+17':'+12')+'</div>':first?'<div class="center">'+currency('+5')+'</div>':''}
+ ${found||first?'<div class="center">'+currency('+'+(found+(first?5:0)))+'</div>':bonus?'<small class="title">วันนี้รับเหรียญจากคู่ใจแล้ว</small>':''}
  <button class="primary" onclick="closePanel()">สำรวจต่อ</button>`)
  if(s.auto)play()
 }
@@ -196,7 +196,6 @@ function mapleFind(){
  walkField([61,65],()=>{
   if(region?.d!==groveIndex||s.pal!==3||palProgress().mintDay===today())return
   palProgress().mintDay=today()
-  s.coins+=12
   palWord(4,true)
  })
 }

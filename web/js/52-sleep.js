@@ -128,6 +128,7 @@ function morningCard(day=dailyState().day){
  ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',false)}
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
  ${farmMorning()}
+ ${mailReady()?'<button class="soft" onclick="mailbox()">มีจดหมายตอนเช้าจาก Ben</button>':''}
  <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
  ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
 }
