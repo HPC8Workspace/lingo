@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     assert p('priceTable.build.map(x=>x.coins)') == [180, 330]
     assert p('priceOf("hair").coins') == 60 and p('priceTable.area.map(x=>x.coins)') == [0, 200, 200, 200]
     assert p('''(()=>{const all=Object.values(priceTable).flat().map(x=>x.lv),listed=levelUnlocks.map(x=>x[0])
-        return [all.filter(lv=>lv>1&&!listed.includes(lv)),listed.filter(lv=>!all.includes(lv)&&![gates.badge,gates.plot6,gates.plot8].includes(lv))]})()''') == [[], []]   # the badge and the farm plots come with the level, nothing to buy
+        return [all.filter(lv=>lv>1&&!listed.includes(lv)),listed.filter(lv=>!all.includes(lv)&&![gates.badge,gates.plot6,gates.plot8,...cropTable.map(c=>c.lv)].includes(lv))]})()''') == [[], []]   # the badge and the farm plots come with the level, nothing to buy
 
     # ---- 1. New save starts at Lv1 and the closet says when it opens.
     assert p('[playerLevel(),s.growth.xp,s.growth.shown]') == [1, 0, 1]
@@ -259,6 +259,6 @@ with sync_playwright() as pw:
 
     # ---- 9. Version text.
     p('safetyInfo()')
-    assert '0.20.0-c' in dialog_text(page) and '0.19.0' not in dialog_text(page)
+    assert '0.20.0-d' in dialog_text(page) and '0.19.0' not in dialog_text(page)
     assert not errors, errors
 print('levels ok')

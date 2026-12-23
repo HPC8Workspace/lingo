@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.20.0-c
+# ส่งต่อ Magic Lingo Town • V0.20.0-d
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -31,6 +31,7 @@
 | 65-jobs.js | งานร้าน ค่าจ้าง เงินออมบ้าน | jobsBoard, payForHome |
 | 70-decor.js | ของแต่งบ้าน ร้าน ตัวแก้ไขตำแหน่ง | decorItems, decorEditor |
 | 72-farm.js | ไร่: ตารางพืช แปลง รดน้ำ เก็บเกี่ยว กล่องเก็บของ สมุดผัก | cropTable, farm, farmNight, farmBoard |
+| 73-ben-shop.js | ร้านเมล็ดของ Ben: ซื้อ ขาย ใบสั่ง ตรวจคำตอบอังกฤษ | benOrders, benShop, benAsk, sameItems |
 | 75-seasons.js | เทศกาลสี่ฤดู | seasonCalendar, fairBook |
 | 77-levels.js | เลเวลผู้เล่น: ตาราง XP ราคา ด่านปลดล็อก, grantXp, หน้าต่างเลเวลอัป, ด่านพื้นที่นอกเมือง | grantXp, priceTable, gates, levelInfo, areaGate |
 | 78-start.js | หน้าเริ่มเกมของเซฟใหม่: ชื่อ เพศ ทรงผม สีผม หมวก | startScreen, startGo |
@@ -42,7 +43,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 341 ไฟล์, mp3 มีเสียง 335 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 16 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 17 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -74,6 +75,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/portrait.py
     python3 tests/farm.py
     python3 tests/clock.py
+    python3 tests/shop.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -193,3 +195,15 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 - เพิ่มจากแผนหนึ่งรายการ: ประกวดแต่งตัว (25 เหรียญ + 1 ดาวต่อวันในเกม) ได้เต็มวันจริงละครั้ง หลังจากนั้น 5 เหรียญไม่มีดาว เพราะเป็นช่องปั่นด้วยการนอนรัวแบบเดียวกัน
 - จดหมายเช้าอยู่ใน `mailbox()` จุดแดงที่ปุ่มโทรศัพท์ (นาฬิกา) ปุ่มชาวเมือง และในโทรศัพท์
 - แผงทดสอบเพิ่ม "เลื่อนวันจริง +1" (`s.test.realShift` บิลด์อื่นไม่สนใจ) และ "ล้างโควตาวันนี้"
+
+## V0.20 PR D: ร้านเมล็ดพันธุ์ของ Ben (0.20.0-d, versionCode 17)
+
+กิ่ง `v0.20-shop` ต่อจาก `v0.20-clock`
+
+- ปุ่ม "ร้านเมล็ดพันธุ์" ที่แผง Ben เท่านั้น (`region.d===5`) โค้ดอยู่ใน 73-ben-shop.js ราคาอยู่ใน `cropTable`
+- ตอบอังกฤษครั้งเดียวต่อการไปร้าน ไม่ว่าจะซื้อหรือขายก่อน (`region.benAnswered` หายเมื่อออกจากฉาก) ความยากตาม `rank()` ตอบผิดสองครั้งในขั้น 3 จะแสดงตัวเลือก ไม่เสียเงิน
+- `sameItems()` ตรวจคำตอบพิมพ์และพูด รับตัวเลข ลำดับ และคำสุภาพได้อิสระ แต่จำนวน ชนิด และพหูพจน์ต้องถูก
+- งบของ Ben ต่อวันจริง (`benCap()` 120/180/240) เป็นเพดานเดียวของเหรียญจากฟาร์ม ใช้ไปเก็บใน `clock.used.sell` นอนไม่เติมงบ
+- ใบสั่งซื้อ 2 ใบต่อวันจริง เก็บใน `s.clock.orders` จ่าย 1.5 เท่า **แต่ไม่เกินงบที่เหลือ** (ในแผนใบสั่งบางใบแพงกว่างบทั้งวัน เช่นฟักทอง 2 ลูก 345 กับงบ 240 จึงยึดงบตามข้อตัดสินใจ 0.3) ใบที่ราคาปกติเกินงบทั้งวันจะไม่ถูกสุ่ม
+- ไมค์ตอบถูก +2 เหรียญ 3 ครั้งต่อวันจริง
+- แผงทดสอบเพิ่ม "+ผลผลิตอย่างละ 5"

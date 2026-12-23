@@ -51,22 +51,22 @@
 
 | ประโยค | ใช้ที่ | ผู้พูด | สถานะ |
 |---|---|---|---|
-| Welcome to my seed shop! | เปิดร้าน | Ben | ร่าง |
-| What would you like? | จ่ายเงินตอนซื้อ | Ben | ร่าง |
-| Here you are. Happy planting! | ซื้อสำเร็จ | Ben | ร่าง |
-| How many carrots do you have? | ขาย (เปลี่ยนชื่อพืชได้ 6 แบบ) | Ben | ร่าง |
-| Thank you! These look fresh. | ขายสำเร็จ | Ben | ร่าง |
-| Sorry, I can't buy any more today. Come back tomorrow! | งบ Ben หมด | Ben | ร่าง |
-| I need three carrots and a tulip for a picnic. | คำสั่งซื้อ | Ben | ร่าง |
-| Could you bring me two daisies, please? | คำสั่งซื้อ | Ben | ร่าง |
-| My customer wants four carrots for soup. | คำสั่งซื้อ | Ben | ร่าง |
-| I'd like two tulips and two daisies for my shop. | คำสั่งซื้อ | Ben | ร่าง |
-| Can you bring me three ears of corn? | คำสั่งซื้อ | Ben | ร่าง |
-| I need one rose for a birthday card. | คำสั่งซื้อ | Ben | ร่าง |
-| A family wants corn and carrots for dinner. Two of each, please. | คำสั่งซื้อ | Ben | ร่าง |
-| Please bring me two red roses and one tulip. | คำสั่งซื้อ | Ben | ร่าง |
-| I need one big pumpkin for the festival. | คำสั่งซื้อ | Ben | ร่าง |
-| Could you bring two pumpkins for pumpkin soup? | คำสั่งซื้อ | Ben | ร่าง |
-| I'm making a salad. Can you bring five carrots? | คำสั่งซื้อ | Ben | ร่าง |
-| I need three daisies and three tulips for a wedding. | คำสั่งซื้อ | Ben | ร่าง |
-| Thank you! That's exactly what I needed. | ส่งคำสั่งซื้อสำเร็จ | Ben | ร่าง |
+| Welcome to my seed shop! | เปิดร้าน | Ben | ในโค้ด |
+| What would you like? | จ่ายเงินตอนซื้อ | Ben | ในโค้ด |
+| Here you are. Happy planting! | ซื้อสำเร็จ | Ben | ในโค้ด |
+| How many carrots do you have? | ขาย (เปลี่ยนชื่อพืชได้ 6 แบบ) | Ben | ในโค้ด |
+| Thank you! These look fresh. | ขายสำเร็จ | Ben | ในโค้ด |
+| Sorry, I can't buy any more today. Come back tomorrow! | งบ Ben หมด | Ben | ในโค้ด |
+| I need three carrots and a tulip for a picnic. | คำสั่งซื้อ | Ben | ในโค้ด |
+| Could you bring me two daisies, please? | คำสั่งซื้อ | Ben | ในโค้ด |
+| My customer wants four carrots for soup. | คำสั่งซื้อ | Ben | ในโค้ด |
+| I'd like two tulips and two daisies for my shop. | คำสั่งซื้อ | Ben | ในโค้ด |
+| Can you bring me three ears of corn? | คำสั่งซื้อ | Ben | ในโค้ด |
+| I need one rose for a birthday card. | คำสั่งซื้อ | Ben | ในโค้ด |
+| A family wants corn and carrots for dinner. Two of each, please. | คำสั่งซื้อ | Ben | ในโค้ด |
+| Please bring me two red roses and one tulip. | คำสั่งซื้อ | Ben | ในโค้ด |
+| I need one big pumpkin for the festival. | คำสั่งซื้อ | Ben | ในโค้ด |
+| Could you bring two pumpkins for pumpkin soup? | คำสั่งซื้อ | Ben | ในโค้ด |
+| I'm making a salad. Can you bring five carrots? | คำสั่งซื้อ | Ben | ในโค้ด |
+| I need three daisies and three tulips for a wedding. | คำสั่งซื้อ | Ben | ในโค้ด |
+| Thank you! That's exactly what I needed. | ส่งคำสั่งซื้อสำเร็จ | Ben | ในโค้ด |

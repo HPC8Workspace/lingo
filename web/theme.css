@@ -807,3 +807,20 @@ img.guy{object-fit:contain}
 .townPhone .dot{top:-.1em;right:-.1em;font-size:.9em}
 .mailShort .dot{top:-.15em;right:.4em}
 .morningMail{border-color:#f2b66f}
+
+/* Ben's seed shop (73-ben-shop.js). */
+.seedShop{bottom:calc(14% + 3.1em)}
+.seedShop .cropEmoji{font-size:1.35em}
+@media(max-height:480px) and (orientation:landscape){.seedShop{bottom:calc(18% + 3.1em)}}
+.benTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.benTabs button{padding:.55em .2em;font-size:clamp(12px,3.4vw,15px)}
+.goods{gap:10px;padding:8px 10px}
+.goods .workQuantity{width:118px;flex:none;margin-left:auto}
+.goods .workQuantity output{min-width:1.5em;text-align:center;font-weight:800}
+.goods .workQuantity button{min-height:36px}
+.goods>div:not(.workQuantity){min-width:0}
+.goods .cropEmoji{flex:none;width:44px}.goods img.friend{flex:none;width:44px;height:44px;object-fit:contain}
+.goods h3{font-size:clamp(14px,3.9vw,17px)}
+.benGoods{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px}
+.benGoods .cropEmoji.inline,.stack .cropEmoji.inline{font-size:1.2em}
+.benPay .cost{margin-left:.3em}
