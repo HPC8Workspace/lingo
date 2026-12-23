@@ -119,8 +119,9 @@ function dailyMeet(index,shop){
  <button class="primary" onclick="dailyChallenge(${index},${shop})">${done?'ทบทวนงานวันนี้':'ช่วยงานวันนี้'}</button>
  ${hasGift?`<button class="soft" onclick="dailyGive(${index},${shop})">มอบ${person.giftName}</button>`:''}
  ${state.friend[index]>=3?`<button class="soft" onclick="dailyMemory(${index})">${state.memories[index]?'ดูความทรงจำ':'ชวนใช้เวลาด้วยกัน'}</button>`:''}
- <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจภาษาเดิม</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div></div>`,'',true)
+ <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจภาษาเดิม${cleared(shop)?'':' • ยังไม่ผ่าน'}</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div>${leaveShopButton()}</div>`,'',true)
 }
+const leaveShopButton=()=>region?.shop?'<button class="soft leaveShop" onclick="closePanel();map()">ออกจากร้าน กลับเมือง</button>':''
 function dailyScene(index,shop){
  const person=dailyPeople[index]
  return `<div class="stage dailyScene" style="background-image:url(${art['room'+shop]})">
@@ -204,7 +205,7 @@ function dailyFinish(){
  dailyRun=null
  show(33,'ส่งงานให้ '+dailyPeople[index].name,`<p>${earns&&!full?quotaText('ภารกิจเพื่อน')+' ได้รับ '+lessPay(questPay)+' เหรียญ '+xpChip(xpGain):earns?'ได้รับ 25 เหรียญ และเพิ่มหัวใจ 1 ดวงจนถึงระดับสูงสุด'+(state.quests[1-index]===day?' · ทำครบสองงานวันนี้ รับ 1 ดาว':'')+' '+xpChip(xpGain):'ทบทวนงานวันนี้เรียบร้อย'}</p>
  ${learned.length?`<button class="soft" onclick="dailyWords()">คำศัพท์ใหม่ · ${learned.map(([word])=>word).join(', ')}</button>`:''}
- <button class="primary" onclick="dailyMeet(${index},${shop})">กลับไปคุย</button>`)
+ <button class="primary" onclick="dailyMeet(${index},${shop})">กลับไปคุย</button>${leaveShopButton()}`)
 }
 function dailyWords(){
  const words=new Map(dailyPeople.flatMap(person=>person.orders.flatMap(order=>order.words)))

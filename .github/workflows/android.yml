@@ -59,6 +59,7 @@ jobs:
           python tests/clock.py
           python tests/shop.py
           python tests/stall.py
+          python tests/townmap.py
           python tests/voices.py
 
       - name: Android SDK 36
@@ -152,7 +153,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LingoTown-trial-0.21.0-a-run${{ github.run_number }}
+          name: LingoTown-trial-0.21.0-a1-run${{ github.run_number }}
           path: build/LingoTown-trial.apk
           retention-days: 30
           compression-level: 0
@@ -160,7 +161,7 @@ jobs:
       - name: Summary
         run: |
           {
-            echo "## Lingo Town ทดสอบ 0.21.0-a (run ${{ github.run_number }})"
+            echo "## Lingo Town ทดสอบ 0.21.0-a1 (run ${{ github.run_number }})"
             echo ""
             echo "ดาวน์โหลดไฟล์จาก **Artifacts** ด้านล่าง จะได้ไฟล์ zip ให้แตกไฟล์แล้วแตะ LingoTown-trial.apk เพื่อติดตั้ง"
             echo "แอปทดสอบชื่อ \"Lingo Town ทดสอบ\" ติดตั้งแยกจากแอปเดิม เซฟในแอปเดิมจึงยังอยู่"

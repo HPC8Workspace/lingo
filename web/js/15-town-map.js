@@ -13,7 +13,7 @@ const points=[
  [50,77.4,50,75],[50,79,50,79],[34,49,34,48],[66,49,66,48],[55,74,55,73],[45,74,45,73]]
 const roads=[[0,20,21,15],[0,1,2,16],[2,17,3,5,7,6,4,18,2],[3,22,8],[4,23,9],[7,11],[18,10],[17,13,12,14],[0,25,13],[0,24,10],[16,17],[16,18]]
 const targets=[16,13,5,18,15,14]
-const markers=[[50,46,50,48],[34,67,35,65],[40.8,40.5,30,46.3],[63.8,51,67,54],[45.2,81,50,84.5],[22,87,16.7,85.2]]
+const markers=[[50,46,50,48],[34,67,35,63],[40.8,40.5,17,52],[63.8,51,67,54],[45.2,81,44,77],[22,87,17,77.5]]
 const secrets=[[59,52,60,52],[37,64,35,60],[36,80,32,79]]
 const secretNodes=[4,17,13]
 const unlocked=j=>j>=0&&j<3&&pets[j][3].every(x=>s.book.includes(x))
@@ -48,7 +48,9 @@ function map(){
  let x=evt.clientX-rect.x,y=evt.clientY-rect.y
  let near=0,min=Infinity
  points.forEach((pt,j)=>{if(j===19)return;let [a,b]=xyTrail(pt),d=Math.hypot(a*rect.width/100-x,b*rect.height/100-y);if(d<min){near=j;min=d}})
- walkTo(near,()=>arrival(near))
+ // A tap on the ground only walks. Nodes 8-12 are doors: a place opens from its building, sign or friend, so that
+ // a tap that just misses a word sparkle does not throw the player into a shop.
+ walkTo(near,()=>{if(near<8||near>12)arrival(near)})
  })
 }
 portrait.onchange=()=>{if(!indoors&&!region)map()}

@@ -45,6 +45,8 @@ function xy([x,y,a,b]){return '--x:'+x+'%;--y:'+y+'%;--mx:'+a+'%;--my:'+b+'%'}
 function npcBadge(i,me,visitor,cue){
  if(me)return ''
  if(visitor>=0&&!shopTaskDone(i,visitor))return '<span class="badge" role="img" aria-label="มีภารกิจวันนี้">!</span>'
+ // After the friend's task the red "!" goes away; a lesson not yet cleared shows only the quiet "•••".
+ if(visitor>=0)cue=false
  if(!cleared(i))return '<span class="badge '+(cue?'':'ready')+'">'+(cue?'!':'•••')+'</span>'
  return visitor>=0?'<span class="badge ready today" role="img" aria-label="ภารกิจวันนี้ทำแล้ว">✓</span>':''
 }
