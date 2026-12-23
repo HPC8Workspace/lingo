@@ -141,6 +141,24 @@ function dailyValidateBackup(progress){
   result.farm={plots,seeds:each(data.seeds),box:each(data.box),book:[...new Set(array(data.book,cropTable.length,n=>integer(n,0,cropTable.length-1)))],
    gift:data.gift,sold:integer(data.sold),grown:integer(data.grown)}
  }
+ if(progress.stall){
+  // V0.21: the player's stall. A file without it restores with no stall bought.
+  const data=progress.stall
+  if(typeof data!=='object'||Array.isArray(data))invalid()
+  const tier=integer(data.tier,1,3)
+  if(data.shelf?.length!==stallSlots(tier))invalid()
+  const used=new Set()
+  const shelf=array(data.shelf,stallSlots(tier),x=>{
+   const c=integer(x?.c,-1,cropTable.length-1)
+   if(c<0)return {c,n:0}
+   if(used.has(c))invalid()
+   used.add(c)
+   return {c,n:integer(x.n,1,stallEach)}
+  })
+  const c=integer(data.sign?.c,-1,cropTable.length-1),open=data.sign.open
+  if(typeof open!=='boolean'||c>=0&&!used.has(c)||open&&c<0)invalid()
+  result.stall={tier,shelf,sign:{c,open},day:integer(data.day,0,integer(progress.daily?.day??1,1,1000000)),guests:array(data.guests,3,x=>x)}
+ }
  if(progress.jobs){
   const work=progress.jobs,day=integer(progress.daily?.day??1,1,1000000)
   const triple=(values,max)=>{

@@ -830,3 +830,18 @@ img.guy{object-fit:contain}
 .seedPack>img:first-child{width:100%;height:100%;object-fit:contain}
 .seedPack>:last-child{position:absolute;left:47%;top:60%;transform:translate(-50%,-50%);width:54%;height:54%;object-fit:contain}
 .plot button img.inline{height:1.5em;width:1.5em;object-fit:contain;vertical-align:-.4em}
+/* The player's own stall (V0.21). Placeholder pictures in CSS until the real art (PR E). */
+/* On the left, so it does not cover Ben's name on a 360 px phone. */
+.myShop{left:3.5%;right:auto}
+.myShop .cropEmoji{font-size:1.35em}
+.stallBig{font-size:3em}
+.stallScene{border-radius:18px;padding:30px 10px 10px;background:repeating-linear-gradient(90deg,#f28c9a 0 28px,#fff4e8 28px 56px) top/100% 20px no-repeat,#dff1fb;display:flex;flex-direction:column;gap:10px;align-items:center}
+.stallSign{background:#f6d7a7;border:3px solid #a9713f;border-radius:12px;padding:.5em .9em;text-align:center;display:flex;flex-direction:column;align-items:center;color:#4a2d17;overflow-wrap:anywhere}
+.stallSign.open{background:#e4f5c8}
+.stallShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;width:100%;border-bottom:12px solid #a9713f;padding-bottom:4px}
+.stallSpot{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;background:#fff9;border-radius:12px;color:#4a2d17}
+.stallSpot img{width:40px;height:40px;object-fit:contain}
+.stallSpot .cropEmoji{font-size:2em}
+.stallSpot.empty{border:2px dashed #a9713f;font-size:.85em}
+.stallPicks{display:flex;flex-wrap:wrap;gap:6px}
+.stallPicks button{flex:1 1 30%;padding:.55em .3em}

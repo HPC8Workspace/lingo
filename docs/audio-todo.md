@@ -78,3 +78,11 @@
 | I'm making a salad. Can you bring five carrots? | joe | ใบสั่งซื้อ | มีเสียง |
 | I need three daisies and three tulips for a wedding. | joe | ใบสั่งซื้อ | มีเสียง |
 | Thank you! That's exactly what I needed. | joe | ส่งใบสั่งซื้อสำเร็จ | มีเสียง |
+
+## V0.21 ร้านของฉัน (PR A)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Welcome to my shop! | ljspeech | หน้าร้านของผู้เล่น | ในโค้ด |
+
+ข้อความอย่างเดียว ไม่สร้างเสียง: ป้ายร้าน (สร้างจากแม่แบบ จำนวน × ชนิดพืช) และ "Open" / "Closed"

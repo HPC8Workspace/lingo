@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     # ---- 1. The button is at Ben's stall only and does not cover the job button; the shop does not open elsewhere.
     page = open_page(save())
     p = page.evaluate
-    a, b = page.locator('.seedShop').bounding_box(), page.locator('.shopWork:not(.seedShop)').bounding_box()
+    a, b = page.locator('.seedShop').bounding_box(), page.locator('.shopWork:not(.seedShop):not(.myShop)').bounding_box()
     assert a['y'] + a['height'] <= b['y'] + .5, (a, b)
     p('journey(4)')
     assert page.locator('.seedShop').count() == 0
