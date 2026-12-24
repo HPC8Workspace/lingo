@@ -76,12 +76,32 @@ const guestChoices=(list,fn)=>`<div class="stack">${list.map((t,i)=>`<button cla
 function guestNext(step){Object.assign(guestTalk,{step,miss:0,choices:null});run={errors:0,miss:0,spoken:''}}
 function guestMiss(text){
  guestTalk.miss++
+ stallMissed(guestTalk.step)
  $('#warning').textContent=text
  if(guestTalk.miss>=2&&$('.benMore')){$('.benMore').hidden=false;$('.benMore').open=true}
 }
 // Stage 3 types or speaks; the choices stay hidden until two wrong answers.
-const guestAnswer=(fn)=>rank()<2?guestChoices(guestTalk.choices,fn):
- `<details class="benMore" hidden><summary>ดูตัวเลือก</summary>${guestChoices(guestTalk.choices,fn)}</details>${form('ตอบเป็นภาษาอังกฤษ…',fn)}`
+const guestAnswer=(fn)=>rank()<2?guestChoices(guestTalk.choices,fn)+guestMic(fn):
+ `<details class="benMore" hidden><summary>ดูตัวเลือก</summary>${guestChoices(guestTalk.choices,fn)}</details>${form('ตอบเป็นภาษาอังกฤษ…',fn)}${guestMicNote()}`
+// The microphone is a bonus at every stage and never needed. Stages 1 and 2 open the answer box only when it is asked for.
+const guestMicNote=()=>guestTalk.practice?'':`<small>ตอบด้วยไมค์ถูกได้ +${speakBonus} เหรียญ${quotaLeft('stallSpeak')?'':' (ครบโควตาวันนี้แล้ว)'} ไม่บังคับ</small>`
+const guestMic=fn=>`<button class="soft guestSpeak" onclick="guestSpeak('${fn}')">${ico('mic')} พูดตอบเอง${!guestTalk.practice&&quotaLeft('stallSpeak')?' +'+speakBonus+' เหรียญ':''}</button>`
+function guestSpeak(fn){
+ const button=$('.guestSpeak')
+ if(!button||!guestNow())return
+ button.outerHTML=form('พูดหรือพิมพ์เป็นภาษาอังกฤษ…',fn)
+ record(false)
+}
+// A right answer that was spoken: three small bonuses a real day, never in a practice round.
+function guestPraise(reply,how){
+ if(how)return
+ const spoken=!!run?.spoken&&run.spoken===reply
+ s.skills[spoken?2:3]++
+ if(!spoken||guestTalk.practice||!quotaTake('stallSpeak'))return
+ const g=guestNow()
+ s.coins+=speakBonus;g.tip=(g.tip||0)+speakBonus
+ save();msg('พูดชัดเจน +'+speakBonus+' เหรียญ')
+}
 
 function guestGreetStep(){
  const g=guestNow(),greet=guestGreets[g.greet]
@@ -95,6 +115,7 @@ function guestGreet(reply,how){
  if(!g||guestTalk.step!=='greet')return
  const greet=guestGreets[g.greet]
  if(!(how==='choice'?reply===greet.reply(guestTalk.c):greet.ok.test(norm(reply))))return guestMiss(greet.hint)
+ guestPraise(reply,how)
  guestOrderStep()
 }
 
@@ -126,6 +147,7 @@ function guestPack(){
  if(kinds.length===1&&kinds[0]===c&&bag[c]===n)return guestPriceStep()
  const line=kinds.length!==1||kinds[0]!==c?guestWrongKind:guestWrongCount
  guestTalk.miss++
+ stallMissed('order')
  guestOrderStep(true)
  $('#warning').innerHTML=bubble(...line,!!voice[line[0]])
  current=line[0]
@@ -168,7 +190,7 @@ function guestPriceForm(g,ask){
  const builder=`<div class="stallBuilt" lang="en" aria-label="ประโยคของคุณ">${built.map(i=>words[i]).join(' ')||'…'}</div>
  <div class="stallPicks">${tiles.map(i=>tile(i,'guestWord',built.includes(i))).join('')}</div>
  <div class="duos"><button class="primary" onclick="guestSayBuilt()" ${built.length===words.length?'':'disabled'}>บอกราคา</button><button class="soft" onclick="guestWord(-1)" ${built.length?'':'disabled'}>ลบคำ</button></div>
- <details class="benMore" hidden><summary>ดูตัวเลือก</summary>${guestChoices(guestTalk.choices,'guestPrice')}</details>`
+ <details class="benMore" hidden><summary>ดูตัวเลือก</summary>${guestChoices(guestTalk.choices,'guestPrice')}</details>${guestMic('guestPrice')}`
  guestShow(g,bubble(ask[0],ask[1],!!voice[ask[0]])+info+'<small>บอกราคารวมเป็นภาษาอังกฤษ</small>'+(level===1?builder:guestAnswer('guestPrice'))+warning)
  current=ask[0]
 }
@@ -192,6 +214,7 @@ function guestPrice(reply,how){
   if(how==='built'){const keep=$('#warning').textContent;guestWord(-1);$('#warning').textContent=keep}
   return
  }
+ guestPraise(reply,how)
  guestSell()
 }
 // One customer, one sale: goods, coins, the day's limit and the mark "done" change together.
@@ -218,10 +241,92 @@ function guestSell(){
  save();ring()
  const pay=guestPays[g.pay],thanks=guestThanks[g.thanks],more=s.stall.sign.open&&nextGuest()>=0
  guestShow(g,bubble(...(practice?thanks:pay),!!voice[(practice?thanks:pay)[0]])+
-  (practice?'':`<div class="card note"><b lang="en">${thanks[0]}</b><small>${thanks[1]}</small></div>`)+
+  (practice?'':`<div class="card stack"><b lang="en">${thanks[0]}</b><small>${thanks[1]}</small></div>`)+
   `<div class="center">${practice?'':currency('+'+total)}${xpChip(gain)}</div>`+
   (gone?'<small class="title">ของบนป้ายหมดแล้ว ร้านปิดอยู่ วางของและเขียนป้ายใหม่</small>':'')+
-  (more?'<button class="primary" onclick="guestStart()">ลูกค้าคนต่อไป</button>':''))
+  (more?'<button class="primary" onclick="guestStart()">ลูกค้าคนต่อไป</button>':nextGuest()<0?'<button class="primary" onclick="stallSummary()">สรุปยอดวันนี้</button>':''))
  guestTalk=null
  if(s.auto)play()
+}
+
+// ---- Today's sales (V0.21 PR C). Worked out from today's customers, so it always matches the coins that were paid.
+const stallServed=()=>s.stall&&s.stall.day===dailyState().day?s.stall.guests.filter(g=>g.done).length:0
+function stallSales(){
+ const sold=noItems()
+ stallGuests().filter(g=>g.done==='sold').forEach(g=>{sold[g.order[0]]+=g.order[1]})
+ return {sold,coins:sold.reduce((sum,n,c)=>sum+n*stallPrice(c),0),tips:s.stall.guests.reduce((sum,g)=>sum+(g.tip||0),0),
+  practice:s.stall.guests.filter(g=>g.done==='practice').length}
+}
+const noSales=['No sales today, but that was great practice!','วันนี้ไม่ได้ขาย แต่ฝึกได้ดีมาก']
+function stallSummary(){
+ if(!atBen()||!s.stall)return
+ const {sold,coins,tips,practice}=stallSales(),kinds=kindsIn(sold),wrong=stallToReview().length
+ const line=kinds.length?['Today I sold '+listText(kinds.map(c=>cropText(c,sold[c])))+'. I earned '+coins+' coins.',
+  'วันนี้ฉันขาย'+kinds.map(c=>cropTable[c].th+' '+sold[c]+' ชิ้น').join(' กับ')+' ได้เงิน '+coins+' เหรียญ']:noSales
+ show(14,'<span lang="en">Today\'s sales</span>',bubble(...line,!!voice[line[0]])+
+ `<div class="stack">${kinds.map(c=>goodsRow(c,sold[c]+' × '+stallPrice(c)+' เหรียญ',`<span class="goodsSum">${currency(sold[c]*stallPrice(c))}</span>`)).join('')}</div>
+ <div class="card stack salesTotal"><span class="spread"><b><span lang="en">Total</span> · รวม</b>${currency(coins)}</span>
+ ${tips?`<span class="spread"><span>โบนัสพูดผ่านไมค์</span>${currency('+'+tips)}</span>`:''}
+ <span class="spread"><span>ลูกค้าวันนี้</span><b>${stallServed()} / ${guestsPerDay}</b></span>
+ ${practice?`<small>เป็นรอบฝึก ${practice} คน ไม่คิดเหรียญ</small>`:''}</div>
+ ${wrong?`<h3>ประโยคที่ควรทบทวน</h3><div class="card stack">${stallToReview().slice(-3).map(id=>`<span lang="en">${reviewTask(id).q}</span>`).join('')}</div>
+ <button class="primary" onclick="stallReview()">ทบทวน ${wrong} ประโยค</button>`:'<p class="title">วันนี้ไม่มีประโยคที่ต้องทบทวน เก่งมาก</p>'}
+ <button class="${wrong?'soft':'primary'}" onclick="myShop()">กลับไปที่ร้าน</button>`)
+}
+
+// ---- Sentences answered wrong come back here until answered right once. Each is saved as "kind:numbers":
+// greet:<greeting>:<crop>, order:<crop>:<how many>, price:<crop>:<how many>. No coins, no goods.
+const reviewMax=12
+const stallToReview=()=>s.stall?.review||[]
+function stallMissed(kind){
+ const g=guestNow(),{c,n}=guestTalk
+ const id=(kind==='greet'?[kind,g.greet,c]:[kind,c,n]).join(':'),list=s.stall.review??=[]
+ if(list.includes(id))return
+ list.push(id)
+ if(list.length>reviewMax)list.shift()
+ save()
+}
+function reviewTask(id){
+ const [kind,a,b]=id.split(':').map((x,i)=>i?+x:x)
+ if(kind==='greet'){
+  const greet=guestGreets[a],right=greet.reply(b)
+  return {q:greet.say,th:greet.th,ask:'ทักตอบลูกค้าว่าอย่างไร',right,options:[right,...mix(guestOtherReplies).slice(0,2)],hint:greet.hint}
+ }
+ const total=b*stallPrice(a),goods=(c,n)=>cropPic(c,'inline')+' '+cropTable[c].th+' × '+n
+ if(kind==='order')return {q:guestOrderText(a,b),th:guestOrderThai(a,b),ask:'ลูกค้าอยากได้อะไร',right:goods(a,b),
+  options:[goods(a,b),goods(a,b%guestItems+1),goods((a+1)%cropTable.length,b)],hint:'ดูจำนวนก่อน แล้วดูชื่อของ'}
+ const ask=guestAsks[b===1?'one':'many'],right=priceSay(b,total)
+ return {q:ask[0],th:ask[1],ask:goods(a,b)+' · ชิ้นละ '+stallPrice(a)+' เหรียญ',right,options:[right,priceSay(b,total+10),priceSay(b===1?2:1,total)],
+  hint:'ชิ้นเดียวใช้ It is หลายชิ้นใช้ They are ราคารวม '+total}
+}
+let stallQuiz=null
+const reviewBack=()=>`<button class="soft" onclick="${atBen()&&s.stall?'myShop()':'notebook()'}">${atBen()&&s.stall?'กลับไปที่ร้าน':'กลับสมุดศัพท์'}</button>`
+function stallReview(){
+ const list=stallToReview()
+ if(!list.length)return show(33,'ทบทวนประโยค','<h3 class="title">ทบทวนครบแล้ว</h3>'+reviewBack())
+ const task=reviewTask(list[0])
+ stallQuiz={id:list[0],...task,options:mix(task.options)}
+ show(31,'ทบทวนประโยคจากร้าน',bubble(task.q,task.th,!!voice[task.q])+`<b>${task.ask}</b>
+ <div class="stack">${stallQuiz.options.map((t,i)=>`<button class="choice" onclick="stallReviewAnswer(${i})">${t}</button>`).join('')}</div>${warning}${reviewBack()}`,
+ '<span class="chip">เหลือ '+list.length+'</span>')
+ if(s.auto)play()
+}
+function stallReviewAnswer(i){
+ const quiz=stallQuiz
+ if(!quiz)return
+ if(quiz.options[i]!==quiz.right){$('#warning').textContent='ลองอีกครั้งนะ · '+quiz.hint;return}
+ stallQuiz=null
+ s.stall.review=stallToReview().filter(x=>x!==quiz.id)
+ s.skills[0]++
+ save();ring()
+ const left=s.stall.review.length
+ show(33,'ตอบถูกแล้ว!',bubble(quiz.q,quiz.th,!!voice[quiz.q])+`<div class="card">✓ <b>${quiz.right}</b></div>
+ ${left?`<button class="primary" onclick="stallReview()">ประโยคต่อไป (${left})</button>`:'<p class="title">ทบทวนครบทุกประโยคแล้ว</p>'}${reviewBack()}`)
+}
+const stallReviewButton=()=>stallToReview().length?`<button class="primary" onclick="stallReview()">ทบทวนประโยคจากร้าน · ${stallToReview().length}</button>`:''
+// The way in from the task list: from anywhere to the stall.
+function stallGo(){
+ closePanel()
+ if(!atBen()){if(region||indoors)map();journey(5)}
+ myShop()
 }

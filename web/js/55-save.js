@@ -160,8 +160,16 @@ function dailyValidateBackup(progress){
   result.stall={tier,shelf,sign:{c,open},day:integer(data.day,0,integer(progress.daily?.day??1,1,1000000)),guests:array(data.guests,3,g=>{
    const order=g?.order===null?null:[integer(g?.order?.[0],0,cropTable.length-1),integer(g.order[1],1,guestItems)]
    if(!['','sold','practice'].includes(g.done))invalid()
-   return {who:integer(g.who,4,7),greet:integer(g.greet,0,guestGreets.length-1),thanks:integer(g.thanks,0,guestThanks.length-1),pay:integer(g.pay,0,guestPays.length-1),order,done:g.done}
+   return {who:integer(g.who,4,7),greet:integer(g.greet,0,guestGreets.length-1),thanks:integer(g.thanks,0,guestThanks.length-1),pay:integer(g.pay,0,guestPays.length-1),order,done:g.done,...(g.tip?{tip:integer(g.tip,0,20)}:{})}
   })}
+  // V0.21 PR C: sentences to practise again. An earlier file has none.
+  if(data.review!==undefined)result.stall.review=[...new Set(array(data.review,reviewMax,id=>{
+   const m=typeof id==='string'&&/^(greet|order|price):(\d):(\d)$/.exec(id)
+   if(!m)invalid()
+   integer(+m[2],0,(m[1]==='greet'?guestGreets:cropTable).length-1)
+   integer(+m[3],m[1]==='greet'?0:1,m[1]==='greet'?cropTable.length-1:guestItems)
+   return id
+  }))]
  }
  if(progress.jobs){
   const work=progress.jobs,day=integer(progress.daily?.day??1,1,1000000)

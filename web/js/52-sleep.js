@@ -79,7 +79,7 @@ function sleepNote(){return '<div class="card note" role="status"><b>'+sleepThai
 // What is still open today, as one sentence: the same data as the task list (dailyTasks in 50-daily.js).
 function openTasksText(){
  const t=dailyTasks(),friends=t.friends.filter(x=>!x.done),shifts=t.shifts.filter(x=>!x.done)
- return friends.length||shifts.length?'ยังไม่ได้ทำวันนี้: '+[friends.length?'ภารกิจ '+friends.map(x=>x.name).join(' · '):'',shifts.length?'งานร้าน '+shifts.map(x=>x.where).join(' · '):''].filter(Boolean).join(' · ')
+ return friends.length||shifts.length||stallPending(t)?'ยังไม่ได้ทำวันนี้: '+[friends.length?'ภารกิจ '+friends.map(x=>x.name).join(' · '):'',shifts.length?'งานร้าน '+shifts.map(x=>x.where).join(' · '):'',stallPending(t)?'ลูกค้าที่ร้านของฉัน':''].filter(Boolean).join(' · ')
   :'ทำงานของวันนี้ครบแล้ว'
 }
 function sleepAsk(){
@@ -120,6 +120,7 @@ function morningNotes(){
  const notes=[]
  if(friends.length)notes.push('ภารกิจเพื่อนเปิดใหม่: '+friends.map(x=>x.name).join(' และ '))
  if(shifts.length)notes.push('งานพิเศษเปิดใหม่: '+shifts.map(x=>x.where).join(' · '))
+ if(stallPending(t))notes.push('มีลูกค้าใหม่รอที่ร้านของคุณ')
  return notes
 }
 function morningCard(day=dailyState().day){

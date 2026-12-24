@@ -843,6 +843,8 @@ img.guy{object-fit:contain}
 .stallSpot img{width:40px;height:40px;object-fit:contain}
 .stallSpot .cropEmoji{font-size:2em}
 .stallSpot.empty{border:2px dashed #a9713f;font-size:.85em}
+.goodsSum{margin-left:auto;flex:none}
+.guestSpeak svg{width:1.2em;height:1.2em;vertical-align:-.2em}
 .stallPicks{display:flex;flex-wrap:wrap;gap:6px}
 .stallPicks button{flex:1 1 30%;padding:.55em .3em}
 /* Town map taps: the pet never takes a tap, Mochi's pin has no button box. */

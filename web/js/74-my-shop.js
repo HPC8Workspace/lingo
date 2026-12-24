@@ -27,6 +27,7 @@ function myShop(keep=false){
  ${sign.c>=0?`<div class="duos"><button class="primary" onclick="stallFlip()">${sign.open?'ปิดร้าน':'เปิดร้าน'}</button><button class="soft" onclick="stallWrite()">เขียนป้ายใหม่</button></div>`
   :`<button class="primary" onclick="stallWrite()" ${shop.shelf.some(x=>x.c>=0)?'':'disabled'}>เขียนป้าย</button>`}
  ${sign.open?guestPanel():''}
+ ${stallServed()?`<button class="soft" onclick="stallSummary()"><span lang="en">Today's sales</span> · สรุปยอดวันนี้</button>`:''}${stallReviewButton().replace('primary','soft')}
  <small>${sign.open?'ร้านเปิดแล้ว':sign.c>=0?'ป้ายพร้อมแล้ว พลิกป้ายเพื่อเปิดร้าน':'วางของบนชั้น แล้วเขียนป้ายภาษาอังกฤษให้ถูกจึงเปิดร้านได้'}</small>
  <h3>วางของบนชั้น (ช่องละไม่เกิน ${stallEach})</h3>
  ${rows.length?`<div class="stack">${rows.map(c=>goodsRow(c,'ในกล่อง '+f.box[c],`<div class="workQuantity"><button class="soft" aria-label="เก็บ ${cropTable[c].th} คืน" onclick="stallMove(${c},-1)" ${stallCount(c)&&f.box[c]<cropKeep?'':'disabled'}>−</button>
@@ -75,7 +76,10 @@ function stallMove(c,step){
 function stallFlip(){
  if(!atBen()||!s.stall||s.stall.sign.c<0)return
  s.stall.sign.open=!s.stall.sign.open
- save();ring();myShop()
+ save();ring()
+ // Closing after serving someone ends the working day with the sales card.
+ if(!s.stall.sign.open&&stallServed())return stallSummary()
+ myShop()
 }
 
 // ---- The sign: pick what to advertise, then the right English for the goods and for the price.
