@@ -83,7 +83,7 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Welcome to my shop! | ljspeech + joe | หน้าร้านของผู้เล่น | ในโค้ด |
+| Welcome to my shop! | ljspeech + joe | หน้าร้านของผู้เล่น | มีเสียง |
 
 ข้อความอย่างเดียว ไม่สร้างเสียง: ป้ายร้าน (สร้างจากแม่แบบ จำนวน × ชนิดพืช) และ "Open" / "Closed"
 
@@ -93,41 +93,41 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Hello! Is your shop open? | ljspeech + joe | ลูกค้าทักทาย | ในโค้ด |
-| Good morning! What do you have today? | ljspeech + joe | ลูกค้าทักทาย | ในโค้ด |
-| Hi! Your shop looks lovely. | ljspeech + joe | ลูกค้าทักทาย | ในโค้ด |
-| Excuse me. Can you help me? | ljspeech + joe | ลูกค้าทักทาย | ในโค้ด |
-| I'd like one carrot, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like two carrots, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like three carrots, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like one daisy, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| joe:I'd like two daisies, please. | joe | ลูกค้าสั่งของ (เสียงหญิงมีอยู่แล้ว) | ในโค้ด |
-| I'd like three daisies, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like one tulip, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like two tulips, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like three tulips, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like one ear of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like two ears of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like three ears of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like one rose, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like two roses, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like three roses, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like one pumpkin, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like two pumpkins, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| I'd like three pumpkins, please. | ljspeech + joe | ลูกค้าสั่งของ | ในโค้ด |
-| How much is that? | ljspeech + joe | ลูกค้าถามราคา | ในโค้ด |
-| How much are they? | ljspeech + joe | ลูกค้าถามราคา | ในโค้ด |
-| What's the total, please? | ljspeech + joe | ลูกค้าถามราคา | ในโค้ด |
-| Here you are. | ljspeech + joe | ลูกค้าจ่ายเงิน | ในโค้ด |
-| Here are the coins. | ljspeech + joe | ลูกค้าจ่ายเงิน | ในโค้ด |
-| Thank you! See you tomorrow. | ljspeech + joe | ลูกค้าขอบคุณ | ในโค้ด |
-| Perfect, thanks! | ljspeech + joe | ลูกค้าขอบคุณ | ในโค้ด |
-| That's very kind of you. | ljspeech + joe | ลูกค้าขอบคุณ | ในโค้ด |
-| Have a nice day! | ljspeech + joe | ลูกค้าขอบคุณ | ในโค้ด |
-| Sorry, I asked for something else. | ljspeech + joe | หยิบผิดชนิด | ในโค้ด |
-| Sorry, that's not the right number. | ljspeech + joe | หยิบผิดจำนวน | ในโค้ด |
-| Oh, is it sold out? Maybe next time. | ljspeech + joe | ชั้นว่าง | ในโค้ด |
-| No sales today, but that was great practice! | ljspeech + joe | สรุปยอดวันที่ไม่ได้ขาย (PR C) | ในโค้ด |
+| Hello! Is your shop open? | ljspeech + joe | ลูกค้าทักทาย | มีเสียง |
+| Good morning! What do you have today? | ljspeech + joe | ลูกค้าทักทาย | มีเสียง |
+| Hi! Your shop looks lovely. | ljspeech + joe | ลูกค้าทักทาย | มีเสียง |
+| Excuse me. Can you help me? | ljspeech + joe | ลูกค้าทักทาย | มีเสียง |
+| I'd like one carrot, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like two carrots, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like three carrots, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like one daisy, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| joe:I'd like two daisies, please. | joe | ลูกค้าสั่งของ (เสียงหญิงมีอยู่แล้ว) | มีเสียง |
+| I'd like three daisies, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like one tulip, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like two tulips, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like three tulips, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like one ear of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like two ears of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like three ears of corn, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like one rose, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like two roses, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like three roses, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like one pumpkin, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like two pumpkins, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| I'd like three pumpkins, please. | ljspeech + joe | ลูกค้าสั่งของ | มีเสียง |
+| How much is that? | ljspeech + joe | ลูกค้าถามราคา | มีเสียง |
+| How much are they? | ljspeech + joe | ลูกค้าถามราคา | มีเสียง |
+| What's the total, please? | ljspeech + joe | ลูกค้าถามราคา | มีเสียง |
+| Here you are. | ljspeech + joe | ลูกค้าจ่ายเงิน | มีเสียง |
+| Here are the coins. | ljspeech + joe | ลูกค้าจ่ายเงิน | มีเสียง |
+| Thank you! See you tomorrow. | ljspeech + joe | ลูกค้าขอบคุณ | มีเสียง |
+| Perfect, thanks! | ljspeech + joe | ลูกค้าขอบคุณ | มีเสียง |
+| That's very kind of you. | ljspeech + joe | ลูกค้าขอบคุณ | มีเสียง |
+| Have a nice day! | ljspeech + joe | ลูกค้าขอบคุณ | มีเสียง |
+| Sorry, I asked for something else. | ljspeech + joe | หยิบผิดชนิด | มีเสียง |
+| Sorry, that's not the right number. | ljspeech + joe | หยิบผิดจำนวน | มีเสียง |
+| Oh, is it sold out? Maybe next time. | ljspeech + joe | ชั้นว่าง | มีเสียง |
+| No sales today, but that was great practice! | ljspeech + joe | สรุปยอดวันที่ไม่ได้ขาย (PR C) | มีเสียง |
 
 ข้อความอย่างเดียว ไม่สร้างเสียง: ประโยคบอกราคา และประโยคสรุปยอด "Today I sold ..." (สร้างจากแม่แบบ)
 
@@ -135,24 +135,24 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Are these carrots fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Are these daisies fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Are these tulips fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Is this corn fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Are these roses fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Are these pumpkins fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color are the carrots? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color are the daisies? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color are the tulips? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color is the corn? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color are the roses? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| What color are the pumpkins? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where do the carrots come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where do the daisies come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where do the tulips come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where does the corn come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where do the roses come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
-| Where do the pumpkins come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Are these carrots fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Are these daisies fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Are these tulips fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Is this corn fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Are these roses fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Are these pumpkins fresh? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color are the carrots? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color are the daisies? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color are the tulips? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color is the corn? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color are the roses? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| What color are the pumpkins? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where do the carrots come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where do the daisies come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where do the tulips come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where does the corn come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where do the roses come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
+| Where do the pumpkins come from? | ljspeech + joe | ลูกค้าถามเรื่องสินค้า | มีเสียง |
 
 ข้อความอย่างเดียว ไม่สร้างเสียง: คำสั่งซื้อ 2 ชนิด (สร้างจากแม่แบบ มีหลายแบบเกินไป)
 
@@ -162,23 +162,23 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Good morning! I have fresh carrots. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! I have fresh daisies. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! I have fresh tulips. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! I have fresh corn. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! I have fresh roses. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! I have fresh pumpkins. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Yes, we are open. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Good morning! How can I help you? | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Thank you for coming! | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Sorry, we are sold out. | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Have a great day! | ljspeech + joe | ทักตอบลูกค้า | ในโค้ด |
-| Yes, I picked them this morning. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| Yes, I picked it this morning. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| They come from my farm. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| It comes from my farm. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| They are orange. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| They are white. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| They are pink. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| They are red. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
-| It is yellow. | ljspeech + joe | ตอบเรื่องสินค้า | ในโค้ด |
+| Good morning! I have fresh carrots. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! I have fresh daisies. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! I have fresh tulips. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! I have fresh corn. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! I have fresh roses. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! I have fresh pumpkins. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Yes, we are open. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Good morning! How can I help you? | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Thank you for coming! | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Sorry, we are sold out. | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Have a great day! | ljspeech + joe | ทักตอบลูกค้า | มีเสียง |
+| Yes, I picked them this morning. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| Yes, I picked it this morning. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| They come from my farm. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| It comes from my farm. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| They are orange. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| They are white. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| They are pink. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| They are red. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+| It is yellow. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
