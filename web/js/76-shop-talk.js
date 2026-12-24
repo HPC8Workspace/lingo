@@ -13,6 +13,7 @@ const guestGreets=[
  {say:'Hi! Your shop looks lovely.',th:'หวัดดี ร้านของคุณน่ารักจัง',reply:()=>'Welcome to my shop!',ok:/\b(thank you|thanks|welcome)\b/,hint:'ขอบคุณหรือต้อนรับ เช่น "Thank you!"'},
  {say:'Excuse me. Can you help me?',th:'ขอโทษนะ ช่วยหน่อยได้ไหม',reply:()=>'Good morning! How can I help you?',ok:/\b(help you|yes|sure|of course|how can i)\b/,hint:'ตอบรับว่าช่วยได้ เช่น "Sure." หรือ "How can I help you?"'}
 ]
+const guestMen=[5,7],playerVoice=()=>s.sex==='m'?'joe:':''
 const guestOtherReplies=['Thank you for coming!','Sorry, we are sold out.','Have a great day!']
 const guestAsks={one:['How much is that?','อันนั้นราคาเท่าไร'],many:['How much are they?','ของพวกนั้นราคาเท่าไร'],total:["What's the total, please?",'ทั้งหมดเท่าไร']}
 const guestPays=[['Here you are.','นี่เลย'],['Here are the coins.','นี่เหรียญนะ']]
@@ -88,14 +89,37 @@ function guestStart(){
  const g=stallGuests()[i],order=guestOrder(g)
  if(!order)return guestShow(g,bubble(...guestSoldOut,!!voice[guestSoldOut[0]])+'<button class="primary" onclick="myShop()">กลับไปวางของ</button>')
  guestTalk={i,day:s.stall.day,step:'greet',...order,bag:noItems(),built:[],miss:0}
+ shopBell()
  guestGreetStep()
 }
 const guestNow=()=>guestTalk&&atBen()&&s.stall&&guestTalk.day===s.stall.day?s.stall.guests[guestTalk.i]:null
 function guestShow(g,html){
- show(14,'ลูกค้า: '+guestNames[g.who],`<div class="stage dailyScene guestStage" style="background-image:url(${art.room1})"><span class="stageGuy">${pic(g.who)}<b>${guestNames[g.who]}</b></span><span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>
+ show(14,'ลูกค้า: '+guestNames[g.who],`<div class="stage dailyScene guestStage" style="background-image:url(${art.stallBg})"><span class="stageGuy">${pic(g.who)}<b>${guestNames[g.who]}</b></span><span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>
  <div class="chat dailyChat">${guestTalk?.practice?practiceNote:''}${html}<button class="soft" onclick="myShop()">กลับไปที่ร้าน</button></div>`,'',true)
+ speakAs=guestMen.includes(g.who)?'joe:':''
 }
-const guestChoices=(list,fn)=>`<div class="stack">${list.map((t,i)=>`<button class="choice" lang="en" onclick="${fn}(guestTalk.choices[${i}],'choice')">${t}</button>`).join('')}</div>`
+// A choice that has a sound can be heard first, in the player's own voice.
+const guestChoices=(list,fn)=>`<div class="stack">${list.map((t,i)=>{
+ const choice=`<button class="choice" lang="en" onclick="${fn}(guestTalk.choices[${i}],'choice')">${t}</button>`
+ return voice[t]?`<div class="sayRow">${choice}<button class="round" aria-label="ฟังคำตอบที่ ${i+1}" onclick="playerSay(guestTalk.choices[${i}])">${ico('play')}</button></div>`:choice
+}).join('')}</div>`
+function playerSay(t){
+ const guest=speakAs
+ speakAs=playerVoice();play(t);speakAs=guest
+}
+// The bell of the door and the coins in the tin, made with Web Audio like ring().
+function chime(notes,gap,length,volume){
+ try{
+  ctx??=new AudioContext()
+  notes.forEach((freq,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*gap
+   o.type='triangle';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination)
+   g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(.001,t+length);o.start(t);o.stop(t+length+.02)
+  })
+ }catch{}
+}
+const shopBell=()=>chime([1319,1047],.16,.5,.05)
+const coinSound=()=>chime([1976,2637,1976,2637,3136],.07,.16,.04)
 function guestNext(step){Object.assign(guestTalk,{step,miss:0,choices:null});run={errors:0,miss:0,spoken:''}}
 function guestMiss(text){
  guestTalk.miss++
@@ -172,7 +196,7 @@ function guestOrderStep(keep=false){
  const order=!heard||level===0||miss>=2?text:level===1?listen+`<details class="benMore"><summary>ดูข้อความ</summary>${text}</details>`:listen
  current=say
  const y=keep?panel.scrollTop:0
- guestShow(g,order+`<small>หยิบของใส่ถุงให้ตรงกับที่สั่ง</small><div class="stack">${stocked().map(x=>goodsRow(x.c,'บนชั้น '+x.n,stepper(x.c,guestTalk.bag[x.c],'guestBag',x.n))).join('')}</div>${warning}
+ guestShow(g,order+`<div class="card row bagRow">${pic('stallBag','bagPic')}<div><b>หยิบของใส่ถุงให้ตรงกับที่สั่ง</b><small>${kindsIn(guestTalk.bag).map(c=>cropPic(c,'inline')+' × '+guestTalk.bag[c]).join(' · ')||'ถุงยังว่าง'}</small></div></div><div class="stack">${stocked().map(x=>goodsRow(x.c,'บนชั้น '+x.n,stepper(x.c,guestTalk.bag[x.c],'guestBag',x.n))).join('')}</div>${warning}
  <button class="primary" onclick="guestPack()" ${kindsIn(guestTalk.bag).length?'':'disabled'}>ใส่ถุง</button>`)
  current=say
  if(keep)panel.scrollTop=y;else if(s.auto&&heard)play()
@@ -286,11 +310,11 @@ function guestSell(){
  g.done=practice?'practice':'sold'
  s.skills[0]++
  const gain=grantXp('stall',guestXp,guestXpCap)
- save();ring()
+ save();practice?ring():coinSound()
  const pay=guestPays[g.pay],thanks=guestThanks[g.thanks],more=s.stall.sign.open&&nextGuest()>=0
  guestShow(g,bubble(...(practice?thanks:pay),!!voice[(practice?thanks:pay)[0]])+
   (practice?'':`<div class="card stack"><b lang="en">${thanks[0]}</b><small>${thanks[1]}</small></div>`)+
-  `<div class="center">${practice?'':currency('+'+total)}${xpChip(gain)}</div>`+
+  `<div class="center">${practice?'':pic('stallTin','tinPic')+currency('+'+total)}${xpChip(gain)}</div>`+
   (gone?'<small class="title">ของบนป้ายหมดแล้ว ร้านปิดอยู่ วางของและเขียนป้ายใหม่</small>':'')+
   (more?'<button class="primary" onclick="guestStart()">ลูกค้าคนต่อไป</button>':nextGuest()<0?'<button class="primary" onclick="stallSummary()">สรุปยอดวันนี้</button>':''))
  guestTalk=null
@@ -313,13 +337,14 @@ function stallSummary(){
   'วันนี้ฉันขาย'+kinds.map(c=>cropTable[c].th+' '+sold[c]+' ชิ้น').join(' กับ')+' ได้เงิน '+coins+' เหรียญ']:noSales
  show(14,'<span lang="en">Today\'s sales</span>',bubble(...line,!!voice[line[0]])+
  `<div class="stack">${kinds.map(c=>goodsRow(c,sold[c]+' × '+stallPrice(c)+' เหรียญ',`<span class="goodsSum">${currency(sold[c]*stallPrice(c))}</span>`)).join('')}</div>
- <div class="card stack salesTotal"><span class="spread"><b><span lang="en">Total</span> · รวม</b>${currency(coins)}</span>
+ <div class="card stack salesTotal"><span class="spread"><b class="row">${pic('stallTin','tinPic')}<span><span lang="en">Total</span> · รวม</span></b>${currency(coins)}</span>
  ${tips?`<span class="spread"><span>โบนัสพูดผ่านไมค์</span>${currency('+'+tips)}</span>`:''}
  <span class="spread"><span>ลูกค้าวันนี้</span><b>${stallServed()} / ${guestsPerDay}</b></span>
  ${practice?`<small>เป็นรอบฝึก ${practice} คน ไม่คิดเหรียญ</small>`:''}</div>
  ${wrong?`<h3>ประโยคที่ควรทบทวน</h3><div class="card stack">${stallToReview().slice(-3).map(id=>`<span lang="en">${reviewTask(id).q}</span>`).join('')}</div>
  <button class="primary" onclick="stallReview()">ทบทวน ${wrong} ประโยค</button>`:'<p class="title">วันนี้ไม่มีประโยคที่ต้องทบทวน เก่งมาก</p>'}
  <button class="${wrong?'soft':'primary'}" onclick="myShop()">กลับไปที่ร้าน</button>`)
+ speakAs=playerVoice()
 }
 
 // ---- Sentences answered wrong come back here until answered right once. Each is saved as "kind:numbers":
@@ -374,7 +399,7 @@ function stallReviewAnswer(i){
  s.skills[0]++
  save();ring()
  const left=s.stall.review.length
- show(33,'ตอบถูกแล้ว!',bubble(quiz.q,quiz.th,!!voice[quiz.q])+`<div class="card">✓ <b>${quiz.right}</b></div>
+ show(33,'ตอบถูกแล้ว!',bubble(quiz.q,quiz.th,!!voice[quiz.q])+`<div class="card sayRow"><span>✓ <b>${quiz.right}</b></span>${voice[quiz.right]?`<button class="round" aria-label="ฟังคำตอบ" onclick="playerSay(this.previousElementSibling.lastElementChild.textContent)">${ico('play')}</button>`:''}</div>
  ${left?`<button class="primary" onclick="stallReview()">ประโยคต่อไป (${left})</button>`:'<p class="title">ทบทวนครบทุกประโยคแล้ว</p>'}${reviewBack()}`)
 }
 const stallReviewButton=()=>stallToReview().length?`<button class="primary" onclick="stallReview()">ทบทวนประโยคจากร้าน · ${stallToReview().length}</button>`:''

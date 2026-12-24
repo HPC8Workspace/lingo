@@ -34,10 +34,15 @@ with sync_playwright() as pw:
     for text in other:
         assert listed.get(text) == 'ljspeech' or text in known, text
     orders = p('[0,1,2,3,4,5].flatMap(c=>[1,2,3].map(n=>guestOrderText([[c,n]])))')+p('[0,1,2].flatMap(q=>cropTable.map((_,c)=>guestQuestion(q,c).say))')
-    for text in orders:
-        assert text in listed or text in known, text
-    for text in set(listed) - set(ben) - set(other) - set(orders):
-        assert text in code, 'listed but not in the game: ' + text
+    said = p('''[...guestGreets.flatMap(g=>cropTable.map((_,c)=>g.reply(c))),...guestOtherReplies,...[0,1,2].flatMap(q=>cropTable.map((_,c)=>guestQuestion(q,c).right)),
+      ...guestGreets.map(g=>g.say),...Object.values(guestAsks).map(x=>x[0]),...guestPays.map(x=>x[0]),...guestThanks.map(x=>x[0]),guestWrongKind[0],guestWrongCount[0],guestSoldOut[0],noSales[0],'Welcome to my shop!']''')
+    # Everything a customer or the player says exists in both voices, and nothing else is listed.
+    for text in orders + said:
+        for spoken in (text, 'joe:' + text):
+            assert spoken in listed or spoken in known, spoken
+    for text in set(listed) - set(ben) - set(other):
+        text = text.removeprefix('joe:')
+        assert text in orders + said or text in code, 'listed but not in the game: ' + text
     # Single lines said in the shop, the letters and the morning card.
     for text in re.findall(r'''!!voice\[(?:'([^']+)'|"([^"]+)")\]''', code):
         assert (text[0] or text[1]) in listed or (text[0] or text[1]) in known, text
@@ -86,6 +91,10 @@ with sync_playwright() as pw:
         old = (copy / 'docs/voices-joe.txt').read_text(encoding='utf8').splitlines()
         old = next(t for t in old if '’' in t)            # one that the source writes with an escape
         v.write(v.make('', [*listed.items(), (old, 'joe')], beep))
+        kept = len(re.findall(r'@@assets/mp3/', (copy / 'web/js/58-voices.js').read_text(encoding='utf8')))
+        v.write(v.make('', [('A new line.', 'joe')], beep))
+        assert len(re.findall(r'@@assets/mp3/', (copy / 'web/js/58-voices.js').read_text(encoding='utf8'))) == kept + 1, 'a later run must keep the earlier lines'
+        assert spoken.pop() == 'A new line.' and not any(t.startswith('joe:') for t in spoken)
         assert not any('— Ben' in t for t in spoken) and len(spoken) == len(listed) + 1
         cards = Path(tempfile.mkdtemp())
         for card, fine in (('Finetuned from the rdh base model', True), ('Finetuned from U.S. English lessac voice', False)):

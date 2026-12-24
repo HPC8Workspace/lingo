@@ -2,6 +2,7 @@
 
 Reads docs/audio-todo.md: every row with the status "ในโค้ด" is one sentence and one voice (joe or ljspeech). Each becomes an
 mp3 like the existing ones (22,050 Hz, mono, 56 kb/s, named by the start of its sha256) and a line in web/js/58-voices.js.
+The voice "ljspeech + joe" makes two files: the woman's has the sentence as its key, the man's "joe:" + the sentence (play() in 05-core.js).
 --redo-joe also makes the old lines of the male voice again (docs/voices-joe.txt), see licenses/README.md.
 Run by .github/workflows/voices.yml, by hand only. Needs piper-tts (checked with 1.9.2, the models need 1.5 or newer) and ffmpeg."""
 from pathlib import Path
@@ -15,6 +16,7 @@ settings = {'joe': ['--noise-scale', '0.5', '--noise-w-scale', '0.333'], 'ljspee
 def wanted(text, states=('ในโค้ด',)):
     rows = [[c.strip() for c in line.strip().strip('|').split('|')] for line in text.splitlines() if line.startswith('| ')]
     rows = [r for r in rows if len(r) == 4 and r[3] in states]
+    rows = [[t, v] for r in rows for t, v in ([(r[0], 'ljspeech'), ('joe:' + r[0], 'joe')] if r[1] == 'ljspeech + joe' else [(r[0], r[1])])]
     bad = [r for r in rows if r[1] not in settings]
     if bad:
         raise SystemExit('unknown voice: ' + str(bad))
@@ -37,7 +39,7 @@ def make(folder, items, speaker=say):
     with tempfile.TemporaryDirectory() as tmp:
         for text, voice in items:
             wav, mp3 = Path(tmp) / 'a.wav', Path(tmp) / 'a.mp3'
-            speaker(folder, voice, re.sub(r'\s*— \w+$', '', text), wav)      # a letter's signature is not read aloud
+            speaker(folder, voice, re.sub(r'^joe:|\s*— \w+$', '', text), wav)      # a letter's signature is not read aloud
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-ar', '22050', '-ac', '1', '-b:a', '56k', str(mp3)], check=True)
             data = mp3.read_bytes()
             name = hashlib.sha256(data).hexdigest()[:16]
@@ -61,6 +63,8 @@ def write(done):
                     part.write_text(code, encoding='utf8')
                     break
     if new:
+        old = dict(re.findall(r'^(".*"): "(@@assets/mp3/\w+\.mp3@@)"', table.read_text(encoding='utf8'), re.M)) if table.exists() else {}
+        new = {**{json.loads(k): v for k, v in old.items()}, **new}          # the lines made earlier stay
         table.write_text('// Written by tools/voices.py. Do not edit by hand.\nObject.assign(voice,' + json.dumps(new, ensure_ascii=False, indent=0) + ')\n', encoding='utf8')
     code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('*.js'))
     for f in (root / 'web/assets/mp3').glob('*.mp3'):
