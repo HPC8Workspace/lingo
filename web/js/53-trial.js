@@ -17,6 +17,7 @@ function trialPanel(){
  <button class="soft" onclick="trialBox()">+ผลผลิตอย่างละ 5</button>
  <button class="soft" onclick="trialDay()">เลื่อนวันจริง +1</button>
  <button class="soft" onclick="trialQuota()">ล้างโควตาวันนี้</button>
+ <button class="soft" onclick="trialGuests()">เรียกลูกค้า</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -31,4 +32,9 @@ function trialSeeds(){const f=farm();f.seeds=f.seeds.map(n=>keepMax(n+5));save()
 function trialBox(){const f=farm();f.box=f.box.map(n=>keepMax(n+5));save();trialPanel();msg('+ผลผลิตอย่างละ 5')}
 function trialDay(){s.test={realShift:(s.test?.realShift||0)+1};clockCheck();save();trialPanel();msg('วันจริงเลื่อนไป 1 วัน')}
 function trialQuota(){const c=clockCheck();c.used={};c.mail='';c.orders=[];growth().today={day:'',by:{}};save();trialPanel();msg('ล้างโควตาแล้ว')}
+// Three new customers for today's game day, then straight to the stall.
+function trialGuests(){
+ if(!s.stall)return msg('ยังไม่ได้เปิดร้าน')
+ s.stall.day=0;s.stall.guests=[];save();closePanel();journey(5);myShop()
+}
 function trialSleep(){closePanel();goSleep()}

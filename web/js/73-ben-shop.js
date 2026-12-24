@@ -19,7 +19,8 @@ const benOrders=[
 ]
 const orderRate=1.5,ordersPerDay=2,cartKinds=3,cartEach=9
 const benCap=()=>hasLevel(12)?240:hasLevel(8)?180:120              // coins Ben can spend per real day
-const benLeft=()=>Math.max(0,benCap()-(clockCheck().used.sell||0))
+// Ben's own budget, and never past the shared limit with the player's stall (stallLeft in 76-shop-talk.js).
+const benLeft=()=>Math.max(0,Math.min(benCap()-(clockCheck().used.sell||0),stallLeft()))
 const benSpend=n=>{const c=clockCheck();c.used.sell=(c.used.sell||0)+n}
 let benCart=[],benSell=[],benGive=[],benTask=null
 const noItems=()=>cropTable.map(()=>0)
