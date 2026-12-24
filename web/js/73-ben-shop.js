@@ -62,7 +62,7 @@ function benShop(tab='buy',keep=false){
 // tail: one more argument for the handler (the order number).
 const stepper=(c,n,fn,max,tail='')=>`<div class="workQuantity"><button class="soft" aria-label="ลด ${cropTable[c].th}" onclick="${fn}(${c},-1${tail})" ${n<=0?'disabled':''}>−</button>
  <output aria-label="จำนวน ${cropTable[c].th}">${n}</output><button class="soft" aria-label="เพิ่ม ${cropTable[c].th}" onclick="${fn}(${c},1${tail})" ${n>=max?'disabled':''}>+</button></div>`
-const goodsRow=(c,sub,right,seeds=false)=>`<div class="card row goods">${seeds?seedPic(c,'friend'):cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · ${cropTable[c].th}</h3><small>${sub}</small></div>${right}</div>`
+const goodsRow=(c,sub,right,seeds=false)=>`<div class="card row goods">${seeds?seedPic(c,'friend'):cropPic(c,'friend')}<div><h3><span lang="en">${cropTable[c].en}</span> · <span class="whole">${cropTable[c].th}</span></h3><small>${sub}</small></div>${right}</div>`
 function redraw(tab){const y=panel.scrollTop;benShop(tab,true);panel.scrollTop=y}
 
 function benBuyTab(){

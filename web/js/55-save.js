@@ -158,16 +158,20 @@ function dailyValidateBackup(progress){
   const c=integer(data.sign?.c,-1,cropTable.length-1),open=data.sign.open
   if(typeof open!=='boolean'||c>=0&&!used.has(c)||open&&c<0)invalid()
   result.stall={tier,shelf,sign:{c,open},day:integer(data.day,0,integer(progress.daily?.day??1,1,1000000)),guests:array(data.guests,3,g=>{
-   const order=g?.order===null?null:[integer(g?.order?.[0],0,cropTable.length-1),integer(g.order[1],1,guestItems)]
+   // One kind [crop, number], or two different kinds (V0.21 PR D).
+   const order=g?.order===null?null:array(g?.order,4,n=>integer(n,0,9))
+   if(order&&(![2,4].includes(order.length)||order[0]===order[2]))invalid()
+   if(order)orderPairs(order).forEach(([kind,n])=>{integer(kind,0,cropTable.length-1);integer(n,1,guestItems)})
    if(!['','sold','practice'].includes(g.done))invalid()
    return {who:integer(g.who,4,7),greet:integer(g.greet,0,guestGreets.length-1),thanks:integer(g.thanks,0,guestThanks.length-1),pay:integer(g.pay,0,guestPays.length-1),order,done:g.done,...(g.tip?{tip:integer(g.tip,0,20)}:{})}
   })}
   // V0.21 PR C: sentences to practise again. An earlier file has none.
   if(data.review!==undefined)result.stall.review=[...new Set(array(data.review,reviewMax,id=>{
-   const m=typeof id==='string'&&/^(greet|order|price):(\d):(\d)$/.exec(id)
-   if(!m)invalid()
-   integer(+m[2],0,(m[1]==='greet'?guestGreets:cropTable).length-1)
-   integer(+m[3],m[1]==='greet'?0:1,m[1]==='greet'?cropTable.length-1:guestItems)
+   const m=typeof id==='string'&&/^(greet|ask|order|price):(\d):(\d)(?::(\d):(\d))?$/.exec(id),talk=m&&{greet:guestGreets,ask:guestQuestions}[m[1]]
+   if(!m||talk&&m[4]||m[4]===m[2])invalid()
+   integer(+m[2],0,(talk||cropTable).length-1)
+   integer(+m[3],talk?0:1,talk?cropTable.length-1:guestItems)
+   if(m[4]){integer(+m[4],0,cropTable.length-1);integer(+m[5],1,guestItems)}
    return id
   }))]
  }

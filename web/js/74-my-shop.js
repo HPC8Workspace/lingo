@@ -20,7 +20,7 @@ function myShop(keep=false){
  const y=keep?panel.scrollTop:0,f=farm(),shop=s.stall,sign=shop.sign
  const rows=cropTable.map((_,c)=>c).filter(c=>f.box[c]>0||stallCount(c))
  const room=c=>stallSlot(c)?stallCount(c)<stallEach:shop.shelf.some(x=>x.c<0)
- show(14,'ร้านของฉัน',`<div class="stallScene">
+ show(14,'ร้านของฉัน',`<div class="stallScene tier${shop.tier}">
  <div class="stallSign${sign.open?' open':''}"><b lang="en">${sign.open?'Open':'Closed'}</b>${sign.c>=0?`<span lang="en">${signText(sign.c)}</span>`:''}</div>
  <div class="stallShelf">${shop.shelf.map(x=>x.c<0?'<span class="stallSpot empty">ช่องว่าง</span>':`<span class="stallSpot">${cropPic(x.c,'friend')}<b>× ${x.n}</b></span>`).join('')}</div></div>
  ${bubble('Welcome to my shop!','ยินดีต้อนรับสู่ร้านของฉัน',!!voice['Welcome to my shop!'])}
@@ -28,6 +28,7 @@ function myShop(keep=false){
   :`<button class="primary" onclick="stallWrite()" ${shop.shelf.some(x=>x.c>=0)?'':'disabled'}>เขียนป้าย</button>`}
  ${sign.open?guestPanel():''}
  ${stallServed()?`<button class="soft" onclick="stallSummary()"><span lang="en">Today's sales</span> · สรุปยอดวันนี้</button>`:''}${stallReviewButton().replace('primary','soft')}
+ ${shop.tier<stallTiers?`<button class="soft" onclick="stallGrow()">ขยายร้านเป็นขั้น ${shop.tier+1}${hasLevel(priceOf('stall',shop.tier).lv)?'':' · Lv '+priceOf('stall',shop.tier).lv}</button>`:''}
  <small>${sign.open?'ร้านเปิดแล้ว':sign.c>=0?'ป้ายพร้อมแล้ว พลิกป้ายเพื่อเปิดร้าน':'วางของบนชั้น แล้วเขียนป้ายภาษาอังกฤษให้ถูกจึงเปิดร้านได้'}</small>
  <h3>วางของบนชั้น (ช่องละไม่เกิน ${stallEach})</h3>
  ${rows.length?`<div class="stack">${rows.map(c=>goodsRow(c,'ในกล่อง '+f.box[c],`<div class="workQuantity"><button class="soft" aria-label="เก็บ ${cropTable[c].th} คืน" onclick="stallMove(${c},-1)" ${stallCount(c)&&f.box[c]<cropKeep?'':'disabled'}>−</button>
@@ -52,6 +53,30 @@ function stallBuy(){
  s.stall=stallFresh()
  save();ring()
  myShop()
+}
+// Tiers 2 and 3 (V0.21 PR D): one more shelf slot each time, longer orders, then questions about the goods.
+const stallTiers=3,stallGains=[,['ชั้นวาง 3 ช่อง','ลูกค้าสั่งของ 2 ชนิดในครั้งเดียวได้'],['ชั้นวาง 4 ช่อง','ลูกค้าถามเรื่องสินค้าก่อนสั่ง ได้ฝึกตอบมากขึ้น']]
+function stallGrow(){
+ const tier=s.stall?.tier
+ if(!atBen()||!tier||tier>=stallTiers)return
+ const {coins,lv}=priceOf('stall',tier),levelOk=hasLevel(lv),coinsOk=s.coins>=coins
+ show(14,'ขยายร้าน','<div class="title"><h3>ร้านขั้น '+(tier+1)+'</h3></div><div class="card stack">'+stallGains[tier].map(t=>'<span>✓ '+t+'</span>').join('')+'<span>✓ ของบนชั้นอยู่ครบ</span></div>'+
+  '<p class="title">'+(levelOk?'ถึง Lv '+lv+' แล้ว':lockText(lv))+'</p>'+
+  '<p class="title">จ่ายครั้งเดียว '+currency(coins)+(levelOk&&!coinsOk?' · ขาดอีก '+(coins-s.coins)+' เหรียญ':'')+'</p>'+
+  '<button class="primary" onclick="stallGrowBuy('+(tier+1)+')" '+(levelOk&&coinsOk?'':'disabled')+'>ขยายร้าน</button>'+
+  '<button class="soft" onclick="myShop()">ไว้ทีหลัง</button>',currency())
+}
+// "to" is the tier the button was drawn for, so a second press cannot buy the next one.
+function stallGrowBuy(to){
+ const shop=s.stall
+ if(!atBen()||!shop||to!==shop.tier+1||to>stallTiers)return
+ const {coins,lv}=priceOf('stall',shop.tier)
+ if(!hasLevel(lv)||s.coins<coins)return
+ s.coins-=coins
+ shop.tier=to
+ while(shop.shelf.length<stallSlots(to))shop.shelf.push({c:-1,n:0})
+ save();ring()
+ myShop();msg('ร้านเป็นขั้น '+to+' แล้ว')
 }
 // Moves one piece between the box and the shelf, so the two together never change.
 function stallMove(c,step){
