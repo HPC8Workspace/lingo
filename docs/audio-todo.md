@@ -225,3 +225,48 @@
 | I had eggs and toast. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
 | These flowers are for you. | ljspeech + joe | ปุ่มมอบของ | ในโค้ด |
 | I think this is yours. | ljspeech + joe | ปุ่มมอบของ | ในโค้ด |
+
+## V0.22 ตอน 1 (PR B)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Good to see you! My boat is ready, but the wind is too strong. | joe | ตอน 1 · Kai | ในโค้ด |
+| Good idea. Can you help me tie this rope? | joe | ตอน 1 · Kai | ในโค้ด |
+| Well done! You would make a great sailor. | joe | ตอน 1 · Kai | ในโค้ด |
+| Let's wait until it gets calm. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Sure. Show me how to do it. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Hi there! One of my sheep is missing. Have you seen it? | joe | ตอน 1 · Finn | ในโค้ด |
+| Oh, there it is! It loves carrots. Would you like to feed it? | joe | ตอน 1 · Finn | ในโค้ด |
+| Look, it likes you already! | joe | ตอน 1 · Finn | ในโค้ด |
+| Yes, I saw it near the barn. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Yes, please. Can I have a carrot? | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Welcome to Pine Hill! Is this your first time here? | joe | ตอน 1 · Theo | ในโค้ด |
+| The left path is easy, but the right one has a waterfall. | joe | ตอน 1 · Theo | ในโค้ด |
+| Good choice. Watch your step, and stay close to me. | joe | ตอน 1 · Theo | ในโค้ด |
+| Yes, it is. Which path is easy? | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Let's take the right path. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Careful, the floor is wet. Did you bring a lamp? | joe | ตอน 1 · Noah | ในโค้ด |
+| You can use mine. What do you see on the wall? | joe | ตอน 1 · Noah | ในโค้ด |
+| You have sharp eyes. I missed those for years! | joe | ตอน 1 · Noah | ในโค้ด |
+| No, I forgot it at home. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| I see small blue crystals. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Hello! I'm counting shells today. Do you want to join me? | ljspeech | ตอน 1 · Mina | ในโค้ด |
+| We start here. How many white shells can you see? | ljspeech | ตอน 1 · Mina | ในโค้ด |
+| Correct! You have the eyes of a scientist. | ljspeech | ตอน 1 · Mina | ในโค้ด |
+| Yes, I'd love to. Where do we start? | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| I can see five white shells. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Good timing! I just made fresh honey. Would you like to try some? | ljspeech | ตอน 1 · Hana | ในโค้ด |
+| Be gentle near the bees. Are you afraid of them? | ljspeech | ตอน 1 · Hana | ในโค้ด |
+| They can feel that you are kind. | ljspeech | ตอน 1 · Hana | ในโค้ด |
+| Yes, please. It smells sweet. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| A little, but I trust you. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Excuse me! Do you know the way to the bridge? | ljspeech | ตอน 1 · Ruby | ในโค้ด |
+| Thanks! I make maps, but I still get lost. Funny, right? | ljspeech | ตอน 1 · Ruby | ในโค้ด |
+| I like you already. Come and explore with me! | ljspeech | ตอน 1 · Ruby | ในโค้ด |
+| Go straight and turn left. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| It happens to everyone. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Shh. The stars are very clear tonight. Can you see the moon? | ljspeech | ตอน 1 · Iris | ในโค้ด |
+| Try my telescope. Turn it slowly to the right. | ljspeech | ตอน 1 · Iris | ในโค้ด |
+| Beautiful, isn't it? That light is very old. | ljspeech | ตอน 1 · Iris | ในโค้ด |
+| Yes, it is big and bright. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+| Like this? Now I can see it. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |

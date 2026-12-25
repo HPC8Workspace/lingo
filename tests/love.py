@@ -61,6 +61,8 @@ with sync_playwright() as pw:
     said = text(page)
     assert 'เดต' not in said and 'หวาน' not in said and '✓' not in said and 'คนพิเศษ' not in said, said
     p('flirt(0,3)')
+    p('s.love.chap[0]=1')                              # the path opens after chapter 1
+
     assert page.locator('#heading').inner_text().startswith('Kai ·')
     p('lovePath(0,2)')
     assert 'อายุ 18 ปีขึ้นไป' in text(page)
@@ -178,7 +180,7 @@ with sync_playwright() as pw:
     for size in ((360, 640), (915, 412)):
         page = open_page({**OLD, 'mode': 1}, size)
         p = page.evaluate
-        for show in ('social()', 'meet(0)', 'loveTalk(7)', 'lovePick(1)', 'love().hearts[4]=1;lovePath(4,2)'):
+        for show in ('social()', 'meet(0)', 'loveTalk(7)', 'lovePick(1)', 'love().chap[4]=1;lovePath(4,2)'):
             p(show)
             assert p('panel.scrollWidth<=panel.clientWidth+1'), (size, show)
             assert p('nativeBack()') and not p('panel.open')

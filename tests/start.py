@@ -74,8 +74,8 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='บันทึก').first.click()
     assert p('s.name') == 'Leo'
     p('settings()')
-    # A local build shows "0.22.0-a"; the Actions build shows "0.22.0-a (run N)".
-    assert __import__('re').search(r'0\.22\.0-a( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
+    # A local build shows "0.22.0-b"; the Actions build shows "0.22.0-b (run N)".
+    assert __import__('re').search(r'0\.22\.0-b( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
     page.close()
 
     # ---- 5. Man's wardrobe: nine outfits paired with the women's by slot (price and level), slot 0 hidden.
@@ -187,7 +187,7 @@ with sync_playwright() as pw:
     try:
         page = open_page(OLD)
         page.evaluate('settings()')
-        assert '0.22.0-a (run 18)' in page.locator('dialog').inner_text()
+        assert '0.22.0-b (run 18)' in page.locator('dialog').inner_text()
         page.close()
     finally:
         subprocess.run(['python3', 'pack.py'], cwd=root, check=True, capture_output=True)

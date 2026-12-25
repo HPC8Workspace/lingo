@@ -1,7 +1,7 @@
 function social(){
  love()
  show(29,'เพื่อนต่างเมือง',`<div class="grid suitors">${lovers.map((_,d)=>loveCard(d)).join('')}</div>
- <small>คุยวันนี้ ช่วยหาของ หรือให้ดอกไม้ ได้ความสนิทคนละ 1 แต้มต่อวัน จะเป็นเพื่อนหรือคนรักก็ได้</small>${backFun}`)
+ <small>คุยวันนี้ ช่วยหาของ หรือให้ดอกไม้ ได้ความสนิทคนละ 1 แต้มต่อวัน จะเป็นเพื่อนหรือคนรักก็ได้</small><button class="soft" onclick="loveAlbum()">สมุดภาพ</button>${backFun}`)
 }
 const loveMeter=d=>`<span class="loveMeter">${[0,1,2,3,4].map(i=>pic(29,i>=loveHearts(d)?'dim':'')).join('')}${s.love?.adult&&s.dates.includes(d)?' ✓':''}</span>`
 const couple=(d,evening=false)=>`<div class="stage duoScene ${evening?'evening':''}" style="background-image:url(${art['place'+d%4]})"><span class="stageGuy">${pic(lovers[d].art)}<b>${lovers[d].name}</b></span>${evening?pic(29,'floatingLove'):''}<span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>`
@@ -10,7 +10,7 @@ function meet(d){
  const p=lovers[d],l=love(),hearts=l.hearts[d],sweet=d<4&&loveRomance(d),ready=hearts>=4
  show(p.art,p.name+' · '+p.job,`${couple(d)}<div class="spread">${loveMeter(d)}<b>${sweet&&s.dates.includes(d)?'คนพิเศษ':ready?'สนิทกันแล้ว':hearts?'เพื่อนใหม่':'เพิ่งรู้จักกัน'}</b></div>
  <small class="title">อายุ ${p.age} ปี · ${trips[d%4][0]}</small>${loveWarmBar(d)}
- <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button>${lovePaths(d)}
+ ${loveChapterButton(d)}<button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button>${lovePaths(d)}
  <div class="duos"><button class="soft" onclick="lost(${d})">${pic(p.item,'inline')} ${s.returned.includes(d)?'หาของอีกครั้ง':'ตามหาของ'}</button>
  ${sweet?`<button class="soft" onclick="flirt(${d})">ชวนคุยแบบหวาน</button>`:''}</div>
  <button class="card row" onclick="${s.bouquet?'giveFlowers':'arrange'}(${d})">${pic(p.flower,'friend')}<div>${s.bouquet?'มอบช่อดอกไม้':'จัดช่อดอกไม้ให้ '+p.name}<br><small>ดอกไม้โปรด · ${flowerNames[p.flower-26]}</small></div>${ico('next')}</button>
