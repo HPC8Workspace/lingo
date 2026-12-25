@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='บันทึก').first.click()
     assert p('s.name') == 'Leo'
     p('settings()')
-    # A local build shows "0.21.0"; the Actions build shows "0.21.0 (run N)".
+    # A local build shows "0.21.1"; the Actions build shows "0.21.1 (run N)".
     assert __import__('re').search(r'0\.21\.0( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
     page.close()
 
@@ -187,7 +187,7 @@ with sync_playwright() as pw:
     try:
         page = open_page(OLD)
         page.evaluate('settings()')
-        assert '0.21.0 (run 18)' in page.locator('dialog').inner_text()
+        assert '0.21.1 (run 18)' in page.locator('dialog').inner_text()
         page.close()
     finally:
         subprocess.run(['python3', 'pack.py'], cwd=root, check=True, capture_output=True)

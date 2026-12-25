@@ -122,11 +122,24 @@ function micConsent(examMode){
  const box=$('#warning')
  box.innerHTML=(window.TownVoice?'เครื่องนี้ไม่มีตัวรู้จำเสียงภาษาอังกฤษแบบออฟไลน์ บริการรู้จำเสียงของเครื่องอาจส่งเสียงไปประมวลผลออนไลน์':'เบราว์เซอร์อาจส่งเสียงไปประมวลผลออนไลน์เพื่อแปลงเสียงเป็นข้อความ')+' คุณพิมพ์แทนได้เสมอ <button class="sm" onclick="micSeen=true;record('+examMode+')">ยินยอมและเริ่มพูด</button>'
 }
+// Says what to do about it. The app sends its own reasons, a browser its error names; the code helps a bug report.
+function micProblem(examMode,e){
+ const other=examMode?' หรือใช้แบบฝึกทดแทน':' หรือพิมพ์ตอบแทนได้',reason={'no-speech':'quiet','not-allowed':'denied','audio-capture':'busy'}[e?.error]||e?.error
+ const text={
+  quiet:'ยังไม่ได้ยินคำพูดชัด ๆ แตะไมค์แล้วลองพูดอีกครั้ง',
+  denied:'เกมยังไม่ได้รับสิทธิ์ใช้ไมค์ เปิดสิทธิ์ไมโครโฟนก่อน',
+  network:'บริการรู้จำเสียงต่ออินเทอร์เน็ตไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',
+  busy:'ไมค์กำลังถูกแอปอื่นใช้อยู่ ปิดแอปนั้นแล้วลองใหม่',
+  none:'เครื่องนี้ไม่มีบริการรู้จำเสียง ติดตั้งหรือเปิดใช้แอป Google ก่อน'
+ }[reason]||(e?.code===9?'แอป Google ยังไม่ได้รับสิทธิ์ไมค์ ไปที่ตั้งค่าของเครื่อง > แอป > Google > สิทธิ์ > ไมโครโฟน':'รับเสียงไม่ได้ ลองตรวจสิทธิ์ไมค์และภาษาอังกฤษ')
+ wrong(text+other+(e?.code?' (รหัส '+Number(e.code)+')':''),false)
+ if(reason==='denied'&&window.TownVoice?.openSettings)$('#warning').insertAdjacentHTML('beforeend',' <button class="sm" onclick="TownVoice.openSettings()">เปิดการตั้งค่าแอป</button>')
+}
 function record(examMode){
  if(!window.TownVoice&&!micSeen)return micConsent(examMode)
  let Speech=recognizer()
  halt()
- const problem=()=>wrong(examMode?'รับเสียงไม่ได้ ลองตรวจสิทธิ์ไมค์และภาษาอังกฤษ หรือใช้แบบฝึกทดแทน':'รับเสียงไม่ได้ ลองตรวจสิทธิ์ไมค์และภาษาอังกฤษ หรือพิมพ์ตอบแทนได้',false)
+ const problem=e=>micProblem(examMode,e)
  if(!Speech)return problem()
  let id=token,got=false
  try{
@@ -144,7 +157,7 @@ function record(examMode){
  $('#warning').textContent='ตรวจข้อความ แล้วกดส่งได้เลย'
  }
  }
- rec.onerror=()=>{if(id===token){got=true;problem()}}
+ rec.onerror=e=>{if(id===token){got=true;problem(e)}}
  rec.onend=()=>{if(id===token&&!got)problem()}
  rec.onconsent=()=>{if(id===token){got=true;micConsent(examMode)}}
  rec.start()
