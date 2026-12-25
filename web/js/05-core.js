@@ -78,13 +78,16 @@ function halt(){
  if(typeof clipStop==='function')clipStop()
  if(rec){rec.onend=rec.onerror=rec.onresult=null;try{rec.abort()}catch{}rec=null}
 }
+// Customers and the player come in both sexes: a man's sound has the key 'joe:' + the sentence. show() clears it.
+let speakAs=''
 function play(t=current,slow=false){
  halt()
- if(!voice[t])return
+ const clip=voice[speakAs+t]||voice[t]
+ if(!clip)return
  const rate=slow?.73:s.speed
  // In the Android app the voice goes through Web Audio (no audio focus taken); the web page keeps <audio>.
- if(window.TownAudio)return clipPlay(voice[t],rate)
- audio.src=voice[t]
+ if(window.TownAudio)return clipPlay(clip,rate)
+ audio.src=clip
  audio.playbackRate=rate
  audio.play().catch(e=>{if(e.name!=='AbortError')msg('แตะปุ่มฟังอีกครั้งเพื่อเปิดเสียง')})
 }
@@ -104,6 +107,7 @@ function show(icon,title,html,tag='',stage=false){
  panel.classList.remove('excursion')
  pauseRegion();stopWalking()
  halt()
+ speakAs=''
  panel.innerHTML='<div class="bar">'+pic(/^g\d$/.test(icon)?'gi'+icon.slice(1):icon)+'<h2 id="heading">'+title+'</h2>'+tag+'<button class="round" aria-label="ปิด" onclick="closePanel()">'+ico('close')+'</button></div>'+levelNote()+(stage?html:'<div class="pad">'+html+'</div>')
  if(!panel.open)panel.showModal()
  panel.scrollTop=0

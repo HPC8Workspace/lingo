@@ -12,7 +12,10 @@ const stallPrice=c=>Math.round(cropTable[c].sell*stallRate)
 const priceWords=n=>n<100?numberText(n):numberText(Math.floor(n/100))+' hundred'+(n%100?' and '+numberText(n%100):'')
 const signText=c=>'Fresh '+cropTable[c].plural+' • '+priceWords(stallPrice(c))+' coins each'
 
-const myShopButton=()=>`<button class="cream shopWork myShop" onclick="myShop()"><span class="cropEmoji" aria-hidden="true">🏪</span><span>ร้านของฉัน</span></button>`
+const myShopButton=()=>`<button class="cream shopWork myShop" onclick="myShop()">${pic('stallGate')}<span>ร้านของฉัน</span></button>`
+
+// The hanging board: Open or Closed on the player's stall, and the sentence while the sign is being written.
+const stallBoard=(html,cls='')=>`<div class="stallBoard ${cls}" style="background-image:url(${art.stallBoard})"><div lang="en">${html}</div></div>`
 
 function myShop(keep=false){
  if(!atBen())return
@@ -20,9 +23,10 @@ function myShop(keep=false){
  const y=keep?panel.scrollTop:0,f=farm(),shop=s.stall,sign=shop.sign
  const rows=cropTable.map((_,c)=>c).filter(c=>f.box[c]>0||stallCount(c))
  const room=c=>stallSlot(c)?stallCount(c)<stallEach:shop.shelf.some(x=>x.c<0)
- show(14,'ร้านของฉัน',`<div class="stallScene tier${shop.tier}">
- <div class="stallSign${sign.open?' open':''}"><b lang="en">${sign.open?'Open':'Closed'}</b>${sign.c>=0?`<span lang="en">${signText(sign.c)}</span>`:''}</div>
- <div class="stallShelf">${shop.shelf.map(x=>x.c<0?'<span class="stallSpot empty">ช่องว่าง</span>':`<span class="stallSpot">${cropPic(x.c,'friend')}<b>× ${x.n}</b></span>`).join('')}</div></div>
+ show(14,'ร้านของฉัน',`<div class="stallScene tier${shop.tier}" style="background-image:url(${art.stallBg})">
+ ${stallBoard(`<b>${sign.open?'Open':'Closed'}</b>${sign.c>=0?`<span>${signText(sign.c)}</span>`:''}`,sign.open?'open':'')}
+ <div class="stallFront">${pic('stallCounter'+shop.tier,'stallCounter')}<div class="stallShelf">${shop.shelf.map(x=>x.c<0?`<span class="stallSpot empty">${pic('stallBasket','basket')}<small>ว่าง</small></span>`
+  :`<span class="stallSpot">${pic('stallBasket','basket')}${cropPic(x.c,'inBasket')}<b class="stallTag" style="background-image:url(${art.stallTag})">× ${x.n}</b></span>`).join('')}</div></div></div>
  ${bubble('Welcome to my shop!','ยินดีต้อนรับสู่ร้านของฉัน',!!voice['Welcome to my shop!'])}
  ${sign.c>=0?`<div class="duos"><button class="primary" onclick="stallFlip()">${sign.open?'ปิดร้าน':'เปิดร้าน'}</button><button class="soft" onclick="stallWrite()">เขียนป้ายใหม่</button></div>`
   :`<button class="primary" onclick="stallWrite()" ${shop.shelf.some(x=>x.c>=0)?'':'disabled'}>เขียนป้าย</button>`}
@@ -35,12 +39,13 @@ function myShop(keep=false){
   <output aria-label="บนชั้น ${cropTable[c].th}">${stallCount(c)}</output><button class="soft" aria-label="วาง ${cropTable[c].th}" onclick="stallMove(${c},1)" ${f.box[c]&&room(c)?'':'disabled'}>+</button></div>`)).join('')}</div>`
   :'<p>กล่องเก็บของยังว่าง ปลูกและเก็บเกี่ยวที่ไร่ก่อนนะ</p>'}
  <button class="soft" onclick="closePanel()">กลับไปที่ตลาด</button>`,currency())
+ speakAs=playerVoice()
  panel.scrollTop=y
 }
 
 function stallOffer(){
  const {coins,lv}=priceOf('stall'),levelOk=hasLevel(lv),coinsOk=s.coins>=coins
- show(14,'ร้านของฉัน','<div class="title"><span class="stallBig" aria-hidden="true">🏪</span><h3>เปิดร้านของคุณเอง</h3></div>'+
+ show(14,'ร้านของฉัน','<div class="title">'+pic('stallGate','tryon')+'<h3>เปิดร้านของคุณเอง</h3></div>'+
   '<p class="title">'+(levelOk?'ถึง Lv '+lv+' แล้ว':lockText(lv))+'</p>'+
   '<p class="title">จ่ายครั้งเดียว '+currency(coins)+(levelOk&&!coinsOk?' · ขาดอีก '+(coins-s.coins)+' เหรียญ':'')+'</p>'+
   '<button class="primary" onclick="stallBuy()" '+(levelOk&&coinsOk?'':'disabled')+'>เปิดร้าน</button>'+
@@ -60,7 +65,7 @@ function stallGrow(){
  const tier=s.stall?.tier
  if(!atBen()||!tier||tier>=stallTiers)return
  const {coins,lv}=priceOf('stall',tier),levelOk=hasLevel(lv),coinsOk=s.coins>=coins
- show(14,'ขยายร้าน','<div class="title"><h3>ร้านขั้น '+(tier+1)+'</h3></div><div class="card stack">'+stallGains[tier].map(t=>'<span>✓ '+t+'</span>').join('')+'<span>✓ ของบนชั้นอยู่ครบ</span></div>'+
+ show(14,'ขยายร้าน','<div class="title">'+pic('stallCounter'+(tier+1),'tryon')+'<h3>ร้านขั้น '+(tier+1)+'</h3></div><div class="card stack">'+stallGains[tier].map(t=>'<span>✓ '+t+'</span>').join('')+'<span>✓ ของบนชั้นอยู่ครบ</span></div>'+
   '<p class="title">'+(levelOk?'ถึง Lv '+lv+' แล้ว':lockText(lv))+'</p>'+
   '<p class="title">จ่ายครั้งเดียว '+currency(coins)+(levelOk&&!coinsOk?' · ขาดอีก '+(coins-s.coins)+' เหรียญ':'')+'</p>'+
   '<button class="primary" onclick="stallGrowBuy('+(tier+1)+')" '+(levelOk&&coinsOk?'':'disabled')+'>ขยายร้าน</button>'+
@@ -125,7 +130,7 @@ function stallSignForm(stocked){
  const y=panel.scrollTop
  show(14,'เขียนป้าย',`${stocked.length>1?`<div class="stallPicks">${stocked.map(c=>`<button class="${c===d.c?'primary':'soft'}" onclick="stallWrite(${c})">${cropTable[c].th}</button>`).join('')}</div>`:''}
  <div class="card goods row">${cropPic(d.c,'friend')}<div><h3>${item.th}</h3><small>ราคาชิ้นละ ${currency(stallPrice(d.c))}</small></div></div>
- <div class="stallSign"><span lang="en">Fresh <u>${d.word||'___'}</u> • <u>${d.price||'___'}</u> coins each</span></div>
+ ${stallBoard(`<span>Fresh <u>${d.word||'___'}</u> • <u>${d.price||'___'}</u> coins each</span>`,'writing')}
  <small>ของที่ขาย (มีหลายชิ้น)</small>${pick('word',d.words)}
  <small>ราคาเป็นภาษาอังกฤษ</small>${pick('price',d.prices)}
  ${warning}<button class="primary" onclick="stallCheck()" ${d.word&&d.price?'':'disabled'}>ติดป้าย</button>
