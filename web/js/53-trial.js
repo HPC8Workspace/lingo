@@ -13,6 +13,7 @@ function trialPanel(){
  <div class="card stack"><label class="spread">เลเวลผู้เล่น <select id="trialLv">${Array.from({length:levelMax},(_,i)=>`<option ${playerLevel()===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label>
  <button class="soft" onclick="trialLevel()">ตั้งเลเวล</button></div>
  <button class="soft" onclick="trialCoins()">+200 เหรียญ</button>
+ <button class="soft" onclick="trialCoins(1000)">+1000 เหรียญ</button>
  <button class="soft" onclick="trialSeeds()">+เมล็ดอย่างละ 5</button>
  <button class="soft" onclick="trialBox()">+ผลผลิตอย่างละ 5</button>
  <button class="soft" onclick="trialDay()">เลื่อนวันจริง +1</button>
@@ -27,7 +28,7 @@ function trialLevel(){
  g.xp=xpTotalFor(lv);g.shown=lv   // shown = the level whose card was already seen, so no level-up card pops up
  save();map();trialPanel();msg('ตั้งเป็น Lv '+lv)
 }
-function trialCoins(){s.coins+=200;save();trialPanel();msg('+200 เหรียญ')}
+function trialCoins(n=200){s.coins+=n;save();trialPanel();msg('+'+n+' เหรียญ')}
 function trialSeeds(){const f=farm();f.seeds=f.seeds.map(n=>keepMax(n+5));save();trialPanel();msg('+เมล็ดอย่างละ 5 ซอง')}
 function trialBox(){const f=farm();f.box=f.box.map(n=>keepMax(n+5));save();trialPanel();msg('+ผลผลิตอย่างละ 5')}
 function trialDay(){s.test={realShift:(s.test?.realShift||0)+1};clockCheck();save();trialPanel();msg('วันจริงเลื่อนไป 1 วัน')}

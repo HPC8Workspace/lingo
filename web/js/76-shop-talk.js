@@ -14,14 +14,30 @@ const guestGreets=[
  {say:'Excuse me. Can you help me?',th:'ขอโทษนะ ช่วยหน่อยได้ไหม',reply:()=>'Good morning! How can I help you?',ok:/\b(help you|yes|sure|of course|how can i)\b/,hint:'ตอบรับว่าช่วยได้ เช่น "Sure." หรือ "How can I help you?"'}
 ]
 const guestOtherReplies=['Thank you for coming!','Sorry, we are sold out.','Have a great day!']
-const guestAsks={one:['How much is that?','อันนั้นราคาเท่าไร'],many:['How much are they?','ของพวกนั้นราคาเท่าไร'],total:["What's the total, please?",'ทั้งหมดเท่าไรคะ']}
-const guestPays=[['Here you are.','นี่ค่ะ'],['Here are the coins.','นี่เหรียญนะ']]
+const guestAsks={one:['How much is that?','อันนั้นราคาเท่าไร'],many:['How much are they?','ของพวกนั้นราคาเท่าไร'],total:["What's the total, please?",'ทั้งหมดเท่าไร']}
+const guestPays=[['Here you are.','นี่เลย'],['Here are the coins.','นี่เหรียญนะ']]
 const guestThanks=[['Thank you! See you tomorrow.','ขอบคุณ พรุ่งนี้เจอกัน'],['Perfect, thanks!','เยี่ยมเลย ขอบคุณ'],["That's very kind of you.",'คุณใจดีจัง'],['Have a nice day!','ขอให้เป็นวันที่ดีนะ']]
 const guestWrongKind=['Sorry, I asked for something else.','ขอโทษนะ ฉันสั่งอย่างอื่น']
 const guestWrongCount=["Sorry, that's not the right number.",'ขอโทษนะ จำนวนยังไม่ตรง']
 const guestSoldOut=['Oh, is it sold out? Maybe next time.','อ้าว ของหมดเหรอ ไว้คราวหน้านะ']
-const guestOrderText=(c,n)=>"I'd like "+cropText(c,n)+', please.'
-const guestOrderThai=(c,n)=>'ขอ'+cropTable[c].th+' '+n+' ชิ้นค่ะ'
+// An order is saved flat: [crop, number] or, from tier 2, [crop, number, crop, number]. In the talk it is a list of pairs.
+const orderPairs=flat=>flat.length>2?[flat.slice(0,2),flat.slice(2)]:[flat]
+const orderTotal=items=>items.reduce((sum,[c,n])=>sum+n*stallPrice(c),0)
+const guestOrderText=items=>"I'd like "+listText(items.map(([c,n])=>cropText(c,n)))+', please.'
+const guestOrderThai=items=>'ขอ'+items.map(([c,n])=>cropTable[c].th+' '+n+' ชิ้น').join(' กับ')+'นะ'
+// Tier 3: a question about the goods before the order. Corn has no plural, so it takes "is" and "it".
+const cropColors=[['orange','สีส้ม'],['white','สีขาว'],['pink','สีชมพู'],['yellow','สีเหลือง'],['red','สีแดง'],['orange','สีส้ม']]
+const guestQuestions=[
+ {say:(t,one)=>one?'Is this '+t+' fresh?':'Are these '+t+' fresh?',th:t=>t+'พวกนี้สดไหม',reply:(c,one)=>'Yes, I picked '+(one?'it':'them')+' this morning.',ok:()=>/\b(yes|fresh|picked)\b/,hint:'บอกว่าสด เช่น "Yes, I picked them this morning."'},
+ {say:(t,one)=>'What color '+(one?'is':'are')+' the '+t+'?',th:t=>t+'มีสีอะไร',reply:(c,one)=>(one?'It is ':'They are ')+cropColors[c][0]+'.',ok:c=>new RegExp('\\b'+cropColors[c][0]+'\\b'),hint:'บอกสี เช่น "They are ..."'},
+ {say:(t,one)=>one?'Where does the '+t+' come from?':'Where do the '+t+' come from?',th:t=>t+'มาจากที่ไหน',reply:(c,one)=>one?'It comes from my farm.':'They come from my farm.',ok:()=>/\b(my|our|the) (farm|garden)\b/,hint:'บอกว่ามาจากไร่ เช่น "They come from my farm."'}
+]
+const oneWord=c=>cropTable[c].plural===cropTable[c].en.toLowerCase()
+function guestQuestion(q,c){
+ const one=oneWord(c),ask=guestQuestions[q]
+ return {say:ask.say(cropTable[c].plural,one),th:ask.th(cropTable[c].th),right:ask.reply(c,one),ok:ask.ok(c),hint:ask.hint,
+  wrong:guestQuestions.filter((_,i)=>i!==q).map(x=>x.reply(c,one))}
+}
 
 // ---- Today's three customers: drawn once a game day and saved, so reopening cannot change them.
 function stallGuests(){
@@ -39,13 +55,20 @@ const nextGuest=()=>stallGuests().findIndex(g=>!g.done)
 const stocked=()=>s.stall.shelf.filter(x=>x.c>=0&&x.n>0)
 // Keeps the order the customer already has while it can still be served. Otherwise: something on the shelf that fits
 // in today's limit; when nothing fits, a practice round with no goods and no coins. Null means the shelf is empty.
+// From tier 2 about two orders in three are for two kinds, one or two of each.
 function guestOrder(g){
- const left=stallLeft(),all=stocked().flatMap(x=>Array.from({length:Math.min(x.n,guestItems)},(_,i)=>[x.c,i+1]))
- if(!all.length)return null
- const paid=all.filter(([c,n])=>n*stallPrice(c)<=left),pool=paid.length?paid:all
- const kept=g.order&&pool.some(([c,n])=>c===g.order[0]&&n===g.order[1])
- if(!kept){g.order=pool[Math.floor(Math.random()*pool.length)];save()}
- return {c:g.order[0],n:g.order[1],practice:!paid.length}
+ const left=stallLeft(),goods=stocked(),counts=(x,max)=>Array.from({length:Math.min(x.n,max)},(_,i)=>[x.c,i+1])
+ const singles=goods.flatMap(x=>counts(x,guestItems))
+ if(!singles.length)return null
+ const doubles=s.stall.tier<2?[]:goods.flatMap((x,i)=>goods.filter((_,j)=>j!==i).flatMap(y=>counts(x,2).flatMap(a=>counts(y,2).map(b=>[...a,...b]))))
+ const cheap=list=>list.filter(o=>orderTotal(orderPairs(o))<=left),practice=!cheap(singles).length
+ const [one,two]=practice?[singles,doubles]:[cheap(singles),cheap(doubles)]
+ if(!g.order||![...one,...two].some(o=>o.join()===g.order.join())){
+  const pool=two.length&&Math.random()<2/3?two:one
+  g.order=pool[Math.floor(Math.random()*pool.length)];save()
+ }
+ const items=orderPairs(g.order)
+ return {items,c:items[0][0],n:items[0][1],practice}
 }
 const practiceNote='<div class="note" role="status"><b>รอบฝึก</b> วันนี้ขายครบเพดานแล้ว ของบนชั้นไม่ลด และไม่ได้เหรียญ</div>'
 function guestPanel(){
@@ -116,6 +139,24 @@ function guestGreet(reply,how){
  const greet=guestGreets[g.greet]
  if(!(how==='choice'?reply===greet.reply(guestTalk.c):greet.ok.test(norm(reply))))return guestMiss(greet.hint)
  guestPraise(reply,how)
+ if(s.stall.tier>=3)guestAskStep();else guestOrderStep()
+}
+// The question follows from the greeting, so it stays the same when the talk is started again.
+const guestAskNow=()=>guestQuestion(guestNow().greet%guestQuestions.length,guestTalk.c)
+function guestAskStep(){
+ const g=guestNow()
+ guestNext('ask')
+ const ask=guestAskNow()
+ guestTalk.choices=mix([ask.right,...mix(ask.wrong).slice(0,rank()===0?1:2)])
+ guestShow(g,bubble(ask.say,ask.th,!!voice[ask.say])+`<div class="card goods row">${cropPic(guestTalk.c,'friend')}<div><h3>${cropTable[guestTalk.c].th}</h3><small>เก็บจากไร่ของคุณ</small></div></div>
+ <small>ตอบคำถามเรื่องสินค้า</small>${guestAnswer('guestAsked')}${warning}`)
+ if(s.auto)play()
+}
+function guestAsked(reply,how){
+ if(!guestNow()||guestTalk.step!=='ask')return
+ const ask=guestAskNow()
+ if(!(how==='choice'?reply===ask.right:ask.ok.test(norm(reply))&&!/\b(not|no)\b/.test(norm(reply))))return guestMiss(ask.hint)
+ guestPraise(reply,how)
  guestOrderStep()
 }
 
@@ -124,8 +165,8 @@ function guestGreet(reply,how){
 function guestOrderStep(keep=false){
  const g=guestNow()
  if(!keep){guestNext('order');guestTalk.bag=noItems()}
- const {c,n,miss}=guestTalk,say=guestOrderText(c,n),heard=!!voice[say],level=rank()
- const text=bubble(say,guestOrderThai(c,n),heard)
+ const {items,miss}=guestTalk,say=guestOrderText(items),heard=!!voice[say],level=rank()
+ const text=bubble(say,guestOrderThai(items),heard)
  const listen=`<div class="card stack"><button class="soft" onclick="play()">${ico('play')} ฟังออเดอร์</button><button class="link" lang="en" onclick="play(current,true)">Could you say that again, please?</button></div>`
  current=say
  const order=!heard||level===0||miss>=2?text:level===1?listen+`<details class="benMore"><summary>ดูข้อความ</summary>${text}</details>`:listen
@@ -143,9 +184,9 @@ function guestBag(c,step){
 }
 function guestPack(){
  if(!guestNow()||guestTalk.step!=='order')return
- const {c,n,bag}=guestTalk,kinds=kindsIn(bag)
- if(kinds.length===1&&kinds[0]===c&&bag[c]===n)return guestPriceStep()
- const line=kinds.length!==1||kinds[0]!==c?guestWrongKind:guestWrongCount
+ const {items,bag}=guestTalk,kinds=kindsIn(bag),sameKinds=kinds.length===items.length&&items.every(([c])=>bag[c]>0)
+ if(sameKinds&&items.every(([c,n])=>bag[c]===n))return guestPriceStep()
+ const line=sameKinds?guestWrongCount:guestWrongKind
  guestTalk.miss++
  stallMissed('order')
  guestOrderStep(true)
@@ -171,10 +212,14 @@ function spokenNumbers(reply){
 }
 const samePrice=(reply,total)=>{const f=spokenNumbers(reply);return f.length===1&&f[0]===total&&/\bcoins?\b/.test(norm(reply))&&!/\b(not|no)\b/.test(norm(reply))}
 const priceSay=(n,total)=>(n===1?'It is ':'They are ')+priceWords(total)+' coins.'
+// Two kinds together are "the total", which takes "It is".
+const priceCount=items=>items.length>1?1:items[0][1]
+const priceAsk=(items,pay)=>guestAsks[items.length>1?'total':items[0][1]===1?'one':pay?'total':'many']
+const priceSum=items=>items.map(([c,n])=>stallPrice(c)+' × '+n).join(' + ')
 function guestPriceStep(){
- const g=guestNow(),{c,n}=guestTalk,total=n*stallPrice(c)
+ const g=guestNow(),{items}=guestTalk,n=priceCount(items),total=orderTotal(items)
  guestNext('price')
- const ask=guestAsks[n===1?'one':g.pay?'total':'many'],right=priceSay(n,total)
+ const ask=priceAsk(items,g.pay),right=priceSay(n,total)
  guestTalk.choices=mix([right,priceSay(n,total+10),(n===1?'They are ':'It is ')+priceWords(total>10?total-10:total+20)+' coins.'])
  guestTalk.words=right.slice(0,-1).split(' ')
  let order=mix(guestTalk.words.map((_,i)=>i))
@@ -184,8 +229,8 @@ function guestPriceStep(){
  if(s.auto)play()
 }
 function guestPriceForm(g,ask){
- const {c,n,words,tiles,built}=guestTalk,level=rank()
- const info=`<div class="card goods row">${cropPic(c,'friend')}<div><h3>${cropTable[c].th} × ${n}</h3><small>ป้ายราคา: ชิ้นละ ${currency(stallPrice(c))}</small></div></div>`
+ const {items,words,tiles,built}=guestTalk,level=rank()
+ const info=`<div class="orderGoods">${items.map(([c,n])=>`<div class="card goods row">${cropPic(c,'friend')}<div><h3>${cropTable[c].th} × ${n}</h3><small>ป้ายราคา: ชิ้นละ ${currency(stallPrice(c))}</small></div></div>`).join('')}</div>`
  const tile=(i,fn,off)=>`<button class="soft" lang="en" onclick="${fn}(${i})" ${off?'disabled':''}>${words[i]}</button>`
  const builder=`<div class="stallBuilt" lang="en" aria-label="ประโยคของคุณ">${built.map(i=>words[i]).join(' ')||'…'}</div>
  <div class="stallPicks">${tiles.map(i=>tile(i,'guestWord',built.includes(i))).join('')}</div>
@@ -199,18 +244,18 @@ function guestWord(i){
  if(!g||guestTalk.step!=='price')return
  if(i<0)guestTalk.built.pop()
  else if(!guestTalk.built.includes(i))guestTalk.built.push(i)
- const y=panel.scrollTop,shown=$('.benMore')&&!$('.benMore').hidden,n=guestTalk.n
- guestPriceForm(g,guestAsks[n===1?'one':g.pay?'total':'many'])
+ const y=panel.scrollTop,shown=$('.benMore')&&!$('.benMore').hidden
+ guestPriceForm(g,priceAsk(guestTalk.items,g.pay))
  if(shown){$('.benMore').hidden=false;$('.benMore').open=true}
  panel.scrollTop=y
 }
 const guestSayBuilt=()=>guestPrice(guestTalk.built.map(i=>guestTalk.words[i]).join(' ')+'.','built')
 function guestPrice(reply,how){
  if(!guestNow()||guestTalk.step!=='price')return
- const {c,n}=guestTalk,total=n*stallPrice(c)
- if(!(how==='choice'?reply===priceSay(n,total):samePrice(reply,total))){
+ const {items}=guestTalk,total=orderTotal(items)
+ if(!(how==='choice'?reply===priceSay(priceCount(items),total):samePrice(reply,total))){
   if(how==='built')guestTalk.built=[]
-  guestMiss('ราคายังไม่ตรง ชิ้นละ '+stallPrice(c)+' เหรียญ × '+n+' แล้วลงท้ายด้วย coins')
+  guestMiss('ราคายังไม่ตรง รวม '+priceSum(items)+' แล้วลงท้ายด้วย coins')
   if(how==='built'){const keep=$('#warning').textContent;guestWord(-1);$('#warning').textContent=keep}
   return
  }
@@ -219,18 +264,21 @@ function guestPrice(reply,how){
 }
 // One customer, one sale: goods, coins, the day's limit and the mark "done" change together.
 function guestSell(){
- const g=guestNow(),{c,n,practice}=guestTalk||{}
+ const g=guestNow(),{items,practice}=guestTalk||{}
  if(!g||g.done||guestTalk.step!=='price')return
- const total=n*stallPrice(c),slot=stallSlot(c)
+ const total=orderTotal(items)
  // The shelf or today's limit changed since the talk began: start the same customer again.
- if(!practice&&(!slot||slot.n<n||total>stallLeft()))return guestStart()
+ if(!practice&&(items.some(([c,n])=>stallCount(c)<n)||total>stallLeft()))return guestStart()
  guestTalk.step='done'
  let gone=false
  if(!practice){
-  slot.n-=n
-  if(!slot.n){
-   slot.c=-1
-   if(s.stall.sign.c===c){s.stall.sign={c:-1,open:false};gone=true}
+  for(const [c,n] of items){
+   const slot=stallSlot(c)
+   slot.n-=n
+   if(!slot.n){
+    slot.c=-1
+    if(s.stall.sign.c===c){s.stall.sign={c:-1,open:false};gone=true}
+   }
   }
   s.coins+=total
   const k=clockCheck();k.used.stall=(k.used.stall||0)+total
@@ -253,7 +301,7 @@ function guestSell(){
 const stallServed=()=>s.stall&&s.stall.day===dailyState().day?s.stall.guests.filter(g=>g.done).length:0
 function stallSales(){
  const sold=noItems()
- stallGuests().filter(g=>g.done==='sold').forEach(g=>{sold[g.order[0]]+=g.order[1]})
+ stallGuests().filter(g=>g.done==='sold').forEach(g=>orderPairs(g.order).forEach(([c,n])=>{sold[c]+=n}))
  return {sold,coins:sold.reduce((sum,n,c)=>sum+n*stallPrice(c),0),tips:s.stall.guests.reduce((sum,g)=>sum+(g.tip||0),0),
   practice:s.stall.guests.filter(g=>g.done==='practice').length}
 }
@@ -275,29 +323,35 @@ function stallSummary(){
 }
 
 // ---- Sentences answered wrong come back here until answered right once. Each is saved as "kind:numbers":
-// greet:<greeting>:<crop>, order:<crop>:<how many>, price:<crop>:<how many>. No coins, no goods.
+// greet:<greeting>:<crop>, ask:<question>:<crop>, order:<crop>:<how many>, price:<crop>:<how many>; an order for two kinds
+// has four numbers. No coins, no goods.
 const reviewMax=12
 const stallToReview=()=>s.stall?.review||[]
 function stallMissed(kind){
- const g=guestNow(),{c,n}=guestTalk
- const id=(kind==='greet'?[kind,g.greet,c]:[kind,c,n]).join(':'),list=s.stall.review??=[]
+ const g=guestNow(),{c,items}=guestTalk
+ const id=[kind,...(kind==='greet'?[g.greet,c]:kind==='ask'?[g.greet%guestQuestions.length,c]:items.flat())].join(':'),list=s.stall.review??=[]
  if(list.includes(id))return
  list.push(id)
  if(list.length>reviewMax)list.shift()
  save()
 }
 function reviewTask(id){
- const [kind,a,b]=id.split(':').map((x,i)=>i?+x:x)
+ const [kind,...nums]=id.split(':').map((x,i)=>i?+x:x),[a,b]=nums
  if(kind==='greet'){
   const greet=guestGreets[a],right=greet.reply(b)
   return {q:greet.say,th:greet.th,ask:'ทักตอบลูกค้าว่าอย่างไร',right,options:[right,...mix(guestOtherReplies).slice(0,2)],hint:greet.hint}
  }
- const total=b*stallPrice(a),goods=(c,n)=>cropPic(c,'inline')+' '+cropTable[c].th+' × '+n
- if(kind==='order')return {q:guestOrderText(a,b),th:guestOrderThai(a,b),ask:'ลูกค้าอยากได้อะไร',right:goods(a,b),
-  options:[goods(a,b),goods(a,b%guestItems+1),goods((a+1)%cropTable.length,b)],hint:'ดูจำนวนก่อน แล้วดูชื่อของ'}
- const ask=guestAsks[b===1?'one':'many'],right=priceSay(b,total)
- return {q:ask[0],th:ask[1],ask:goods(a,b)+' · ชิ้นละ '+stallPrice(a)+' เหรียญ',right,options:[right,priceSay(b,total+10),priceSay(b===1?2:1,total)],
-  hint:'ชิ้นเดียวใช้ It is หลายชิ้นใช้ They are ราคารวม '+total}
+ if(kind==='ask'){
+  const ask=guestQuestion(a,b)
+  return {q:ask.say,th:ask.th,ask:'ตอบคำถามเรื่องสินค้า',right:ask.right,options:[ask.right,...ask.wrong],hint:ask.hint}
+ }
+ const items=orderPairs(nums),rest=items.slice(1),total=orderTotal(items),goods=list=>list.map(([c,n])=>cropPic(c,'inline')+' '+cropTable[c].th+' × '+n).join(' + ')
+ const other=cropTable.map((_,i)=>(a+1+i)%cropTable.length).find(i=>!items.some(([c])=>c===i))
+ if(kind==='order')return {q:guestOrderText(items),th:guestOrderThai(items),ask:'ลูกค้าอยากได้อะไร',right:goods(items),
+  options:[goods(items),goods([[a,b%guestItems+1],...rest]),goods([[other,b],...rest])],hint:'ดูจำนวนก่อน แล้วดูชื่อของ'}
+ const n=priceCount(items),ask=priceAsk(items),right=priceSay(n,total)
+ return {q:ask[0],th:ask[1],ask:goods(items)+'<br><small>'+priceSum(items)+'</small>',right,options:[right,priceSay(n,total+10),items.length>1?priceSay(n,total-10):priceSay(n===1?2:1,total)],
+  hint:(items.length>1?'ยอดรวมใช้ It is':'ชิ้นเดียวใช้ It is หลายชิ้นใช้ They are')+' ราคารวม '+total}
 }
 let stallQuiz=null
 const reviewBack=()=>`<button class="soft" onclick="${atBen()&&s.stall?'myShop()':'notebook()'}">${atBen()&&s.stall?'กลับไปที่ร้าน':'กลับสมุดศัพท์'}</button>`

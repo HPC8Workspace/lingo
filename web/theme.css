@@ -843,6 +843,9 @@ img.guy{object-fit:contain}
 .stallSpot img{width:40px;height:40px;object-fit:contain}
 .stallSpot .cropEmoji{font-size:2em}
 .stallSpot.empty{border:2px dashed #a9713f;font-size:.85em}
+.orderGoods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.goods .whole{display:inline-block}
+.tier3 .stallShelf{grid-template-columns:repeat(4,minmax(0,1fr))}
 .goodsSum{margin-left:auto;flex:none}
 .guestSpeak svg{width:1.2em;height:1.2em;vertical-align:-.2em}
 .stallPicks{display:flex;flex-wrap:wrap;gap:6px}

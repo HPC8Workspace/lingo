@@ -16,7 +16,7 @@ const xpRules={
 }
 
 // Level needed for each locked thing. Everything not listed here stays open from Lv1.
-const gates={closet:3,farm:4,hair:5,stall:6,mountain:7,plot6:8,floor2:10,cave:12,plot8:12,greenhouse:15,badge:20}
+const gates={closet:3,farm:4,hair:5,stall:6,mountain:7,plot6:8,stall2:9,floor2:10,cave:12,plot8:12,stall3:13,greenhouse:15,badge:20}
 // Text for the level-up card and the profile list. Same numbers as gates, so the two cannot drift.
 const levelUnlocks=[
  [gates.closet,'เปลี่ยนชุดและซื้อเครื่องประดับที่ห้องแต่งตัว'],
@@ -28,9 +28,11 @@ const levelUnlocks=[
  [7,'เมล็ดข้าวโพด'],
  [gates.plot6,'แปลงผัก 6 แปลง และปุ่มรดน้ำทั้งหมด'],
  [9,'เมล็ดกุหลาบ'],
+ [gates.stall2,'ขยายร้านของคุณเป็นขั้น 2'],
  [gates.floor2,'ต่อเติมชั้นสอง'],
  [gates.cave,'ถ้ำประกายดาว'],
  [gates.plot8,'แปลงผัก 8 แปลง และเมล็ดฟักทอง'],
+ [gates.stall3,'ขยายร้านของคุณเป็นขั้น 3'],
  [gates.greenhouse,'เพิ่มเรือนกระจก'],
  [gates.badge,'ตรา Town Star ในโปรไฟล์']
 ]
@@ -45,7 +47,7 @@ const priceTable={
   priced(85,gates.closet),priced(165,gates.closet),priced(115,gates.closet),priced(55,gates.closet),priced(75,gates.closet)],
  ornament:[priced(0,gates.closet),priced(18,gates.closet),priced(24,gates.closet),priced(32,gates.closet)],
  hair:[priced(60,gates.hair)],                                   // each change of style or colour
- stall:[priced(300,gates.stall)],                                // the player's own market stall, paid once
+ stall:[priced(300,gates.stall),priced(500,gates.stall2),priced(900,gates.stall3)], // the player's market stall, index = tier - 1, each paid once
  build:[priced(180,gates.floor2),priced(330,gates.greenhouse)],     // index = current house size
  area:[priced(0,1),priced(200,gates.farm),priced(200,gates.mountain),priced(200,gates.cave)] // opened once, index = trip
 }

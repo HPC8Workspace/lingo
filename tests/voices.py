@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         assert listed.get(text) == 'joe' or text in known, text
     for text in other:
         assert listed.get(text) == 'ljspeech' or text in known, text
-    orders = p('[0,1,2,3,4,5].flatMap(c=>[1,2,3].map(n=>guestOrderText(c,n)))')
+    orders = p('[0,1,2,3,4,5].flatMap(c=>[1,2,3].map(n=>guestOrderText([[c,n]])))')+p('[0,1,2].flatMap(q=>cropTable.map((_,c)=>guestQuestion(q,c).say))')
     for text in orders:
         assert text in listed or text in known, text
     for text in set(listed) - set(ben) - set(other) - set(orders):

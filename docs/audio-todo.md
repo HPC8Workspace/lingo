@@ -129,3 +129,28 @@
 | No sales today, but that was great practice! | ljspeech | สรุปยอดวันที่ไม่ได้ขาย (PR C) | ในโค้ด |
 
 ข้อความอย่างเดียว ไม่สร้างเสียง: คำตอบของผู้เล่น ประโยคบอกราคา และประโยคสรุปยอด "Today I sold ..." (สร้างจากแม่แบบ)
+
+## V0.21 ลูกค้าถามเรื่องสินค้า ร้านขั้น 3 (PR D)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Are these carrots fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Are these daisies fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Are these tulips fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Is this corn fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Are these roses fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Are these pumpkins fresh? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color are the carrots? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color are the daisies? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color are the tulips? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color is the corn? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color are the roses? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| What color are the pumpkins? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where do the carrots come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where do the daisies come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where do the tulips come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where does the corn come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where do the roses come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+| Where do the pumpkins come from? | ljspeech | ลูกค้าถามเรื่องสินค้า | ในโค้ด |
+
+ข้อความอย่างเดียว ไม่สร้างเสียง: คำสั่งซื้อ 2 ชนิด (สร้างจากแม่แบบ มีหลายแบบเกินไป)
