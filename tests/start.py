@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     assert p('s.name') == 'Leo'
     p('settings()')
     # A local build shows "0.21.1"; the Actions build shows "0.21.1 (run N)".
-    assert __import__('re').search(r'0\.21\.0( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
+    assert __import__('re').search(r'0\.21\.1( \(run \d+\))?(?!\S)', page.locator('dialog').inner_text())
     page.close()
 
     # ---- 5. Man's wardrobe: nine outfits paired with the women's by slot (price and level), slot 0 hidden.
