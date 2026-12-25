@@ -150,7 +150,7 @@ function learn(j){
  closePanel();msg('เก็บ '+words[j][0]+' แล้ว • ลองเดินไปดู'+words[other][1])
 }
 function notebook(){
- show(31,'สมุดศัพท์',vocabButton()+reviewButton()+'<p>แตะประกายสีทองเพื่อเดินไปเก็บคำศัพท์ หรือแตะภาพในสมุดเพื่อทบทวน</p><div class="wordbook">'+words.map(([en],j)=>{
+ show(31,'สมุดศัพท์',vocabButton()+reviewButton()+stallReviewButton()+'<p>แตะประกายสีทองเพื่อเดินไปเก็บคำศัพท์ หรือแตะภาพในสมุดเพื่อทบทวน</p><div class="wordbook">'+words.map(([en],j)=>{
  let has=s.book.includes(j)
  return '<button class="card" onclick="'+(has?'wordPage':'explore')+'('+j+')">'+pic(wordArt(j),has?'':'sneak')+'<b>'+(has?en:'เดินไปดู')+'</b></button>'
  }).join('')+'</div>' +'<button class="soft" onclick="companions()">ดูเบาะแสสัตว์วิเศษ</button><small>แตะทางเดินหรือใช้ปุ่มลูกศร / WASD เดินตามทางในเมือง</small>','<span class="chip">'+s.book.length+' / 18</span>')

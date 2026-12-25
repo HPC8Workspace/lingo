@@ -29,16 +29,20 @@ function dailyTasks(){
  return {
   day:state.day,
   friends:dailyPeople.map((person,index)=>({index,name:person.name,icon:person.icon,where:places[dailyLocation(index)][1],done:state.quests[index]===state.day})),
-  shifts:jobsData.map((job,shop)=>({shop,title:job.title,where:places[shop][1],done:jobPaid(shop)}))
+  shifts:jobsData.map((job,shop)=>({shop,title:job.title,where:places[shop][1],done:jobPaid(shop)})),
+  // Only for a player who has a stall. With nothing on the shelf or in the box there is nobody to serve: idle, not open work.
+  stall:s.stall?{served:stallServed(),done:stallServed()>=guestsPerDay,idle:!s.stall.shelf.some(x=>x.c>=0)&&!s.farm?.box.some(n=>n>0)}:null
  }
 }
-const dailyPending=()=>{const t=dailyTasks();return t.friends.filter(x=>!x.done).length+t.shifts.filter(x=>!x.done).length}
+const stallPending=t=>!!t.stall&&!t.stall.done&&!t.stall.idle
+const dailyPending=()=>{const t=dailyTasks();return Number(stallPending(t))+t.friends.filter(x=>!x.done).length+t.shifts.filter(x=>!x.done).length}
 function dailyBoard(){
  const t=dailyTasks(),left=dailyPending()
  const row=(x,action,icon,title)=>`<button class="card row" onclick="${action}">${pic(icon,'friend')}<div><h3>${title}</h3><small>${x.where}</small></div>${x.done?'<span class="chip">✓ ทำแล้ว</span>':ico('next')}</button>`
  show(9,'ภารกิจวันนี้',`<div class="spread"><b>วันที่ ${t.day}</b><span class="chip">${left?'เหลือ '+left+' งาน':'ครบแล้ว'}</span></div>
  <h3>ภารกิจเพื่อน</h3><div class="stack">${t.friends.map(x=>row(x,'dailyContact('+x.index+')',x.icon,x.name)).join('')}</div>
  <h3>งานพิเศษที่ร้าน</h3><div class="stack">${t.shifts.map(x=>row(x,'jobDetails('+x.shop+')',jobMarks[x.shop],x.title)).join('')}</div>
+ ${t.stall?`<h3>ร้านของฉัน</h3><button class="card row" onclick="stallGo()">${pic(14,'friend')}<div><h3>รับลูกค้าที่ร้าน</h3><small>${t.stall.done||!t.stall.idle?'รับแล้ว '+t.stall.served+' / '+guestsPerDay+' คน':'ยังไม่มีของขาย เก็บเกี่ยวที่ไร่ก่อน'}</small></div>${t.stall.done?'<span class="chip">✓ ทำแล้ว</span>':ico('next')}</button>`:''}
  <small>นอนแล้วทุกอย่างเปิดใหม่ในวันถัดไป</small><button class="soft" onclick="townPhone()">โทรศัพท์ชาวเมือง</button>`)
 }
 function dailyOrder(index){

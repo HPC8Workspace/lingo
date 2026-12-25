@@ -5,7 +5,7 @@ const clockKey='lingo-town-clock-v1',clockSlack=10*60*1000,dayMs=86400000
 const holdMax=7*dayMs                                  // after this long on hold the device clock is believed again
 
 // Every daily limit in one place. The count of today is in s.clock.used and is cleared when the real day changes.
-const realQuota={shift:3,quest:2,pal:1,surprise:1,mini:5,style:1,speak:3}
+const realQuota={shift:3,quest:2,pal:1,surprise:1,mini:5,style:1,speak:3,stallSpeak:3}
 const quotaShare=.2                                    // what a reward pays after its limit
 const lessPay=n=>Math.max(1,Math.round(n*quotaShare))
 const againXp=5,againCap=10                            // XP after the limit: shifts and friend tasks together

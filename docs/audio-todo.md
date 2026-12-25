@@ -126,5 +126,6 @@
 | Sorry, I asked for something else. | ljspeech | หยิบผิดชนิด | ในโค้ด |
 | Sorry, that's not the right number. | ljspeech | หยิบผิดจำนวน | ในโค้ด |
 | Oh, is it sold out? Maybe next time. | ljspeech | ชั้นว่าง | ในโค้ด |
+| No sales today, but that was great practice! | ljspeech | สรุปยอดวันที่ไม่ได้ขาย (PR C) | ในโค้ด |
 
-ข้อความอย่างเดียว ไม่สร้างเสียง: คำตอบของผู้เล่นและประโยคบอกราคา (สร้างจากแม่แบบ)
+ข้อความอย่างเดียว ไม่สร้างเสียง: คำตอบของผู้เล่น ประโยคบอกราคา และประโยคสรุปยอด "Today I sold ..." (สร้างจากแม่แบบ)
