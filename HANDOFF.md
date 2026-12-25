@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.21.1
+# ส่งต่อ Magic Lingo Town • V0.22.0-a
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -21,6 +21,8 @@
 | 36-sprites.js | ตารางภาพที่ tools/sprites.py สร้างให้ (figBox, figArt ของ m และ f) อย่าแก้มือ | figBox, figArt |
 | 35-salon.js | ชุด ทรงผม เครื่องประดับ ราคา แฟชั่นโชว์ | closet, buyLook, prices |
 | 40-social-games.js | มิตรภาพ ของหาย วิ่งแข่ง เก็บของ จัดดอกไม้ ระบายสี | social, race, coloring |
+| 41-love-lines.js | V0.22: ข้อมูล 8 คนและบท ไม่มีตรรกะ (ตรงกับ docs/v0.22-lines.md) | lovers, loveBye, loveOdd |
+| 42-love.js | หัวใจ เส้นทาง ยืนยันอายุ คุยวันนี้ ตัวตอบ 3 ขั้น ประโยคตอนมอบของ (หน้ารายชื่อ/หน้าตัวละครอยู่ social, meet ใน 40) | love, loveWarm, loveTurn, loveTalk |
 | 45-travel-pets-mail.js | สมุดเดินทาง ดูแลสัตว์ จดหมาย ความเป็นส่วนตัวของเสียง | passport, mailbox, voiceReply |
 | 50-daily.js | วันและช่วงเวลา โทรศัพท์ ภารกิจรายวัน ร้านของขวัญ | dailyAdvance, townPhone |
 | 52-sleep.js | นอน: `overlayScene()`, `sleepNight()`, `goSleep()`, แผ่นยืนยันที่เตียง/โซฟา, การ์ดเช้า, คำใบ้กลางคืน | overlayScene, sleepNight, goSleep, sleepAsk |
@@ -86,6 +88,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/stallup.py
     python3 tests/stallart.py
     python3 tests/townmap.py
+    python3 tests/love.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -321,3 +324,16 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 - บริการที่เงียบเกิน 5 วินาทีข้ามไปเส้นทางถัดไป และถ้าได้สิทธิ์ไมค์ก่อนแอปกลับมาอยู่ด้านหน้า จะเริ่มฟังใน `onResume`
 - `voiceReply(id,list,online,reason,code)` ฝั่งเกมแสดงคำแนะนำตามเหตุผลและรหัสใน `micProblem()` รหัส 1–15 เป็นของ `SpeechRecognizer`, -1 บริการไม่ตอบ, -2 ไม่มีบริการ
 - ทดสอบฝั่งเกมด้วยตัวจำลองใน tests/app_bridge.py ส่วน Java คอมไพล์ใน workflow แล้ว เจ้าของลองบนมือถือจริงแล้วใช้ได้ (25 ธ.ค. 2569)
+
+## V0.22 PR A: รู้จัก 8 คน หัวใจ คุยวันนี้ (0.22.0-a, versionCode 27)
+
+กิ่ง `v0.22-a` ต่อจาก `docs/v0.22-plan` (PR #21) แผน: docs/v0.22-plan.md
+
+- เซฟเพิ่มช่องเดียว `s.love` (สร้างเมื่อเปิดหน้าเพื่อน หัวใจย้ายจาก `bonds` ครั้งเดียว) `bonds`, `chats` ไม่เขียนแล้ว; `dates`, `returned` (4 คนแรก) ยังเพิ่มได้เหมือนเดิม
+- แต้มความสนิทคนละ 1 ต่อวันจริง (`clock.used.heart0-7`) ใช้ร่วมกันทั้งคุย ดอกไม้ ของหาย; 3 แต้ม = 1 หัวใจ
+- หัวใจเต็ม 5 แล้ว `talks` ยังนับวันละครั้ง เพื่อให้คำถามเปลี่ยนต่อ
+- ตัวตอบใช้ซ้ำได้: `loveTask=loveTurn(แถว,done)` + `loveAnswer()`; ขั้นตาม `rank()`
+- เลือกเส้นทางได้ตั้งแต่ 1 หัวใจ (PR B ย้ายไปหลังตอน 1)
+- meet() เขียนใหม่โดยตั้งใจ จึงเปลี่ยนแฮชใน tests/dedupe.py
+- ประโยคใหม่ 38 แถวใน docs/audio-todo.md สถานะ "ในโค้ด" (สร้างเสียงใน PR E)
+- ยังไม่ได้ตรวจบนมือถือจริง

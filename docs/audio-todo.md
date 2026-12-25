@@ -182,3 +182,46 @@
 | They are pink. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
 | They are red. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
 | It is yellow. | ljspeech + joe | ตอบเรื่องสินค้า | มีเสียง |
+
+## V0.22 เพื่อนต่างเมือง (PR A)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| What is the weather like today? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Do you like swimming? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Where would you like to travel? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What did you eat for breakfast? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Which animal do you like best? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What time do you wake up? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| How do you feel today? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What should we bring on a hike? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Do you prefer mornings or evenings? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What is your favorite color? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What are you reading these days? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Can you draw? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What can you hear right now? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Have you ever seen a dolphin? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What do you do to relax? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Do you like tea or coffee? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What can you cook? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What makes you happy? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| How did you come here today? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Is your home far from here? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What are you good at? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| Did you sleep well last night? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What do you want to learn? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| What will you do tomorrow? | ljspeech + joe | คุยวันนี้ | ในโค้ด |
+| It was nice talking to you. | ljspeech + joe | จบคุยวันนี้ | ในโค้ด |
+| See you again tomorrow! | ljspeech + joe | จบคุยวันนี้ | ในโค้ด |
+| Your English is getting better every day. | ljspeech + joe | จบคุยวันนี้ | ในโค้ด |
+| Thank you. That made my day. | ljspeech + joe | จบคุยวันนี้ | ในโค้ด |
+| Sorry, could you say that another way? | ljspeech + joe | ตอบผิด | ในโค้ด |
+| I didn't catch that. Please try again. | ljspeech + joe | ตอบผิด | ในโค้ด |
+| It costs ten coins. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| She is my sister. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| The shop closes at five. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| My favorite color is green. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| I wake up at six. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| I had eggs and toast. | ljspeech + joe | ตัวเลือกหลอก | ในโค้ด |
+| These flowers are for you. | ljspeech + joe | ปุ่มมอบของ | ในโค้ด |
+| I think this is yours. | ljspeech + joe | ปุ่มมอบของ | ในโค้ด |

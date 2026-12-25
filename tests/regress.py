@@ -63,13 +63,15 @@ with sync_playwright() as pw:
 
     # ---- The out-of-town friend pages still open from their own entry points.
     p('social()')
-    expect(page.locator('#heading')).to_have_text('หนุ่ม ๆ ต่างเมือง')
+    expect(page.locator('#heading')).to_have_text('เพื่อนต่างเมือง')
     page.locator('.suitors .card').first.tap()
     expect(page.locator('#heading')).to_have_text(p('locals[0][0]+" · "+locals[0][1]'))
     p('closePanel()')
     p('journey(0)')
     page.wait_for_function('region&&region.d===0')
     page.locator('.fieldLove').tap()
+    expect(page.locator('.suitors .card')).to_have_count(2, timeout=15000)
+    page.locator('.suitors .card').first.tap()
     expect(page.locator('#heading')).to_have_text(p('locals[0][0]+" · "+locals[0][1]'), timeout=15000)
     p('closePanel()')
     page.close()

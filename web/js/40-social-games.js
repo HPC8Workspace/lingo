@@ -1,62 +1,66 @@
 function social(){
- show(29,'หนุ่ม ๆ ต่างเมือง',`<div class="grid suitors">${locals.map(([a,b],d)=>`<button class="card" onclick="meet(${d})">${pic('gc'+d,'suit')}<b>${a} · ${b}</b><small>${trips[d][0]}</small>${loveMeter(d)}</button>`).join('')}</div>
- <small>คุยกัน ช่วยหาของ หรือให้ดอกไม้ ครบ 4 หัวใจจะชวนไปเดตได้ หรือจะเป็นเพื่อนกันต่อก็ได้</small>${backFun}`)
+ love()
+ show(29,'เพื่อนต่างเมือง',`<div class="grid suitors">${lovers.map((_,d)=>loveCard(d)).join('')}</div>
+ <small>คุยวันนี้ ช่วยหาของ หรือให้ดอกไม้ ได้ความสนิทคนละ 1 แต้มต่อวัน จะเป็นเพื่อนหรือคนรักก็ได้</small>${backFun}`)
 }
-const loveMeter=d=>`<span class="loveMeter">${[0,1,2,3,4].map(i=>pic(29,i>=s.bonds[d]?'dim':'')).join('')}${s.dates.includes(d)?' ✓':''}</span>`
-const addLove=(d,n)=>{const old=s.bonds[d];s.bonds[d]=Math.min(5,old+n);save();return s.bonds[d]-old}
-const couple=(d,evening=false)=>`<div class="stage duoScene ${evening?'evening':''}" style="background-image:url(${art['place'+d]})"><span class="stageGuy">${pic('g'+d)}<b>${locals[d][0]}</b></span>${evening?pic(29,'floatingLove'):''}<span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>`
+const loveMeter=d=>`<span class="loveMeter">${[0,1,2,3,4].map(i=>pic(29,i>=loveHearts(d)?'dim':'')).join('')}${s.love?.adult&&s.dates.includes(d)?' ✓':''}</span>`
+const couple=(d,evening=false)=>`<div class="stage duoScene ${evening?'evening':''}" style="background-image:url(${art['place'+d%4]})"><span class="stageGuy">${pic(lovers[d].art)}<b>${lovers[d].name}</b></span>${evening?pic(29,'floatingLove'):''}<span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>`
+// The sweet talk and the date of V0.21 (the four men) are on the partner path only, and give no hearts.
 function meet(d){
- const [a,b,item,what,fav,date]=locals[d],ready=s.bonds[d]>=4
- show('g'+d,a+' · '+b,`${couple(d)}<div class="spread">${loveMeter(d)}<b>${s.dates.includes(d)?'คนพิเศษ':ready?'สนิทกันแล้ว':s.bonds[d]?'เพื่อนใหม่':'เพิ่งรู้จักกัน'}</b></div>
- <div class="duos"><button class="soft" onclick="flirt(${d})">ชวนคุย</button>
- <button class="soft" onclick="lost(${d})">${pic(item,'inline')} ${s.returned.includes(d)?'หาของอีกครั้ง':'ตามหาของ'}</button></div>
- <button class="card row" onclick="${s.bouquet?'giveFlowers':'arrange'}(${d})">${pic(fav,'friend')}<div>${s.bouquet?'มอบช่อดอกไม้':'จัดช่อดอกไม้ให้ '+a}<br><small>ดอกไม้โปรด · ${flowerNames[fav-26]}</small></div>${ico('next')}</button>
- <button class="primary pink" onclick="flirt(${d},3)" ${ready?'':'disabled'}>${ready?(s.dates.includes(d)?'เดตอีกครั้ง':'ชวนไปเดต')+' · '+date:'ชวนไปเดตเมื่อครบ 4 หัวใจ'}</button>
- <div class="duos"><button class="soft" onclick="${['race()','gather()','arrange(2)','coloring()'][d]}">${['วิ่งแข่ง','เก็บดอกไม้','จัดดอกไม้','ระบายสี'][d]}</button><button class="soft" onclick="vocab(${d})">ศัพท์ที่นี่</button></div>
- <div class="duos"><button class="soft" onclick="journey(${d})">ไป${trips[d][0]}</button><button class="soft" onclick="social()">ดูเพื่อนทุกคน</button></div>`)
+ const p=lovers[d],l=love(),hearts=l.hearts[d],sweet=d<4&&loveRomance(d),ready=hearts>=4
+ show(p.art,p.name+' · '+p.job,`${couple(d)}<div class="spread">${loveMeter(d)}<b>${sweet&&s.dates.includes(d)?'คนพิเศษ':ready?'สนิทกันแล้ว':hearts?'เพื่อนใหม่':'เพิ่งรู้จักกัน'}</b></div>
+ <small class="title">อายุ ${p.age} ปี · ${trips[d%4][0]}</small>${loveWarmBar(d)}
+ <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button>${lovePaths(d)}
+ <div class="duos"><button class="soft" onclick="lost(${d})">${pic(p.item,'inline')} ${s.returned.includes(d)?'หาของอีกครั้ง':'ตามหาของ'}</button>
+ ${sweet?`<button class="soft" onclick="flirt(${d})">ชวนคุยแบบหวาน</button>`:''}</div>
+ <button class="card row" onclick="${s.bouquet?'giveFlowers':'arrange'}(${d})">${pic(p.flower,'friend')}<div>${s.bouquet?'มอบช่อดอกไม้':'จัดช่อดอกไม้ให้ '+p.name}<br><small>ดอกไม้โปรด · ${flowerNames[p.flower-26]}</small></div>${ico('next')}</button>
+ ${sweet?`<button class="primary pink" onclick="flirt(${d},3)" ${ready?'':'disabled'}>${ready?(s.dates.includes(d)?'เดตอีกครั้ง':'ชวนไปเดต')+' · '+locals[d][5]:'ชวนไปเดตเมื่อครบ 4 หัวใจ'}</button>`:''}
+ <div class="duos"><button class="soft" onclick="${['race()','gather()','arrange(2)','coloring()'][d%4]}">${['วิ่งแข่ง','เก็บดอกไม้','จัดดอกไม้','ระบายสี'][d%4]}</button><button class="soft" onclick="vocab(${d%4})">ศัพท์ที่นี่</button></div>
+ <div class="duos"><button class="soft" onclick="journey(${d%4})">ไป${trips[d%4][0]}</button><button class="soft" onclick="social()">ดูเพื่อนทุกคน</button></div>`)
 }
 function flirt(d,phase=0){
  const npc=locals[d],date=phase>=3
- if(date&&s.bonds[d]<4)return
- let q=npc[6+phase],bonus=0
- if(phase===1||phase===2){
-  if(!(s.chats[d]&phase)){s.chats[d]|=phase;bonus=addLove(d,1)}
-  q=q.slice(1)
- }
- if(phase===4&&!s.dates.includes(d)){s.dates.push(d);bonus=addLove(d,1);ring()}
- show(29,date?npc[5]:npc[0],couple(d,date)+bubble(...q)+(bonus?`<div class="center">${loveMeter(d)} +${bonus}</div>`:'')+
- (phase===0?`${[1,2].map(i=>`<button class="soft" onclick="flirt(${d},${i})">${npc[i+6][0]} ${s.chats[d]&i?'✓':''}</button>`).join('')}<small>ได้รับหัวใจเมื่อเลือกคำตอบใหม่</small>`:
+ if(d>3||!loveRomance(d)||date&&loveHearts(d)<4)return
+ let q=npc[6+phase]
+ if(phase===1||phase===2)q=q.slice(1)
+ if(phase===4&&!s.dates.includes(d)){s.dates.push(d);save();ring()}
+ show(29,date?npc[5]:npc[0],couple(d,date)+bubble(...q)+
+ (phase===0?`${[1,2].map(i=>`<button class="soft" onclick="flirt(${d},${i})">${npc[i+6][0]}</button>`).join('')}`:
  phase===3?`<button class="primary pink" onclick="flirt(${d},4)">Yes, I'd love to!</button>`:'')+goBack(d,phase===3?'ไว้คราวหน้านะ':'กลับไปคุยต่อ'))
  if(s.auto)play()
 }
 function giveFlowers(d){
  if(!s.bouquet)return arrange(d)
- const [a,,,,fav]=locals[d],bonus=s.bouquet.flowers.includes(fav)?2:1
- show(29,'ช่อดอกไม้ให้ '+a,bunchHTML(s.bouquet)+`<button class="primary pink" onclick="deliver(${d})">มอบให้ ${a} · สูงสุด +${bonus} หัวใจ</button>`+goBack(d))
+ show(29,'ช่อดอกไม้ให้ '+lovers[d].name,bunchHTML(s.bouquet)+giveButtons('flowers',`deliver(${d}`)+goBack(d))
 }
-function deliver(d){
+function deliver(d,said){
  if(!s.bouquet)return
- const bonus=s.bouquet.flowers.includes(locals[d][4])?2:1
+ if(said!==loveGive.flowers[0])return giveWrong()
  s.bouquet=null
- const gained=addLove(d,bonus);ring();meet(d);msg('ขอบคุณสำหรับดอกไม้นะ! '+(gained?'+'+gained+' ♥':'♥'))
+ const before=love().hearts[d],point=loveWarm(d)
+ save();ring();meet(d)
+ msg('ขอบคุณสำหรับดอกไม้นะ! '+(love().hearts[d]>before?'+1 ♥':point&&before<loveMax?'+1 ความสนิท':'♥'))
 }
 function lostList(){
- show(37,'ตามหาของ',locals.map(([a,b,it,n],d)=>`<button class="card row" onclick="lost(${d})">${pic('g'+d,'friend')}<div><h3>${a} · ${n}</h3><small>${trips[d][0]} ${s.returned.includes(d)?'· เคยช่วยแล้ว':'· +2 หัวใจ'}</small></div>${pic(it,'friend')}</button>`).join('')+backFun)
+ show(37,'ตามหาของ',lovers.map((p,d)=>`<button class="card row" onclick="lost(${d})">${pic(p.art,'friend')}<div><h3>${p.name} · ${p.itemName}</h3><small>${trips[d%4][0]}${s.returned.includes(d)?' · เคยช่วยแล้ว':''}</small></div>${pic(p.item,'friend')}</button>`).join('')+backFun)
 }
 function lost(d){
- const [a,,it,n]=locals[d],spots=mix([it,...mix([20,21,22,24,25,26,27,28,31,34,35,44,46,48,50,54,56,60]).slice(0,11)])
- show('g'+d,'ช่วย '+a,`<div class="center">${pic(it,'inline')} หา${n}ที่${trips[d][0]}</div>
- <div class="hiddenScene" style="background-image:url(${art['place'+d]})">${spots.map((k,i)=>`<button class="findIt" style="left:${11+25*(i%4)+Math.random()*5}%;top:${15+31*Math.floor(i/4)+Math.random()*6}%;rotate:${Math.random()*42-21}deg" onclick="${k===it?'foundItem('+d+')':"this.disabled=true;msg('ลองหาตรงอื่นดูนะ')"}" aria-label="สำรวจจุด ${i+1}">${pic(k)}</button>`).join('')}</div>
+ const {name,art:face,item:it,itemName:n}=lovers[d],spots=mix([it,...mix([20,21,22,24,25,26,27,28,31,34,35,44,46,48,50,54,56,60].filter(k=>k!==it)).slice(0,11)])
+ show(face,'ช่วย '+name,`<div class="center">${pic(it,'inline')} หา${n}ที่${trips[d%4][0]}</div>
+ <div class="hiddenScene" style="background-image:url(${art['place'+d%4]})">${spots.map((k,i)=>`<button class="findIt" style="left:${11+25*(i%4)+Math.random()*5}%;top:${15+31*Math.floor(i/4)+Math.random()*6}%;rotate:${Math.random()*42-21}deg" onclick="${k===it?'foundItem('+d+')':"this.disabled=true;msg('ลองหาตรงอื่นดูนะ')"}" aria-label="สำรวจจุด ${i+1}">${pic(k)}</button>`).join('')}</div>
  <button class="soft" onclick="$('.findIt[onclick^=foundItem]').classList.add('helpMe')">ขอคำใบ้</button>${goBack(d)}`)
 }
 function foundItem(d){
- const [a,,it,n]=locals[d]
- show(33,'หาเจอแล้ว!',`<div class="title">${pic(it,'quizArt')}<h3>${n}ของ ${a}</h3></div><button class="primary" onclick="returnLost(${d})">คืนให้ ${a}</button>`)
+ const {name,item,itemName}=lovers[d]
+ show(33,'หาเจอแล้ว!',`<div class="title">${pic(item,'quizArt')}<h3>${itemName}ของ ${name}</h3></div>`+giveButtons('found',`returnLost(${d}`))
 }
-function returnLost(d){
- let plus=0
- if(!s.returned.includes(d)){s.returned.push(d);plus=addLove(d,2)}
- prize(2,plus?25:8,'ส่งคืนเรียบร้อย',couple(d)+`<div class="center">${loveMeter(d)} ${plus?'+'+plus+' ♥':''}</div>${goBack(d)}`,'lostList()')
+// The first return to each of the four men still pays 25 coins, as before.
+function returnLost(d,said){
+ if(said!==loveGive.found[0])return giveWrong()
+ const first=d<4&&!s.returned.includes(d),before=love().hearts[d]
+ if(first)s.returned.push(d)
+ const point=loveWarm(d)
+ prize(2,first?25:8,'ส่งคืนเรียบร้อย',couple(d)+`<div class="center">${loveMeter(d)} ${love().hearts[d]>before?'+1 ♥':point&&before<loveMax?'+1 ความสนิท':''}</div>${goBack(d)}`,'lostList()')
 }
 
 
