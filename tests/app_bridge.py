@@ -5,7 +5,7 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000/trails/'
 bridge = """
 window.calls = []
 window.TownSave = {exportSave: t => calls.push(['export', t]), openSave: () => calls.push(['open'])}
-window.TownVoice = {listen: (id, online) => calls.push(['listen', id, online]), stopListening: () => calls.push(['stop'])}
+window.TownVoice = {listen: (id, online) => calls.push(['listen', id, online]), stopListening: () => calls.push(['stop']), openSettings: () => calls.push(['settings'])}
 """
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -63,5 +63,14 @@ with sync_playwright() as pw:
     assert online is True, 'consent lasts for the session'
     p(f'voiceReply({third},[])')
     expect(warning).to_contain_text('รับเสียงไม่ได้')
+    # Each reason of the app has its own advice; the code is shown; a refused permission opens the app's settings.
+    for reason, code, words in (('quiet', 7, 'ลองพูดอีกครั้ง'), ('network', 2, 'อินเทอร์เน็ต'), ('busy', 8, 'แอปอื่น'), ('none', -2, 'ไม่มีบริการรู้จำเสียง'),
+                                ('service', 9, 'แอป Google ยังไม่ได้รับสิทธิ์'), ('service', 13, 'รหัส 13'), ('denied', 0, 'สิทธิ์')):
+        mic.tap()
+        p('([id,r,c])=>voiceReply(id,[],false,r,c)', [last()[1], reason, code])
+        expect(warning).to_contain_text(words)
+        expect(warning).to_contain_text('พิมพ์ตอบแทนได้')
+    warning.get_by_role('button', name='เปิดการตั้งค่าแอป').tap()
+    assert last() == ['settings']
     assert not errors, errors
     print('OK app save, restore and voice consent bridges')

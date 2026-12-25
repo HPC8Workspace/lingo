@@ -3,8 +3,10 @@ package th.lingotown.adventure;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
@@ -21,20 +23,23 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public final class TownActivity extends Activity {
-    private static final int MIC = 99, SAVE_FILE = 41, OPEN_FILE = 42;
+    private static final int MIC = 99, SAVE_FILE = 41, OPEN_FILE = 42, SPEAK = 43;
     // One byte over the game's 250 KB limit, so the game still rejects an oversized file.
     private static final int MAX_SAVE = 250001;
     private static final String HOST = "lingotown.invalid";
     private WebView game;
     private SpeechRecognizer recognizer;
-    private int pending = -1;
-    private boolean active, allowOnline, deviceFailed;
+    private int pending = -1, attempt, problem;
+    private boolean active, allowOnline, deviceFailed, startOnResume;
+    private ArrayList<String> routes = new ArrayList<>();
+    private String goodRoute;
     private String outgoingSave;
     private AudioManager sound;
     private AudioFocusRequest focusRequest;
     private boolean focusHeld;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable timeout = () -> reply(pending, null);
+    private final Runnable timeout = () -> fail(pending, "quiet", 0);
+    private Runnable notReady = () -> {};
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -129,10 +134,11 @@ public final class TownActivity extends Activity {
     @Override protected void onResume(){
         super.onResume();active=true;game.onResume();
         game.evaluateJavascript("if(typeof appResume==='function')appResume()",null);
+        if(startOnResume){startOnResume=false;next(pending,0);}
     }
     @Override protected void onPause(){
         active=false;
-        if(recognizer!=null)reply(pending,null);
+        if(recognizer!=null)fail(pending,"quiet",0);
         abandonFocus();
         game.evaluateJavascript("if(typeof appPause==='function')appPause()",null);
         game.onPause();super.onPause();
@@ -180,93 +186,152 @@ public final class TownActivity extends Activity {
         }
     }
 
-    // Voice: the offline recognizer first. The device's standard recognizer may send audio online,
-    // so it is used only after the player agreed in the game (online=true).
-    private void stop(){
-        pending=-1;handler.removeCallbacks(timeout);
-        if(recognizer!=null){SpeechRecognizer sr=recognizer;recognizer=null;sr.cancel();sr.destroy();}
+    // Voice: the offline recognizer first. Every other route may send audio online, so those are used only after the
+    // player agreed in the game (online=true). Phones differ: the default service can be missing, broken or without
+    // English, so the routes are tried in turn: offline, Google's services, the phone's default, Google's own window.
+    private static final String DEVICE="device",DEFAULT="default",WINDOW="window";
+    private static final int NOT_READY=-1, NO_SERVICE=-2;
+    private static final String[] GOOGLE={"com.google.android.googlequicksearchbox","com.google.android.tts"};
+    private void close(){
+        attempt++;
+        handler.removeCallbacks(timeout);handler.removeCallbacks(notReady);
+        if(recognizer!=null){
+            SpeechRecognizer sr=recognizer;recognizer=null;
+            try{sr.cancel();sr.destroy();}catch(RuntimeException ex){/* the service is already gone */}
+        }
         abandonFocus();
     }
+    private void stop(){pending=-1;startOnResume=false;close();}
+    private void answer(int id,String rest){
+        if(id<0 || pending!=id)return;
+        stop();
+        game.evaluateJavascript("voiceReply("+id+","+rest+")",null);
+    }
     private void reply(int id,ArrayList<String> phrases){
-        if(id<0 || pending!=id)return;
-        stop();
-        String words=phrases==null?"[]":new JSONArray(phrases).toString();
-        game.evaluateJavascript("voiceReply("+id+","+words+")",null);
+        if(phrases==null || phrases.isEmpty())fail(id,"quiet",0);
+        else answer(id,new JSONArray(phrases).toString());
     }
-    private void askOnline(int id){
-        if(id<0 || pending!=id)return;
-        stop();
-        game.evaluateJavascript("voiceReply("+id+",[],true)",null);
-    }
+    // reason: quiet, denied, network, busy, none, service. The code is shown in the game so a report can name it.
+    private void fail(int id,String reason,int code){answer(id,"[],false,'"+reason+"',"+code);}
+    private void askOnline(int id){answer(id,"[],true");}
     private boolean onDevice(){
         return !deviceFailed && Build.VERSION.SDK_INT>=31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+    }
+    private static Intent speech(boolean offline){
+        Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"en-US")
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,4);
+        // Only for the offline recognizer: elsewhere it makes a phone without the English pack refuse at once.
+        if(offline)i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+        return i;
+    }
+    private ArrayList<String> findRoutes(){
+        ArrayList<String> found=new ArrayList<>();
+        List<ResolveInfo> services=getPackageManager().queryIntentServices(new Intent(RecognitionService.SERVICE_INTERFACE),0);
+        for(String name:GOOGLE)for(ResolveInfo r:services)
+            if(r.serviceInfo!=null && name.equals(r.serviceInfo.packageName))
+                found.add(new ComponentName(name,r.serviceInfo.name).flattenToString());
+        if(SpeechRecognizer.isRecognitionAvailable(this))found.add(DEFAULT);
+        if(speech(false).resolveActivity(getPackageManager())!=null)found.add(WINDOW);
+        if(goodRoute!=null && found.remove(goodRoute))found.add(0,goodRoute);
+        if(onDevice())found.add(0,DEVICE);
+        return found;
     }
     public final class VoiceControl {
         @JavascriptInterface public void listen(int id,boolean online){
             runOnUiThread(()->{
-                stop();pending=id;allowOnline=online;
-                boolean device=onDevice(),standard=SpeechRecognizer.isRecognitionAvailable(TownActivity.this);
-                if(!active || !(device || standard)){reply(id,null);return;}
-                if(!device && !online){askOnline(id);return;}
+                stop();pending=id;allowOnline=online;problem=0;
+                routes=findRoutes();
+                if(!active){fail(id,"busy",0);return;}
+                if(routes.isEmpty()){fail(id,"none",NO_SERVICE);return;}
+                if(!allowOnline && !DEVICE.equals(routes.get(0))){askOnline(id);return;}
                 if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)
                     requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC);
-                else startVoice(id);
+                else next(id,0);
             });
         }
         @JavascriptInterface public void stopListening(){runOnUiThread(TownActivity.this::stop);}
+        // After a refusal Android may not ask again; the player can allow the microphone on the app's settings page.
+        @JavascriptInterface public void openSettings(){
+            runOnUiThread(()->{
+                try{startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.fromParts("package",getPackageName(),null)));}
+                catch(ActivityNotFoundException ex){/* nothing to open */}
+            });
+        }
     }
     @Override public void onRequestPermissionsResult(int code,String[] requested,int[] result){
         super.onRequestPermissionsResult(code,requested,result);
         if(code!=MIC || pending<0)return;
-        if(result.length>0 && result[0]==PackageManager.PERMISSION_GRANTED)
-            handler.post(()->{if(pending>=0)startVoice(pending);});
-        else reply(pending,null);
+        if(result.length>0 && result[0]==PackageManager.PERMISSION_GRANTED){
+            // The answer can arrive before the activity is back in front, and listening needs it in front.
+            if(active)next(pending,0);else startOnResume=true;
+        }else fail(pending,"denied",0);
     }
-    private void startVoice(int id){begin(id,onDevice());}
-    private static boolean unsupported(int code){
-        return code==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || code==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
-            || code==SpeechRecognizer.ERROR_SERVER_DISCONNECTED || code==SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT;
-    }
-    // The offline recognizer cannot take English on this device: skip it for the rest of the session.
-    private void fallback(int id){
+    private void next(int id,int code){
         if(id<0 || pending!=id)return;
-        deviceFailed=true;
-        stop();pending=id;
-        if(SpeechRecognizer.isRecognitionAvailable(this))begin(id,false);
-        else reply(id,null);
+        close();
+        if(code!=0)problem=code;
+        if(routes.isEmpty()){fail(id,reason(problem),problem);return;}
+        String route=routes.remove(0);
+        if(!DEVICE.equals(route) && !allowOnline){askOnline(id);return;}
+        if(WINDOW.equals(route)){
+            if(!launch(speech(false),SPEAK))next(id,NO_SERVICE);
+            return;
+        }
+        begin(id,route);
     }
-    private void begin(final int id,final boolean device){
-        if(!active){reply(id,null);return;}
-        if(!device && !allowOnline){askOnline(id);return;}
+    private static String reason(int code){
+        switch(code){
+            case SpeechRecognizer.ERROR_NETWORK: case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: return "network";
+            case SpeechRecognizer.ERROR_AUDIO: case SpeechRecognizer.ERROR_RECOGNIZER_BUSY: return "busy";
+            case SpeechRecognizer.ERROR_NO_MATCH: case SpeechRecognizer.ERROR_SPEECH_TIMEOUT: return "quiet";
+            default: return "service";
+        }
+    }
+    private void failed(int id,String route,int code){
+        if(id<0 || pending!=id)return;
+        String why=reason(code);
+        // The service works, it only heard nothing it knows.
+        if("quiet".equals(why)){fail(id,why,code);return;}
+        // No internet: Google's window would need it as well.
+        if("network".equals(why))routes.remove(WINDOW);
+        if(DEVICE.equals(route)){
+            if("busy".equals(why)){fail(id,why,code);return;}
+            deviceFailed=true;          // skipped until the app is opened again
+        }
+        next(id,code);
+    }
+    private void begin(final int id,final String route){
+        if(!active){fail(id,"busy",0);return;}
+        final boolean device=DEVICE.equals(route);
+        final int mine=attempt;
         try{
-            recognizer=device && Build.VERSION.SDK_INT>=31
-                ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
-                : SpeechRecognizer.createSpeechRecognizer(this);
+            recognizer=device && Build.VERSION.SDK_INT>=31 ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+                : DEFAULT.equals(route) ? SpeechRecognizer.createSpeechRecognizer(this)
+                : SpeechRecognizer.createSpeechRecognizer(this,ComponentName.unflattenFromString(route));
             recognizer.setRecognitionListener(new RecognitionListener(){
-                public void onResults(Bundle data){reply(id,data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION));}
-                public void onError(int code){
-                    if(device && unsupported(code))handler.post(()->fallback(id));
-                    else reply(id,null);
+                public void onResults(Bundle data){
+                    if(mine!=attempt)return;
+                    if(!device)goodRoute=route;
+                    reply(id,data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION));
                 }
-                public void onReadyForSpeech(Bundle hints){}
-                public void onBeginningOfSpeech(){}
+                public void onError(int code){handler.post(()->{if(mine==attempt)failed(id,route,code);});}
+                public void onReadyForSpeech(Bundle hints){if(mine==attempt)handler.removeCallbacks(notReady);}
+                public void onBeginningOfSpeech(){if(mine==attempt)handler.removeCallbacks(notReady);}
                 public void onRmsChanged(float v){}
                 public void onBufferReceived(byte[] b){}
                 public void onEndOfSpeech(){}
                 public void onPartialResults(Bundle b){}
                 public void onEvent(int type,Bundle b){}
             });
-            Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"en-US")
-                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true)
-                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,4);
             takeFocus();
-            handler.postDelayed(timeout,18000);recognizer.startListening(i);
-        }catch(RuntimeException ex){
-            if(device)fallback(id);
-            else reply(id,null);
-        }
+            // Some services never answer at all. Without a sign of life in 5 seconds the next route is tried.
+            notReady=()->{if(mine==attempt)failed(id,route,NOT_READY);};
+            handler.postDelayed(notReady,5000);
+            handler.postDelayed(timeout,18000);
+            recognizer.startListening(speech(device));
+        }catch(RuntimeException ex){failed(id,route,NOT_READY);}
     }
 
     // Saves: WebView has no downloads or file inputs, so the game hands its save text to the
@@ -294,7 +359,13 @@ public final class TownActivity extends Activity {
     @Override protected void onActivityResult(int code,int result,Intent data){
         super.onActivityResult(code,result,data);
         Uri uri=result==RESULT_OK && data!=null?data.getData():null;
-        if(code==SAVE_FILE){
+        if(code==SPEAK){
+            int id=pending;
+            ArrayList<String> said=result==RESULT_OK && data!=null?data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS):null;
+            if(said!=null && !said.isEmpty())goodRoute=WINDOW;
+            // Posted so the game hears back after the activity has resumed.
+            handler.post(()->reply(id,said));
+        }else if(code==SAVE_FILE){
             String text=outgoingSave;outgoingSave=null;
             if(uri==null)saveDone(result==RESULT_OK?"error":"cancel");
             else saveDone(text!=null && write(uri,text)?"saved":"error");

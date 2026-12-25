@@ -86,9 +86,10 @@ function recognizer(){
 }
 let requestId=0
 // online=true: no offline recognizer, the app needs consent for the device's online one.
-function voiceReply(id,list,online){
+// reason and code say why nothing was heard, see micProblem().
+function voiceReply(id,list,online,reason,code){
  if(!rec||rec.n!==id)return
  if(online&&!micSeen){rec.onconsent?.();return}
- if(!list.length){rec.onerror?.();return}
+ if(!list.length){rec.onerror?.({error:reason,code});return}
  rec.onresult?.({results:[list.map(transcript=>({transcript}))]})
 }

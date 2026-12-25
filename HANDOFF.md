@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.21.0
+# ส่งต่อ Magic Lingo Town • V0.21.1
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -46,7 +46,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 596 ไฟล์, mp3 มีเสียง 529 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 25 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 26 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -146,7 +146,7 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 ## สถานะและงานต่อ
 
 - V0.20.0 (versionCode 18): PR #7–#11 (PR A–E) merge เข้า main แล้วเมื่อ 23 ธ.ค. 2569 ข้อความ "ยังไม่ merge" ในหัวข้อ PR B ด้านล่างเป็นบันทึก ณ ตอนทำ PR นั้น ยังเหลือการเล่นจริง 5 วันในเกมเพื่อปรับสมดุล (ดูหัวข้อ PR E)
-- V0.21 ร้านของผู้เล่นเอง (docs/v0.21-plan.md): PR A, B อยู่ใน main แล้ว PR C (#17), D (#18), E เสร็จและรอเจ้าของสั่ง merge ตามลำดับ C, D, E งานถัดไปคือเขียน docs/v0.22-plan.md แล้วถามเจ้าของครั้งเดียวก่อนเขียนโค้ด
+- V0.21 ร้านของผู้เล่นเอง (docs/v0.21-plan.md): PR A, B อยู่ใน main แล้ว PR C (#17), D (#18), E เสร็จและรอเจ้าของสั่ง merge ตามลำดับ C, D, E แล้วตามด้วยแก้ไมค์ (กิ่ง fix/mic) งานถัดไปคือเขียน docs/v0.22-plan.md แล้วถามเจ้าของครั้งเดียวก่อนเขียนโค้ด
 - มีเดินสำรวจ 2D บ้านสามขนาด บทเรียนอ่าน ฟัง พูด พิมพ์ มินิเกม แต่งตัว ทำผม ภารกิจรายวัน มิตรภาพ สัตว์คู่ใจ งานร้านค้า เงินออม แต่งบ้าน และเทศกาลสี่ฤดู แก้เครื่องหมายตกใจค้างและขอบผมม่วงในรุ่นก่อนแล้ว
 - เซฟ localStorage คีย์ lingo-town-homes-v1 แยกตาม origin และแอป รักษาคีย์เดิมและรองรับเซฟเก่าเมื่อเพิ่มฟิลด์ ไม่มีระบบซิงก์บัญชี
 - ตรวจแล้วว่า HTML ที่ประกอบและไฟล์ใน APK ตรงกับเว็บ V0.17 ทุกไบต์ tests/seasons.py ผ่านทั้งสี่ฤดู เสียง คำแปล รางวัลครั้งเดียว เฟอร์นิเจอร์ และกู้เซฟ
@@ -310,3 +310,13 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 
   ขั้น 2 (500) ใช้ราว 2 วันจริง ขั้น 3 (900) ราว 3 วันจริง การขยายร้านไม่เพิ่มเพดานเหรียญ จึงคงตัวเลขตามแผน แถว Lv9 และ Lv13 ใช้พืชราคาสูง ลูกค้าราวหนึ่งในสามจึงเป็นรอบฝึก
 - ยังไม่ได้ตรวจบนมือถือจริง: ฟังเสียงใหม่ และติดตั้งทับรุ่นเดิม
+
+## แก้ไมค์ (0.21.1, versionCode 26)
+
+กิ่ง `fix/mic` ต่อจาก `v0.21-e` เจ้าของแจ้งบนมือถือจริงว่าไมค์ขึ้น "รับเสียงไม่ได้" รุ่นก่อนไม่แสดงรหัส จึงยังไม่รู้ว่าเครื่องนั้นติดข้อไหน
+
+- เดิมส่ง `EXTRA_PREFER_OFFLINE` แม้ยินยอมออนไลน์แล้ว เครื่องที่ไม่มีชุดภาษาอังกฤษออฟไลน์จึงปฏิเสธได้ ตอนนี้ส่งเฉพาะเส้นทางออฟไลน์
+- `findRoutes()` ลองตามลำดับ: ออฟไลน์ > บริการของ Google > ค่าเริ่มต้นของเครื่อง > หน้าต่างพูดของ Google (`SPEAK`) จำเส้นทางที่ใช้ได้ไว้จนปิดแอป ทุกเส้นทางนอกจากออฟไลน์ต้องยินยอมก่อน
+- บริการที่เงียบเกิน 5 วินาทีข้ามไปเส้นทางถัดไป และถ้าได้สิทธิ์ไมค์ก่อนแอปกลับมาอยู่ด้านหน้า จะเริ่มฟังใน `onResume`
+- `voiceReply(id,list,online,reason,code)` ฝั่งเกมแสดงคำแนะนำตามเหตุผลและรหัสใน `micProblem()` รหัส 1–15 เป็นของ `SpeechRecognizer`, -1 บริการไม่ตอบ, -2 ไม่มีบริการ
+- ทดสอบฝั่งเกมด้วยตัวจำลองใน tests/app_bridge.py ส่วน Java คอมไพล์ใน workflow แล้วแต่ยังไม่ได้ลองบนเครื่องจริง
