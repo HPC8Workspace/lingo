@@ -19,10 +19,10 @@ assert not twice, twice
 
 # Runtime: sha256 of the function source taken from the V0.17.1 build, where the later
 # definitions in 40-social-games.js were the ones in effect.
-# meet was rewritten on purpose in V0.22 PR A (eight friends, hearts in s.love, partner path only for sweet talk),
+# meet was rewritten on purpose in V0.22 PR A and again in PR B for the chapter button (eight friends, hearts in s.love, partner path only for sweet talk),
 # so its digest is the one of that version; stride is still the original.
 expected = {
-    'meet': ('9a260a7dc820b7445fda66bae2cba626a9131c6c66ba8ec0bda252c9c11267ff', 1),
+    'meet': ('91d6e506803afbb248460901f7893c55797e85cdb3c52fa414bb69b1b4dcfd94', 1),
     'stride': ('bcc5b0e6562dd3ee812e1c0732085a0d68c5bc4fa0f3ae1132eddb864f843926', 2),
 }
 with sync_playwright() as pw:

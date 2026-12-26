@@ -259,6 +259,6 @@ with sync_playwright() as pw:
 
     # ---- 9. Version text.
     p('safetyInfo()')
-    assert '0.22.0-a' in dialog_text(page) and '0.19.0' not in dialog_text(page)
+    assert '0.22.0-b' in dialog_text(page) and '0.19.0' not in dialog_text(page)
     assert not errors, errors
 print('levels ok')

@@ -61,6 +61,8 @@ with sync_playwright() as pw:
     said = text(page)
     assert 'เดต' not in said and 'หวาน' not in said and '✓' not in said and 'คนพิเศษ' not in said, said
     p('flirt(0,3)')
+    p('s.love.chap[0]=1')                              # the path opens after chapter 1
+
     assert page.locator('#heading').inner_text().startswith('Kai ·')
     p('lovePath(0,2)')
     assert 'อายุ 18 ปีขึ้นไป' in text(page)
@@ -178,11 +180,19 @@ with sync_playwright() as pw:
     for size in ((360, 640), (915, 412)):
         page = open_page({**OLD, 'mode': 1}, size)
         p = page.evaluate
-        for show in ('social()', 'meet(0)', 'loveTalk(7)', 'lovePick(1)', 'love().hearts[4]=1;lovePath(4,2)'):
+        for show in ('social()', 'meet(0)', 'loveTalk(7)', 'lovePick(1)', 'love().chap[4]=1;lovePath(4,2)'):
             p(show)
             assert p('panel.scrollWidth<=panel.clientWidth+1'), (size, show)
             assert p('nativeBack()') and not p('panel.open')
         page.close()
+    # ---- 8. On the map: the host gives the mission until it is stamped, then a tap opens the friend page.
+    page = open_page({**OLD, 'mode': 1})
+    p = page.evaluate
+    p('s.stamps=[];journey(0);s.book=[...new Set([...s.book,6,7,8])];region.dailyIndex=-1;talkLocal()')
+    assert 'ภารกิจ' in p('panel.querySelector("h2,header").textContent')
+    p('closePanel();s.stamps.push(mark(0));refreshRegion();region.dailyIndex=-1;talkLocal()')
+    assert p('panel.textContent.includes("คุยวันนี้")&&panel.textContent.includes("ทำภารกิจอีกครั้ง")')
+    page.close()
     assert not errors, errors
     browser.close()
 print('love ok')

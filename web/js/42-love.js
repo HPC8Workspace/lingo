@@ -27,15 +27,16 @@ const loveFree=d=>quotaLeft('heart'+d)>0
 const loveWarmBar=d=>love().hearts[d]>=loveMax?'<small class="title">หัวใจเต็มแล้ว</small>':
  `<div class="warmBar"><small>ความสนิท ${love().warm[d]}/${warmPerHeart} · ครบแล้วได้ 1 หัวใจ</small><div class="progress"><i style="--p:${love().warm[d]*100/warmPerHeart}%"></i></div></div>`
 
-// ---- Friend or partner. Offered from one heart (V0.22 PR B moves it behind chapter 1).
+// ---- Friend or partner. Offered after chapter 1 (a path chosen in 0.22.0-a stays).
 function lovePaths(d){
  const l=love()
- if(!l.hearts[d])return '<small class="title">ครบ 1 หัวใจแล้วเลือกได้ว่าจะเป็นเพื่อนหรือคนรัก</small>'
+ if(!loveCanChoose(d))return '<small class="title">ดูตอน 1 จบแล้วเลือกได้ว่าจะเป็นเพื่อนหรือคนรัก</small>'
  return `<div class="duos">${[[1,'เส้นทางเพื่อน'],[2,'เส้นทางคนรัก']].map(([v,t])=>`<button class="${l.path[d]===v?'primary':'soft'}" aria-pressed="${l.path[d]===v}" onclick="lovePath(${d},${v})">${t}${l.path[d]===v?' ✓':''}</button>`).join('')}</div>`
 }
+const loveCanChoose=d=>!!(love().chap[d]||love().path[d])
 function lovePath(d,v){
  const l=love()
- if(!l.hearts[d])return
+ if(!loveCanChoose(d))return
  if(v===2&&!l.adult)return show(29,'ก่อนเข้าเส้นทางคนรัก',`<p class="title">เส้นทางคนรักมีสำหรับผู้เล่นอายุ 18 ปีขึ้นไป</p>
  <small class="title">เล่นแบบเพื่อนได้ครบทุกตอน และได้ฝึกอังกฤษเท่ากัน</small>
  <button class="primary pink" onclick="loveAdult(${d})">ฉันอายุ 18 ปีขึ้นไป</button><button class="soft" onclick="lovePath(${d},1)">เล่นแบบเพื่อน</button>`)
@@ -56,9 +57,9 @@ const loveCard=d=>{const p=lovers[d];return `<button class="card" onclick="meet(
 let loveTask=null
 const loveNorm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const loveMatch=(key,t)=>new RegExp('\\b(?:'+key+')(?:\\b|$)').test(loveNorm(t))
-function loveTurn([q,th,right,rightTh,odd,key],done){
+function loveTurn([q,th,right,rightTh,odd,key],done,code){
  run={errors:0,miss:0,spoken:''}
- return {q,th,right,rightTh,key,done,level:rank(),miss:0,picked:[],
+ return {q,th,right,rightTh,key,done,code,level:rank(),miss:0,picked:[],
   choices:mix([[right,rightTh],[odd,loveOdd[odd]]]),words:mix(right.split(' '))}
 }
 function loveChoices(){
@@ -96,6 +97,7 @@ function loveReply(text,how){
  const ok=how==='choice'||how==='order'?loveNorm(text)===loveNorm(t.right):loveMatch(t.key,text)
  if(!ok){
   t.miss++
+  if(t.code)loveMissed(t.code)
   const [say,th]=loveSorry[(t.miss-1)%loveSorry.length]
   $('#warning').textContent=say+' · '+th
   if(t.miss>=2&&$('.loveMore')){$('.loveMore').hidden=false;$('.loveMore').open=true}
@@ -106,21 +108,32 @@ function loveReply(text,how){
  t.done(text)
 }
 
+function loveMissed(code){
+ const list=love().review
+ if(list.includes(code))return
+ list.push(code)
+ if(list.length>12)list.shift()
+ save()
+}
+
 // ---- Today's talk. Everybody asks all 24 questions, their own three first, in a fixed order: no repeat before the 25th.
 function loveQuestion(d){
  const k=love().talks[d]%24,who=(d+Math.floor(k/3))%8
  return lovers[who]['D'+(k%3+1)]
 }
 const loveVoice=d=>lovers[d].man?'joe:':''
+// A man's own line may be saved under the bare sentence (a "joe" row), a shared one under "joe:" + sentence.
+const loveHas=(d,t)=>!!(voice[loveVoice(d)+t]||voice[t])
 function loveShow(d,title,html){
  show(lovers[d].art,title,couple(d)+html)
  speakAs=loveVoice(d)
 }
 function loveTalk(d){
  const p=lovers[d],row=loveQuestion(d)
- loveTask=loveTurn(row,()=>loveTalkDone(d,row))
+ const k=love().talks[d]%24
+ loveTask=loveTurn(row,()=>loveTalkDone(d,row),(d+Math.floor(k/3))%8+':D'+(k%3+1))
  loveShow(d,'คุยกับ '+p.name,`${loveFree(d)?'':`<small class="title">วันนี้รับแต้มของ ${p.name} แล้ว คุยฝึกได้ตามสบาย</small>`}
- ${bubble(row[0],row[1],!!voice[loveVoice(d)+row[0]])}${loveAnswer()}${warning}${goBack(d,'ไว้คราวหน้า')}`)
+ ${bubble(row[0],row[1],loveHas(d,row[0]))}${loveAnswer()}${warning}${goBack(d,'ไว้คราวหน้า')}`)
  if(s.auto)play()
 }
 function loveTalkDone(d,row){
@@ -129,7 +142,7 @@ function loveTalkDone(d,row){
  const gain=grantXp('love',5,3)
  save();ring()
  const [bye,th]=loveBye[(l.talks[d]+d)%loveBye.length]
- loveShow(d,lovers[d].name,`${bubble(bye,th,!!voice[loveVoice(d)+bye])}
+ loveShow(d,lovers[d].name,`${bubble(bye,th,loveHas(d,bye))}
  <div class="center">${loveMeter(d)} ${l.hearts[d]>before?'<span class="chip">+1 หัวใจ</span>':point&&before<loveMax?'<span class="chip">+1 ความสนิท</span>':''}${xpChip(gain)}</div>${loveWarmBar(d)}
  ${point?'':'<small class="title">รอบฝึก วันนี้รับแต้มแล้ว</small>'}<button class="soft" onclick="loveTalk(${d})">คุยต่อ</button>${goBack(d,'กลับ')}`)
  if(s.auto)play()

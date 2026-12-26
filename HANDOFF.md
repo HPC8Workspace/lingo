@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.22.0-a
+# ส่งต่อ Magic Lingo Town • V0.22.0-b
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -23,6 +23,7 @@
 | 40-social-games.js | มิตรภาพ ของหาย วิ่งแข่ง เก็บของ จัดดอกไม้ ระบายสี | social, race, coloring |
 | 41-love-lines.js | V0.22: ข้อมูล 8 คนและบท ไม่มีตรรกะ (ตรงกับ docs/v0.22-lines.md) | lovers, loveBye, loveOdd |
 | 42-love.js | หัวใจ เส้นทาง ยืนยันอายุ คุยวันนี้ ตัวตอบ 3 ขั้น ประโยคตอนมอบของ (หน้ารายชื่อ/หน้าตัวละครอยู่ social, meet ใน 40) | love, loveWarm, loveTurn, loveTalk |
+| 43-love-scene.js | ฉากการ์ตูน สมุดภาพ ทบทวนประโยคกับเพื่อน | loveStart, loveStep, loveFinish, loveAlbum, loveReview |
 | 45-travel-pets-mail.js | สมุดเดินทาง ดูแลสัตว์ จดหมาย ความเป็นส่วนตัวของเสียง | passport, mailbox, voiceReply |
 | 50-daily.js | วันและช่วงเวลา โทรศัพท์ ภารกิจรายวัน ร้านของขวัญ | dailyAdvance, townPhone |
 | 52-sleep.js | นอน: `overlayScene()`, `sleepNight()`, `goSleep()`, แผ่นยืนยันที่เตียง/โซฟา, การ์ดเช้า, คำใบ้กลางคืน | overlayScene, sleepNight, goSleep, sleepAsk |
@@ -42,6 +43,8 @@
 | 78-start.js | หน้าเริ่มเกมของเซฟใหม่: ชื่อ เพศ ทรงผม สีผม หมวก | startScreen, startGo |
 | 79-audio.js | เพลงพื้นหลังที่สร้างด้วย Web Audio, ลดเสียงตอนมีเสียงบทเรียน, หยุดเมื่อพับแอป, เสียงบทเรียนผ่าน Web Audio ในแอป | musicTick, appPause, clipPlay |
 | 80-boot.js | nativeBack, เริ่มเกม, ลิงก์ ?play=, safetyInfo | map(), safetyInfo |
+
+ตั้งแต่ PR B: บนฉากนอกบ้าน แตะตัวละครจะได้ภารกิจจนกว่าจะได้ตราของช่วงนั้น (กลางวัน/กลางคืน) หลังจากนั้นเปิดหน้าเพื่อน (`meet`) ซึ่งมีปุ่ม "ทำภารกิจอีกครั้ง" (talkLocal ใน 25-field.js) ภารกิจเพื่อนรายวันยังมาก่อน
 
 V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละครชาย เพลง และเลขรุ่น (ดูหัวข้อ "V0.19.0" ท้ายไฟล์) V0.18.0 ลบฟังก์ชัน meet (15-town-map) และ stride (20-home) ตัวแรกที่เคยถูกตัวใน 40-social-games.js ทับออกแล้ว เหลือเฉพาะตัวที่เกมรันจริงมาตลอด tests/dedupe.py ตรวจว่าไม่มีชื่อระดับบนซ้ำ และฟังก์ชันสองตัวนี้ตรงกับรุ่น 0.17.1 ทุกตัวอักษร ไฟล์ใหม่ให้ตั้งเลขแทรกกลางเหมือน 77-levels.js
 
@@ -89,6 +92,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/stallart.py
     python3 tests/townmap.py
     python3 tests/love.py
+    python3 tests/lovescene.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -337,3 +341,17 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 - meet() เขียนใหม่โดยตั้งใจ จึงเปลี่ยนแฮชใน tests/dedupe.py
 - ประโยคใหม่ 38 แถวใน docs/audio-todo.md สถานะ "ในโค้ด" (สร้างเสียงใน PR E)
 - ยังไม่ได้ตรวจบนมือถือจริง
+
+## V0.22 PR B: ตัวเล่นฉากและตอน 1 (0.22.0-b, versionCode 28)
+
+กิ่ง `v0.22-b` ต่อจาก `v0.22-a`
+
+- `43-love-scene.js`: เต็มหน้าต่าง (`dialog.loveFull`) จอนอนแบ่งภาพซ้าย บทขวา; ไม่เซฟกลางตอน
+- จบตอนครั้งแรก: `chap[d]`, โควตา `chap0-7`, XP 30 (`love:<คน>-<ตอน>`); ดูซ้ำไม่ให้รางวัล
+- เลือกเส้นทางหลังจบตอน 1 (คนที่เลือกไว้แล้วใน 0.22.0-a ยังเปลี่ยนได้)
+- ตอบผิด (คุยหรือฉาก) เก็บใน `s.love.review` เป็น `คน:รหัสบท` ทบทวนจากสมุดศัพท์
+- PR C: เพิ่มตอน 2 และ 3 ใน `loveChapterHearts`/`loveChapterNames` และปุ่มในสมุดภาพ (ตอนนี้แสดงแค่ตอน 1)
+- ประโยคใหม่ 40 แถวใน docs/audio-todo.md
+- ยังไม่ได้ตรวจบนมือถือจริง
+
+เจ้าของสั่ง 26 ธ.ค. 2569: ให้ Mina, Hana, Ruby, Iris ยืนบนแผนที่ตอนขยายแผนที่ คนละตำแหน่งกับ Kai, Finn, Theo, Noah (ไม่ยืนคู่กัน) ตอนนี้ยังเข้าผ่านปุ่ม "เพื่อน"
