@@ -270,3 +270,115 @@
 | Beautiful, isn't it? That light is very old. | ljspeech | ตอน 1 · Iris | ในโค้ด |
 | Yes, it is big and bright. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
 | Like this? Now I can see it. | ljspeech + joe | ตอบในตอน 1 | ในโค้ด |
+
+## V0.22 ตอน 2 ตอน 3 และแยกทาง (PR C)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| I got lost at sea once. The lighthouse brought me home. | joe | ตอน 2 · Kai | ในโค้ด |
+| A little. What do you do when you feel scared? | joe | ตอน 2 · Kai | ในโค้ด |
+| That helps me too. Thank you for listening. | joe | ตอน 2 · Kai | ในโค้ด |
+| Were you scared? | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I call a friend and take a deep breath. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I planned this evening just for us. Do you like the lights? | joe | ตอน 3 คนรัก · Kai | ในโค้ด |
+| I feel at home when I am with you. Will you be my partner? | joe | ตอน 3 คนรัก · Kai | ในโค้ด |
+| Then let's watch the sunset together, hand in hand. | joe | ตอน 3 คนรัก · Kai | ในโค้ด |
+| Yes, they are beautiful. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes, I'd be happy to. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You are my best friend in this town. Shall we sail again soon? | joe | ตอน 3 เพื่อน · Kai | ในโค้ด |
+| Great! There is always a seat for you on my boat. | joe | ตอน 3 เพื่อน · Kai | ในโค้ด |
+| Yes, let's sail next week. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| The rain broke my fence last night. I have so much work to do. | joe | ตอน 2 · Finn | ในโค้ด |
+| Thank you. Could you hold this board for me? | joe | ตอน 2 · Finn | ในโค้ด |
+| Everything is easier when we work together. | joe | ตอน 2 · Finn | ในโค้ด |
+| Let me help you fix it. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| No problem. I've got it. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I set a table under the big tree. Are you hungry? | joe | ตอน 3 คนรัก · Finn | ในโค้ด |
+| I want to share every season with you. Will you go out with me? | joe | ตอน 3 คนรัก · Finn | ในโค้ด |
+| You just made me the happiest farmer in the world. | joe | ตอน 3 คนรัก · Finn | ในโค้ด |
+| Yes, everything looks delicious. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes, I'd like that very much. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You are a true friend. Will you come to the harvest dinner? | joe | ตอน 3 เพื่อน · Finn | ในโค้ด |
+| Just bring your smile. I will cook! | joe | ตอน 3 เพื่อน · Finn | ในโค้ด |
+| Of course. What can I bring? | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| My grandfather gave me this compass. It is very old. | joe | ตอน 2 · Theo | ในโค้ด |
+| It is. Do you keep anything from your family? | joe | ตอน 2 · Theo | ในโค้ด |
+| Small things can hold big memories. | joe | ตอน 2 · Theo | ในโค้ด |
+| It must be special to you. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| Yes, I keep old photos. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| We made it to the top. Are you cold? | joe | ตอน 3 คนรัก · Theo | ในโค้ด |
+| Every path feels right with you. Will you be my partner? | joe | ตอน 3 คนรัก · Theo | ในโค้ด |
+| Then take my hand. The stars are waiting for us. | joe | ตอน 3 คนรัก · Theo | ในโค้ด |
+| A little. Can I use your scarf? | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes. I want to walk with you. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You are the best hiking friend I have. Where shall we go next? | joe | ตอน 3 เพื่อน · Theo | ในโค้ด |
+| Perfect. I'll pack the tea and the map. | joe | ตอน 3 เพื่อน · Theo | ในโค้ด |
+| Let's go to the river. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| I write down everything I find, but I never show anyone. | joe | ตอน 2 · Noah | ในโค้ด |
+| You may. Please tell me what you think. | joe | ตอน 2 · Noah | ในโค้ด |
+| That is kind. I feel braver now. | joe | ตอน 2 · Noah | ในโค้ด |
+| May I read your notebook? | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I think your drawings are wonderful. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I found this crystal on the day we met. It is for you. | joe | ตอน 3 คนรัก · Noah | ในโค้ด |
+| I am shy, so I practised this. Will you be my partner? | joe | ตอน 3 คนรัก · Noah | ในโค้ด |
+| My heart is shining brighter than this cave. | joe | ตอน 3 คนรัก · Noah | ในโค้ด |
+| Thank you. I'll keep it forever. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes, I will. You said it well. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| I trust you more than anyone. Will you help me with my book? | joe | ตอน 3 เพื่อน · Noah | ในโค้ด |
+| Wonderful. Your name will be on the first page. | joe | ตอน 3 เพื่อน · Noah | ในโค้ด |
+| Yes, let's write it together. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| There is plastic on the beach again. It makes me sad. | ljspeech | ตอน 2 · Mina | ในโค้ด |
+| Thank you. Many people just walk away. | ljspeech | ตอน 2 · Mina | ในโค้ด |
+| Then the sea has two friends today. | ljspeech | ตอน 2 · Mina | ในโค้ด |
+| Let's clean it up together. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I care about the sea too. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| Look at the water! It glows at night. Isn't it amazing? | ljspeech | ตอน 3 คนรัก · Mina | ในโค้ด |
+| I study the sea, but I think about you. Will you be my partner? | ljspeech | ตอน 3 คนรัก · Mina | ในโค้ด |
+| This is my favorite discovery of all. | ljspeech | ตอน 3 คนรัก · Mina | ในโค้ด |
+| Yes, it looks like stars. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes. I think about you too. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You are a wonderful friend. Will you visit my lab? | ljspeech | ตอน 3 เพื่อน · Mina | ในโค้ด |
+| I'm studying sea turtles. You can help me name one! | ljspeech | ตอน 3 เพื่อน · Mina | ในโค้ด |
+| Sure. What are you working on? | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| My cake fell on the floor, and the guests are coming! | ljspeech | ตอน 2 · Hana | ในโค้ด |
+| You are right. Can you mix the flour and eggs? | ljspeech | ตอน 2 · Hana | ในโค้ด |
+| This cake tastes better than the first one! | ljspeech | ตอน 2 · Hana | ในโค้ด |
+| Don't worry. We can bake another one. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| Yes. How many eggs do we need? | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I grew these flowers for you. Do you know what they mean? | ljspeech | ตอน 3 คนรัก · Hana | ในโค้ด |
+| They mean "stay with me." Will you be my partner? | ljspeech | ตอน 3 คนรัก · Hana | ในโค้ด |
+| My heart is buzzing like a hundred bees! | ljspeech | ตอน 3 คนรัก · Hana | ในโค้ด |
+| No. Please tell me. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes, I'll stay with you. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You always make me smile. Shall we open a tea party for friends? | ljspeech | ตอน 3 เพื่อน · Hana | ในโค้ด |
+| And I'll bring the honey. It will be so much fun! | ljspeech | ตอน 3 เพื่อน · Hana | ในโค้ด |
+| Great idea. I'll make the cards. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| People say this hill is too dangerous for me. What do you think? | ljspeech | ตอน 2 · Ruby | ในโค้ด |
+| Thank you. Will you check the rope with me? | ljspeech | ตอน 2 · Ruby | ในโค้ด |
+| With a partner like you, I can climb anything. | ljspeech | ตอน 2 · Ruby | ในโค้ด |
+| I think you are strong and careful. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| Yes. Safety comes first. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I drew a new map. Can you see the small heart on it? | ljspeech | ตอน 3 คนรัก · Ruby | ในโค้ด |
+| It is where we first met. Will you be my partner? | ljspeech | ตอน 3 คนรัก · Ruby | ในโค้ด |
+| Now every road leads back to you. | ljspeech | ตอน 3 คนรัก · Ruby | ในโค้ด |
+| Yes. What is that place? | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes, I will. I love this map. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You never give up on me. Shall we find a new trail? | ljspeech | ตอน 3 เพื่อน · Ruby | ในโค้ด |
+| I'll name it after you! | ljspeech | ตอน 3 เพื่อน · Ruby | ในโค้ด |
+| Yes, I'm ready to go. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| I often work alone at night. It gets quiet. | ljspeech | ตอน 2 · Iris | ในโค้ด |
+| Sometimes. Tonight I don't, because you came. | ljspeech | ตอน 2 · Iris | ในโค้ด |
+| Let's name a star tonight. You choose. | ljspeech | ตอน 2 · Iris | ในโค้ด |
+| Do you ever feel lonely? | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I'm glad I came. | ljspeech + joe | ตอบในตอน 2 | ในโค้ด |
+| I waited all year for this night. Look up! | ljspeech | ตอน 3 คนรัก · Iris | ในโค้ด |
+| I made one wish, and it was you. Will you be my partner? | ljspeech | ตอน 3 คนรัก · Iris | ในโค้ด |
+| Then tonight, the whole sky is ours. | ljspeech | ตอน 3 คนรัก · Iris | ในโค้ด |
+| Wow! So many shooting stars! | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| Yes. You are my wish too. | ljspeech + joe | ตอบในตอน 3 คนรัก | ในโค้ด |
+| You are like a bright star in my life. Can we watch the sky again? | ljspeech | ตอน 3 เพื่อน · Iris | ในโค้ด |
+| Good friends are like stars. They're always there. | ljspeech | ตอน 3 เพื่อน · Iris | ในโค้ด |
+| Yes, any time you like. | ljspeech + joe | ตอบในตอน 3 เพื่อน | ในโค้ด |
+| I think we should be friends. | ljspeech + joe | แยกทาง | ในโค้ด |
+| I understand. Thank you for being honest. | ljspeech + joe | แยกทาง | ในโค้ด |
+| We can still be good friends. | ljspeech + joe | แยกทาง | ในโค้ด |
