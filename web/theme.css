@@ -893,3 +893,11 @@ img.guy{object-fit:contain}
 }
 .stallBuilt{min-height:2.6em;padding:.6em .8em;border:2px dashed #a9713f;border-radius:12px;background:#fff;font-weight:800;color:#4a2d17}
 @media(max-height:500px) and (orientation:landscape){dialog .guestStage{display:none}}
+/* V0.22: friends from out of town and answering in English */
+.loveChoice{display:block;width:100%}.loveChoice small{display:block;opacity:.75;font-size:.8em}
+.warmBar{display:grid;gap:4px;text-align:center}
+.wordLine,.wordBank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.wordLine{min-height:2.7em;border-bottom:2px dashed #e0bd97;padding:4px;margin-bottom:8px}
+.wordBank button{padding:6px 12px}.wordBank button:disabled{opacity:.3}
+@media(orientation:landscape) and (min-width:640px){.suitors{grid-template-columns:repeat(4,1fr)}}
+.duos>button:only-child{grid-column:1/-1}

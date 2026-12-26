@@ -57,7 +57,7 @@ const localArt=i=>i>=4?'g'+(i-4):4+i
 const localIcon=i=>i>=4?'gi'+(i-4):4+i
 const localName=i=>i>=4?locals[i-4][0]:places[i][2]
 const flowerNames=['ทิวลิป','เดซี่','กุหลาบ']
-const socialButton=()=>`<button class="primary pink" onclick="social()">${pic(29,'inline')} หนุ่ม ๆ ต่างเมือง · ${s.dates.length}/4 เดต</button>`
+const socialButton=()=>`<button class="primary pink" onclick="social()">${pic(29,'inline')} เพื่อนต่างเมือง · รู้จัก ${loveKnown()}/8</button>`
 const vocabButton=()=>`<button class="soft" onclick="vocab()">ศัพท์ท่องเที่ยวและงานอดิเรก · ${s.festivalBook.length}/24</button>`
 const backFun='<button class="soft" onclick="festival()">กลับลานกิจกรรม</button>'
 const goBack=(d,label='กลับไปคุยต่อ')=>`<button class="soft" onclick="meet(${d})">${label}</button>`
@@ -69,10 +69,10 @@ function festival(){
  const items=[
  ['g0','วิ่งแข่ง','ชิงชัยริมทะเล','race()','#ceeffe'],
  [26,'เก็บดอกไม้','ตามใบสั่ง','gather()','#e2f3be'],
- [37,'ตามหาของ','ช่วยเพื่อนทั้ง 4','lostList()','#ffe7ae'],
+ [37,'ตามหาของ','ช่วยเพื่อนต่างเมือง','lostList()','#ffe7ae'],
  ['palette','ระบายสี','เลือกได้ 3 ภาพ','coloring()','#e8ddff'],
  [28,'จัดช่อดอกไม้',s.bouquet?'มีช่อพร้อมให้':'ส่งให้คนพิเศษ','arrange()','#ffdae4'],
- [29,'หนุ่มต่างเมือง','คุย · ให้ของ · เดต','social()','#ffe2ce'],
+ [29,'เพื่อนต่างเมือง','คุย · ให้ของ · สนิทกัน','social()','#ffe2ce'],
  [11,'แต่งตัว','ร้านทำผมและชุด','closet()','#ffdfed'],
  [35,'สมุดศัพท์ใหม่',s.festivalBook.length+' / 24 คำ','vocab()','#c9f3e7']]
  show(34,'ลานกิจกรรม',`${currentFairButton()}<div class="spread"><b>งานเทศกาลมะลิ</b><span class="chip">${pic(13)} เล่นสำเร็จ ${s.miniWins.length}/5 เกม</span></div>

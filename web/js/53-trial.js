@@ -19,6 +19,7 @@ function trialPanel(){
  <button class="soft" onclick="trialDay()">เลื่อนวันจริง +1</button>
  <button class="soft" onclick="trialQuota()">ล้างโควตาวันนี้</button>
  <button class="soft" onclick="trialGuests()">เรียกลูกค้า</button>
+ <button class="soft" onclick="trialHearts()">+1 หัวใจทุกคน</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -37,5 +38,10 @@ function trialQuota(){const c=clockCheck();c.used={};c.mail='';c.orders=[];growt
 function trialGuests(){
  if(!s.stall)return msg('ยังไม่ได้เปิดร้าน')
  s.stall.day=0;s.stall.guests=[];save();closePanel();journey(5);myShop()
+}
+function trialHearts(){
+ const l=love()
+ l.hearts=l.hearts.map(h=>Math.min(loveMax,h+1));l.warm=l.warm.map((w,d)=>l.hearts[d]<loveMax?w:0)
+ save();trialPanel();msg('+1 หัวใจทุกคน')
 }
 function trialSleep(){closePanel();goSleep()}

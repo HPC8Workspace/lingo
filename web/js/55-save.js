@@ -100,13 +100,27 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5])$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed)$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
-  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|love|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
    open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
+ }
+ // V0.22: a file without "love" restores without it; the friend pages make it from bonds again.
+ if(progress.love!==undefined){
+  const v=progress.love
+  if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.adult!=='boolean')invalid()
+  const eight=(list,max)=>list?.length===8?array(list,8,n=>integer(n,0,max)):invalid()
+  const made={adult:v.adult,path:eight(v.path,2),hearts:eight(v.hearts,5),warm:eight(v.warm,2),talks:eight(v.talks,9999),
+   chap:eight(v.chap,2),end:eight(v.end,3),partner:integer(v.partner,-1,7),tie:integer(v.tie,0,15),prep:integer(v.prep,0,3),
+   ring:integer(v.ring,0,1),wed:integer(v.wed,0,integer(progress.daily?.day??1,1,1000000)),
+   review:array(v.review,12,x=>typeof x==='string'&&/^[0-7]:(1[ab]|2[ab]|R[12]|F1|D[1-3])$/.test(x)?x:invalid())}
+  if(made.hearts.some((h,d)=>h===5&&made.warm[d]))invalid()
+  if(made.partner>=0?!made.adult||!(made.end[made.partner]&2):made.tie||made.prep||made.wed)invalid()
+  if(made.wed&&(made.prep!==3||made.tie!==15))invalid()
+  result.love=made
  }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
  if(progress.decor){

@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     ben = p('''[...benLetters.map(x=>x[0]),benWaiting[0],...benOrders.map(x=>x[0]),
       ...cropTable.map((c,i)=>'How many '+(i===3?'ears of corn':c.plural)+' do you have?')]''')
     other = p('''[...cropTable.map(c=>c.line),...cropTable.map(c=>'Your '+c.plural+(c.plural==='corn'?' is':' are')+' ready to harvest!')]''')
-    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[2346]-*.js')) + (root / 'web/js/52-sleep.js').read_text(encoding='utf8')
+    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[2346]-*.js'))+''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('4[1-4]-*.js')) + (root / 'web/js/52-sleep.js').read_text(encoding='utf8')
     known = p('Object.keys(voice)')
     for text in ben:
         assert listed.get(text) == 'joe' or text in known, text
