@@ -20,6 +20,7 @@ function trialPanel(){
  <button class="soft" onclick="trialQuota()">ล้างโควตาวันนี้</button>
  <button class="soft" onclick="trialGuests()">เรียกลูกค้า</button>
  <button class="soft" onclick="trialHearts()">+1 หัวใจทุกคน</button>
+ <button class="soft" onclick="trialChapters()">เปิดทุกตอน</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -43,5 +44,12 @@ function trialHearts(){
  const l=love()
  l.hearts=l.hearts.map(h=>Math.min(loveMax,h+1));l.warm=l.warm.map((w,d)=>l.hearts[d]<loveMax?w:0)
  save();trialPanel();msg('+1 หัวใจทุกคน')
+}
+// Chapters 1 and 2 count as seen, chapter 3 can be played at once with everybody.
+function trialChapters(){
+ const l=love(),c=clockCheck()
+ l.hearts=loveEight(loveMax);l.warm=loveEight(0);l.chap=loveEight(2)
+ for(let d=0;d<8;d++)delete c.used['chap'+d]
+ save();trialPanel();msg('เปิดทุกตอนแล้ว')
 }
 function trialSleep(){closePanel();goSleep()}
