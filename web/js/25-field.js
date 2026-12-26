@@ -205,7 +205,7 @@ function refreshRegion(){
  ${shop?'':`<button class="clues" onclick="bonusNext()"><i>?</i> ${side}/2</button>`}
  ${farmDock()}
  ${groveGate()?'<button class="clues" onclick="approachGrove()">สวนลับ</button>':''}
- <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localIcon(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'เล่นซ้ำ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
+ <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic(localIcon(activeWho))}<span>${shop?'คุยกับ '+localName(activeWho):stamped?'ชวนคุย':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
 }
 function guideNext(){
  const j=[0,1,2].find(i=>!known(region.d,i))
@@ -275,7 +275,8 @@ function talkLocal(){
   return
  }
  if(shop)return go(who)
- if(allFound(d))return challenge(d)
+ // The mission is for the first time (of this day or night stamp); after it a tap opens the friend page.
+ if(allFound(d))return s.stamps.includes(mark(d))?meet(d):challenge(d)
  const n=[0,1,2].filter(j=>!known(d,j)).length
  show(9,'ภารกิจของ '+localName(who),`<div class="title">${pic(localArt(who),'quizArt')}<h3>เหลืออีก ${n} คำ</h3></div>
  <p>เก็บคำศัพท์จากดาวสีทองให้ครบ 3 คำ แล้วกลับมาหาฉันนะ จุดสีม่วงมีคำศัพท์พิเศษให้ค้นพบด้วย</p>

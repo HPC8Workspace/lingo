@@ -16,6 +16,7 @@ function meet(d){
  <button class="card row" onclick="${s.bouquet?'giveFlowers':'arrange'}(${d})">${pic(p.flower,'friend')}<div>${s.bouquet?'มอบช่อดอกไม้':'จัดช่อดอกไม้ให้ '+p.name}<br><small>ดอกไม้โปรด · ${flowerNames[p.flower-26]}</small></div>${ico('next')}</button>
  ${sweet?`<button class="primary pink" onclick="flirt(${d},3)" ${ready?'':'disabled'}>${ready?(s.dates.includes(d)?'เดตอีกครั้ง':'ชวนไปเดต')+' · '+locals[d][5]:'ชวนไปเดตเมื่อครบ 4 หัวใจ'}</button>`:''}
  <div class="duos"><button class="soft" onclick="${['race()','gather()','arrange(2)','coloring()'][d%4]}">${['วิ่งแข่ง','เก็บดอกไม้','จัดดอกไม้','ระบายสี'][d%4]}</button><button class="soft" onclick="vocab(${d%4})">ศัพท์ที่นี่</button></div>
+ ${region&&!region.shop&&region.d===d&&s.stamps.includes(mark(d))?`<button class="soft" onclick="challenge(${d})">ทำภารกิจอีกครั้ง</button>`:''}
  <div class="duos"><button class="soft" onclick="journey(${d%4})">ไป${trips[d%4][0]}</button><button class="soft" onclick="social()">ดูเพื่อนทุกคน</button></div>`)
 }
 function flirt(d,phase=0){

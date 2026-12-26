@@ -185,6 +185,14 @@ with sync_playwright() as pw:
             assert p('panel.scrollWidth<=panel.clientWidth+1'), (size, show)
             assert p('nativeBack()') and not p('panel.open')
         page.close()
+    # ---- 8. On the map: the host gives the mission until it is stamped, then a tap opens the friend page.
+    page = open_page({**OLD, 'mode': 1})
+    p = page.evaluate
+    p('s.stamps=[];journey(0);s.book=[...new Set([...s.book,6,7,8])];region.dailyIndex=-1;talkLocal()')
+    assert 'ภารกิจ' in p('panel.querySelector("h2,header").textContent')
+    p('closePanel();s.stamps.push(mark(0));refreshRegion();region.dailyIndex=-1;talkLocal()')
+    assert p('panel.textContent.includes("คุยวันนี้")&&panel.textContent.includes("ทำภารกิจอีกครั้ง")')
+    page.close()
     assert not errors, errors
     browser.close()
 print('love ok')
