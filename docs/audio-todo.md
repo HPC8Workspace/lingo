@@ -382,3 +382,32 @@
 | I think we should be friends. | ljspeech + joe | แยกทาง | ในโค้ด |
 | I understand. Thank you for being honest. | ljspeech + joe | แยกทาง | ในโค้ด |
 | We can still be good friends. | ljspeech + joe | แยกทาง | ในโค้ด |
+
+## V0.22 แต่งงาน (PR D)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Which ring do you like? | ljspeech + joe | แหวน | ในโค้ด |
+| I like it too. It is perfect. | ljspeech + joe | แหวน | ในโค้ด |
+| Yes! Of course I will! | ljspeech + joe | ขอแต่งงาน | ในโค้ด |
+| Let's write the invitation together. | ljspeech + joe | การ์ดเชิญ | ในโค้ด |
+| I'm a little nervous. Shall we practise our vows? | ljspeech + joe | คำสัญญา | ในโค้ด |
+| I do. | ljspeech + joe | พิธี | ในโค้ด |
+| I'm so happy to share my life with you. | ljspeech + joe | พิธี | ในโค้ด |
+| Good morning, my love. Did you sleep well? | ljspeech + joe | การ์ดเช้า | ในโค้ด |
+| Have a good day. I believe in you. | ljspeech + joe | การ์ดเช้า | ในโค้ด |
+| Don't forget to drink some water today. | ljspeech + joe | การ์ดเช้า | ในโค้ด |
+| Let's have dinner together tonight. | ljspeech + joe | การ์ดเช้า | ในโค้ด |
+| I feel lucky to be with you. | ljspeech + joe | การ์ดเช้า | ในโค้ด |
+| Welcome, everyone. Today we celebrate two people in love. | joe | พิธี | ในโค้ด |
+| Do you promise to care for each other? | joe | พิธี | ในโค้ด |
+| Congratulations! You are now married. | joe | พิธี | ในโค้ด |
+| I like the simple silver one. | ljspeech + joe | แหวน | ในโค้ด |
+| I like the gold one with a blue stone. | ljspeech + joe | แหวน | ในโค้ด |
+| Will you marry me? | ljspeech + joe | ขอแต่งงาน | ในโค้ด |
+| You are invited to our wedding. | ljspeech + joe | การ์ดเชิญ | ในโค้ด |
+| Please join us this Sunday. | ljspeech + joe | การ์ดเชิญ | ในโค้ด |
+| I promise to listen to you. | ljspeech + joe | คำสัญญา | ในโค้ด |
+| I promise to make you laugh. | ljspeech + joe | คำสัญญา | ในโค้ด |
+| I promise to be kind every day. | ljspeech + joe | คำสัญญา | ในโค้ด |
+| Yes, I do. | ljspeech + joe | พิธี | ในโค้ด |
