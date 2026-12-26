@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.22.0-d
+# ส่งต่อ Magic Lingo Town • V0.22.0
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -21,6 +21,7 @@
 | 36-sprites.js | ตารางภาพที่ tools/sprites.py สร้างให้ (figBox, figArt ของ m และ f) อย่าแก้มือ | figBox, figArt |
 | 35-salon.js | ชุด ทรงผม เครื่องประดับ ราคา แฟชั่นโชว์ | closet, buyLook, prices |
 | 40-social-games.js | มิตรภาพ ของหาย วิ่งแข่ง เก็บของ จัดดอกไม้ ระบายสี | social, race, coloring |
+| 39-love-art.js | ตารางภาพ 35 ภาพที่ tools/love_art.py สร้างให้ อย่าแก้มือ | |
 | 41-love-lines.js | V0.22: ข้อมูล 8 คนและบท ไม่มีตรรกะ (ตรงกับ docs/v0.22-lines.md) | lovers, loveBye, loveOdd |
 | 42-love.js | หัวใจ เส้นทาง ยืนยันอายุ คุยวันนี้ ตัวตอบ 3 ขั้น ประโยคตอนมอบของ (หน้ารายชื่อ/หน้าตัวละครอยู่ social, meet ใน 40) | love, loveWarm, loveTurn, loveTalk |
 | 43-love-scene.js | ฉากการ์ตูนตอน 1–3 คบ แยกทาง สมุดภาพ ทบทวนประโยคกับเพื่อน | loveStart, loveStep, loveFinish, loveNotYet, loveBusy, loveLeave, loveAlbum, loveReview |
@@ -50,9 +51,9 @@
 V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละครชาย เพลง และเลขรุ่น (ดูหัวข้อ "V0.19.0" ท้ายไฟล์) V0.18.0 ลบฟังก์ชัน meet (15-town-map) และ stride (20-home) ตัวแรกที่เคยถูกตัวใน 40-social-games.js ทับออกแล้ว เหลือเฉพาะตัวที่เกมรันจริงมาตลอด tests/dedupe.py ตรวจว่าไม่มีชื่อระดับบนซ้ำ และฟังก์ชันสองตัวนี้ตรงกับรุ่น 0.17.1 ทุกตัวอักษร ไฟล์ใหม่ให้ตั้งเลขแทรกกลางเหมือน 77-levels.js
 
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
-- web/assets/webp มีภาพ 596 ไฟล์, mp3 มีเสียง 529 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
+- web/assets/webp มีภาพ 631 ไฟล์, mp3 มีเสียง 856 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 26 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 31 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -96,6 +97,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/lovescene.py
     python3 tests/lovepair.py
     python3 tests/wedding.py
+    python3 tests/loveart.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -157,7 +159,7 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 
 - V0.20.0 (versionCode 18): PR #7–#11 (PR A–E) merge เข้า main แล้วเมื่อ 23 ธ.ค. 2569 ข้อความ "ยังไม่ merge" ในหัวข้อ PR B ด้านล่างเป็นบันทึก ณ ตอนทำ PR นั้น ยังเหลือการเล่นจริง 5 วันในเกมเพื่อปรับสมดุล (ดูหัวข้อ PR E)
 - V0.21 ร้านของผู้เล่นเอง (docs/v0.21-plan.md): ปิดรุ่นแล้ว PR A–E และแก้ไมค์ (#17–#20) อยู่ใน main ครบเมื่อ 25 ธ.ค. 2569 เจ้าของทดสอบไมค์บนมือถือจริงแล้วใช้ได้ ยังไม่ได้เล่นร้านครบ 5 วันในเกม ถ้าเหรียญไม่พอดีเจ้าของจะแจ้ง
-- V0.22 ฉากการ์ตูนและความสัมพันธ์ (docs/v0.22-plan.md): PR A (#22) และ PR B (#23) merge แล้ว PR C (#24) merge แล้ว PR D แต่งงานอยู่ที่กิ่ง `v0.22-d` งานถัดไปคือ PR E ภาพ เสียง ปิดรุ่น (กิ่ง `v0.22-e` ต้องได้ภาพ 35 ภาพจากเจ้าของก่อน) อ่านข้อ 1, 3, 5, 6 และหัวข้อ PR ที่จะทำ ส่วนบทอยู่ใน docs/v0.22-lines.md และ prompt ภาพอยู่ใน docs/v0.22-art-prompts.md
+- V0.22 ฉากการ์ตูนและความสัมพันธ์ (docs/v0.22-plan.md): PR A (#22) และ PR B (#23) merge แล้ว PR C (#24) merge แล้ว PR D (#25) อยู่ที่กิ่ง `v0.22-d` และ PR E ปิดรุ่นอยู่ที่กิ่ง `v0.22-e` ต่อจาก PR D ให้ merge ตามลำดับ และหัวข้อ PR ที่จะทำ ส่วนบทอยู่ใน docs/v0.22-lines.md และ prompt ภาพอยู่ใน docs/v0.22-art-prompts.md
 - มีเดินสำรวจ 2D บ้านสามขนาด บทเรียนอ่าน ฟัง พูด พิมพ์ มินิเกม แต่งตัว ทำผม ภารกิจรายวัน มิตรภาพ สัตว์คู่ใจ งานร้านค้า เงินออม แต่งบ้าน และเทศกาลสี่ฤดู แก้เครื่องหมายตกใจค้างและขอบผมม่วงในรุ่นก่อนแล้ว
 - เซฟ localStorage คีย์ lingo-town-homes-v1 แยกตาม origin และแอป รักษาคีย์เดิมและรองรับเซฟเก่าเมื่อเพิ่มฟิลด์ ไม่มีระบบซิงก์บัญชี
 - ตรวจแล้วว่า HTML ที่ประกอบและไฟล์ใน APK ตรงกับเว็บ V0.17 ทุกไบต์ tests/seasons.py ผ่านทั้งสี่ฤดู เสียง คำแปล รางวัลครั้งเดียว เฟอร์นิเจอร์ และกู้เซฟ
@@ -383,5 +385,24 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 - PR E: ภาพ `wedKai…` และ `wedBg` ถูกใช้เองเมื่อมีคีย์ใน `art`; แหวนตอนนี้วาดด้วย CSS (`.wedRing`) การ์ดใช้ `.wedCard`
 - แผงทดสอบเพิ่ม "ความผูกพัน +5" ประโยคใหม่ 24 แถวใน docs/audio-todo.md ยังไม่มีเสียง
 - ยังไม่ได้ตรวจบนมือถือจริง
+
+## V0.22 PR E: ภาพ เสียง สมดุล ปิดรุ่น (0.22.0, versionCode 31)
+
+กิ่ง `v0.22-e` ต่อจาก `v0.22-d`
+
+- ภาพ: 35 ไฟล์ที่ตัดพื้นหลังแล้วอยู่กิ่ง `v0.22-art` โฟลเดอร์ `art/love` (อย่าลบกิ่ง) ใส่ในเกมด้วย `python3 tools/love_art.py <โฟลเดอร์>` รวมราว 2.4 MB
+- ภาพใหม่ขอพื้นหลังสีชมพู #FF00FF สีเดียว ตัดง่ายกว่าขอโปร่งใส (ตัวสร้างภาพมักวาดลายตารางหมากรุกแทน)
+- `loveFace(d,1|2)` เลือกภาพครึ่งตัว: 1 ตอนถาม 2 ตอนขอคบและปิดตอน `Rz` ใช้ `scene<ชื่อ>` เต็มกรอบ งานแต่งใช้ `wed<ชื่อ>` บน `wedBg`
+- เสียงใหม่ 327 ไฟล์จากกิ่ง `voices/v0.22` (Piper `joe` และ `ljspeech` การ์ดโมเดลผ่านการตรวจเดียวกับรุ่นก่อน เก็บใน licenses/) คำตอบของคุยวันนี้ไม่มีเสียงตามแผน จึงไม่มีปุ่มฟังทั้งสองตัวเลือก
+- จำลอง 60 วันจริงด้วยโค้ดจริง (tests/loveart.py):
+
+| เล่น | 5 หัวใจ | คบ | แต่งงาน |
+|---|---|---|---|
+| ทุกวัน | วันที่ 15 | วันที่ 15 | วันที่ 30 |
+| 3 ใน 4 วัน | วันที่ 19 | วันที่ 19 | วันที่ 39 |
+| วันเว้นวัน | วันที่ 29 | วันที่ 29 | วันที่ 59 |
+
+  นับเฉพาะวันที่เล่น ครบ 15 วันได้คบ ครบ 30 วันแต่งงานได้ ขาดวันไหนก็ช้าออกไปโดยไม่เสียอะไร
+- ยังไม่ได้ตรวจบนมือถือจริง: ฟังเสียงใหม่ และติดตั้งทับรุ่นเดิม
 
 เจ้าของสั่ง 26 ธ.ค. 2569: ให้ Mina, Hana, Ruby, Iris ยืนบนแผนที่ตอนขยายแผนที่ คนละตำแหน่งกับ Kai, Finn, Theo, Noah (ไม่ยืนคู่กัน) ตอนนี้ยังเข้าผ่านปุ่ม "เพื่อน"

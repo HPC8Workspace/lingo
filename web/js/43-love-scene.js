@@ -37,10 +37,12 @@ function loveStart(d,n,kind=loveKind(d,n),album=false){
  loveStep()
 }
 const loveFree2=d=>quotaLeft('chap'+d)>0           // one new chapter per person per real day
-const loveScenePage=(d,n,html)=>loveStage(d,lovers[d].name+' · ตอน '+n,html)
-// face and place replace the friend and the friend's place (the wedding uses both).
-function loveStage(d,title,html,face=lovers[d].art,place='place'+d%4){
- show(face,title,`<div class="loveSceneArt" style="background-image:url(${art[place]})"><span class="loveActor">${pic(face)}</span></div><div class="chat loveBox">${html}</div>`,'',true)
+const loveScenePage=(d,n,html,mood=1)=>loveStage(d,lovers[d].name+' · ตอน '+n,html,mood?loveFace(d,mood):null,mood?undefined:'scene'+lovers[d].name)
+// The big portraits of 39-love-art.js: 1 calm, 2 happy and a little shy. Without them the small figure is used.
+const loveFace=(d,mood=1)=>art['love'+lovers[d].name+mood]?'love'+lovers[d].name+mood:lovers[d].art
+// face and place replace the friend and the friend's place (the wedding uses both). No face: the friend is in the picture.
+function loveStage(d,title,html,face=loveFace(d),place='place'+d%4){
+ show(face===7?7:lovers[d].art,title,`<div class="loveSceneArt${face===null?' whole':''}" style="background-image:url(${art[place]})">${face===null?'':`<span class="loveActor">${pic(face)}</span>`}</div><div class="chat loveBox">${html}</div>`,'',true)
  panel.classList.add('loveFull')
  speakAs=loveVoice(d)
 }
@@ -50,11 +52,11 @@ function loveStep(){
  if(i<codes.length-1){
   loveTask=loveTurn(row,()=>{if(loveScene!==scene||scene.i!==i)return;scene.i++;loveStep()},d+':'+code)
   if(asks)loveTask.refuse=loveNotYet
-  loveScenePage(d,n,line+loveAnswer()+warning+(asks?'<button class="soft" onclick="loveNotYet()">ยังไม่พร้อม</button>':'')+`<button class="link" onclick="meet(${d})">ออกจากตอน (ครั้งหน้าเริ่มใหม่)</button>`)
+  loveScenePage(d,n,line+loveAnswer()+warning+(asks?'<button class="soft" onclick="loveNotYet()">ยังไม่พร้อม</button>':'')+`<button class="link" onclick="meet(${d})">ออกจากตอน (ครั้งหน้าเริ่มใหม่)</button>`,asks?2:1)
   if(asks)loveHold('.loveBox')
  }else{
   loveTask=null
-  loveScenePage(d,n,line+`<button class="primary pink" onclick="loveFinish()">จบตอน</button>`)
+  loveScenePage(d,n,line+`<button class="primary pink" onclick="loveFinish()">จบตอน</button>`,kind==='R'&&art['scene'+lovers[d].name]?0:2)
  }
  if(s.auto)play()
 }
