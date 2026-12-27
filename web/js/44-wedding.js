@@ -34,13 +34,13 @@ function weddingStart(d,step){
 }
 function weddingBeat(){
  const scene=wedScene,{d,step,i,beats}=scene,beat=beats[i],line=beat.say||beat.leo,own=lovers[d].name
- const face=beat.leo?7:art['wed'+own]&&step===3?'wed'+own:lovers[d].art,place=step===3&&art.wedBg?'wedBg':undefined
+ const face=beat.leo?7:art['wed'+own]&&step===3?'wed'+own:loveFace(d,beat.say===wedSay.ring||beat.say===wedSay.card||beat.fill||beat.ask?1:2),place=step===3&&art.wedBg?'wedBg':undefined
  const next=()=>{if(wedScene!==scene||scene.i!==i)return;scene.i++;weddingBeat()}
  const has=line&&(beat.leo?!!(voice['joe:'+line[0]]||voice[line[0]]):loveHas(d,line[0]))
  const leave=`<button class="link" onclick="meet(${d})">ไว้ทำต่อวันหลัง (เริ่มขั้นนี้ใหม่)</button>`
  let html=line?bubble(...line,has):''
  loveTask=null
- if(beat.pick)html+=`<div class="duos">${weddingRings.map((name,k)=>`<button class="card wedPick" onclick="weddingPick(${k})">${weddingRing(k)}<small>${name}</small></button>`).join('')}</div>`+leave
+ if(beat.pick)html+=(art.wedRing?`<div class="center">${pic('wedRing','wedBox')}</div>`:'')+`<div class="duos">${weddingRings.map((name,k)=>`<button class="card wedPick" onclick="weddingPick(${k})">${weddingRing(k)}<small>${name}</small></button>`).join('')}</div>`+leave
  else if(beat.fill)html+=`<div class="card wedCard"><p class="english" lang="en">You are <b>_____</b> to our wedding.</p><small>${wedReply.invited[3]}</small></div>
   <div class="duos wedWords" lang="en">${mix(['invited','invite','inviting']).map(w=>`<button class="soft" onclick="weddingFill(this)">${w}</button>`).join('')}</div>${warning}${leave}`
  else if(beat.ask){
@@ -73,7 +73,8 @@ function weddingFill(button){
  $('#warning').textContent=loveSorry[0][0]+' · '+loveSorry[0][1]
 }
 const weddingNames=d=>`<div class="wedNames"><b>${safe(s.name)}</b><span aria-hidden="true">♥</span><b>${lovers[d].name}</b></div>`
-const weddingInvite=d=>`<div class="card wedCard">${weddingNames(d)}<p class="english" lang="en">${wedReply.invited[2]}<br>${wedReply.join[2]}</p><small>${wedReply.invited[3]} ${wedReply.join[3]}</small></div>`
+const weddingPaper=()=>art.wedCard?` paper" style="background-image:url(${art.wedCard})`:''
+const weddingInvite=d=>`<div class="card wedCard${weddingPaper()}">${weddingNames(d)}<p class="english" lang="en">${wedReply.invited[2]}<br>${wedReply.join[2]}</p><small>${wedReply.invited[3]} ${wedReply.join[3]}</small></div>`
 
 function weddingFinish(){
  const scene=wedScene
@@ -100,7 +101,7 @@ function weddingFinish(){
 function weddingCard(gain=0){
  const l=love(),d=l.partner
  if(d<0||!l.wed)return loveAlbum()
- show(29,'การ์ดแต่งงาน',`<div class="loveDone">${couple(d,true)}<div class="card wedCard">${weddingRing(l.ring)}${weddingNames(d)}<p lang="en">Day ${l.wed}</p><small>แต่งงานกันวันที่ ${l.wed} ในเกม</small></div>
+ show(29,'การ์ดแต่งงาน',`<div class="loveDone">${art['wed'+lovers[d].name]?`<div class="wedPhoto" style="background-image:url(${art.wedBg||art['place'+d%4]})">${pic('wed'+lovers[d].name)}</div>`:couple(d,true)}<div class="card wedCard${weddingPaper()}">${weddingRing(l.ring)}${weddingNames(d)}<p lang="en">Day ${l.wed}</p><small>แต่งงานกันวันที่ ${l.wed} ในเกม</small></div>
  <div class="center">${xpChip(gain)}</div>${goBack(d,'กลับ')}</div>`)
  loveHold('.loveDone')
 }

@@ -924,3 +924,12 @@ dialog.loveFull{width:min(100vw,920px);max-width:100vw;height:100dvh;max-height:
 .wedWords{grid-template-columns:repeat(3,minmax(0,1fr))}
 .loveActor.wedLeo{height:97%}
 .wedMorning>img{height:96px;width:auto;flex:none}.wedMorning>div{flex:1;min-width:0}
+
+.loveSceneArt.whole{background-position:center top}
+.wedBox{width:auto;height:clamp(74px,14vh,120px)}
+.wedPhoto{height:clamp(150px,30vh,260px);border-radius:18px;background:center 30%/cover;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.wedPhoto img{height:170%;width:auto;margin-top:8px;filter:drop-shadow(0 3px 3px #77412566)}
+.wedCard.paper{background:center/100% 100% no-repeat;border:0;box-shadow:none;aspect-ratio:1.45;align-content:center;padding:19% 12% 11%;gap:2px;width:100%;max-width:430px;margin:auto}
+.wedCard.paper .wedRing{width:34px;height:34px;border-width:5px;margin:4px auto 2px}
+.wedCard.paper .wedRing.gold:before{width:12px;height:12px;top:-12px}
+.wedCard.paper p{margin:0;line-height:1.25;font-size:clamp(13px,3.8vw,16px)}.wedCard.paper small{font-size:12px;line-height:1.3}.wedCard.paper .wedNames{font-size:1.1em}
