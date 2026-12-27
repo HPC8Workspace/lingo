@@ -131,5 +131,21 @@ const loveBye=[['It was nice talking to you.','คุยกับคุณแล
 const loveSorry=[['Sorry, could you say that another way?','ขอโทษนะ พูดอีกแบบได้ไหม'],["I didn't catch that. Please try again.",'ฉันฟังไม่ทัน ลองอีกครั้งนะ']]
 // Parting, and "not ready yet" to the question of chapter 3: the player says the first, the friend answers with the other two.
 const lovePart=[['I think we should be friends.','ฉันคิดว่าเราควรเป็นเพื่อนกัน'],['I understand. Thank you for being honest.','เข้าใจแล้ว ขอบคุณที่พูดตรง ๆ'],['We can still be good friends.','เรายังเป็นเพื่อนที่ดีต่อกันได้']]
+// The wedding. Partner lines (ring, engagement, invitation, vows, ceremony), Mr. Leo's lines, the answers of the player
+// as rows like the chapters (no question of their own), and the partner's greetings on the morning card.
+const wedSay={ring:['Which ring do you like?','คุณชอบแหวนวงไหน'],ringYes:['I like it too. It is perfect.','ฉันก็ชอบ วงนี้ใช่เลย'],yes:['Yes! Of course I will!','ตกลง แน่นอนอยู่แล้ว'],
+ card:["Let's write the invitation together.",'มาเขียนการ์ดเชิญด้วยกัน'],vows:["I'm a little nervous. Shall we practise our vows?",'ฉันตื่นเต้นนิดหน่อย มาซ้อมคำสัญญากันไหม'],
+ ido:['I do.','ฉันตกลง'],happy:["I'm so happy to share my life with you.",'ดีใจมากที่จะได้ใช้ชีวิตร่วมกับคุณ']}
+const wedLeo={welcome:['Welcome, everyone. Today we celebrate two people in love.','ยินดีต้อนรับทุกคน วันนี้เราฉลองให้คนสองคนที่รักกัน'],
+ ask:['Do you promise to care for each other?','ทั้งสองสัญญาว่าจะดูแลกันไหม'],done:['Congratulations! You are now married.','ยินดีด้วย ทั้งสองแต่งงานกันแล้ว']}
+const wedReply={
+ ring:[['','','I like the simple silver one.','ฉันชอบวงสีเงินเรียบ ๆ','It costs ten coins.','silver|simple'],['','','I like the gold one with a blue stone.','ฉันชอบวงสีทองที่มีพลอยสีฟ้า','She is my sister.','gold|golden|blue']],
+ ask:['','','Will you marry me?','แต่งงานกันนะ','The shop closes at five.','marry me'],
+ invited:['','','You are invited to our wedding.','ขอเชิญร่วมงานแต่งงานของเรา','I wake up at six.','invited to our wedding'],
+ join:['','','Please join us this Sunday.','เชิญมาร่วมงานวันอาทิตย์นี้','My favorite color is green.','join us'],
+ vows:[['','','I promise to listen to you.','ฉันสัญญาว่าจะรับฟังคุณ','It costs ten coins.','promise to listen|will listen|always listen'],['','','I promise to make you laugh.','ฉันสัญญาว่าจะทำให้คุณหัวเราะ','I had eggs and toast.','make you laugh|make you smile'],['','','I promise to be kind every day.','ฉันสัญญาว่าจะใจดีทุกวัน','The shop closes at five.','be kind']],
+ ido:['','','Yes, I do.','ฉันสัญญา','I wake up at six.','i do|yes|i promise|we do']}
+const wedMorning=[['Good morning, my love. Did you sleep well?','อรุณสวัสดิ์ที่รัก หลับสบายไหม'],['Have a good day. I believe in you.','ขอให้เป็นวันที่ดี ฉันเชื่อในตัวคุณ'],["Don't forget to drink some water today.",'วันนี้อย่าลืมดื่มน้ำนะ'],
+ ["Let's have dinner together tonight.",'เย็นนี้กินข้าวด้วยกันนะ'],['I feel lucky to be with you.','ฉันโชคดีที่ได้อยู่กับคุณ']]
 // The six wrong choices used all through the story, with their Thai.
 const loveOdd={'It costs ten coins.':'ราคาสิบเหรียญ','She is my sister.':'เธอเป็นพี่สาวของฉัน','The shop closes at five.':'ร้านปิดห้าโมง','My favorite color is green.':'ฉันชอบสีเขียว','I wake up at six.':'ฉันตื่นหกโมง','I had eggs and toast.':'ฉันกินไข่กับขนมปังปิ้ง'}

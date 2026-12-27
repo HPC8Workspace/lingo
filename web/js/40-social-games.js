@@ -8,9 +8,9 @@ const couple=(d,evening=false)=>`<div class="stage duoScene ${evening?'evening':
 // The sweet talk and the date of V0.21 (the four men) are on the partner path only, and give no hearts.
 function meet(d){
  const p=lovers[d],l=love(),hearts=l.hearts[d],sweet=d<4&&loveRomance(d),ready=hearts>=4
- show(p.art,p.name+' · '+p.job,`${couple(d)}<div class="spread">${loveMeter(d)}<b>${lovePartner(d)?'แฟน':sweet&&l.partner<0&&s.dates.includes(d)?'คนพิเศษ':ready?'สนิทกันแล้ว':hearts?'เพื่อนใหม่':'เพิ่งรู้จักกัน'}</b></div>
+ show(p.art,p.name+' · '+p.job,`${couple(d)}<div class="spread">${loveMeter(d)}<b>${lovePartner(d)?loveTitle(d):sweet&&l.partner<0&&s.dates.includes(d)?'คนพิเศษ':ready?'สนิทกันแล้ว':hearts?'เพื่อนใหม่':'เพิ่งรู้จักกัน'}</b></div>
  <small class="title">อายุ ${p.age} ปี · ${trips[d%4][0]}</small>${loveWarmBar(d)}
- ${loveChapterButton(d)}<button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button>${lovePaths(d)}
+ ${weddingButton(d)}${loveChapterButton(d)}<button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button>${lovePaths(d)}
  <div class="duos"><button class="soft" onclick="lost(${d})">${pic(p.item,'inline')} ${s.returned.includes(d)?'หาของอีกครั้ง':'ตามหาของ'}</button>
  ${sweet?`<button class="soft" onclick="flirt(${d})">ชวนคุยแบบหวาน</button>`:''}</div>
  <button class="card row" onclick="${s.bouquet?'giveFlowers':'arrange'}(${d})">${pic(p.flower,'friend')}<div>${s.bouquet?'มอบช่อดอกไม้':'จัดช่อดอกไม้ให้ '+p.name}<br><small>ดอกไม้โปรด · ${flowerNames[p.flower-26]}</small></div>${ico('next')}</button>

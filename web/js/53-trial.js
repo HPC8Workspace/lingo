@@ -21,6 +21,7 @@ function trialPanel(){
  <button class="soft" onclick="trialGuests()">เรียกลูกค้า</button>
  <button class="soft" onclick="trialHearts()">+1 หัวใจทุกคน</button>
  <button class="soft" onclick="trialChapters()">เปิดทุกตอน</button>
+ <button class="soft" onclick="trialTie()">ความผูกพัน +5</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -51,5 +52,11 @@ function trialChapters(){
  l.hearts=loveEight(loveMax);l.warm=loveEight(0);l.chap=loveEight(2)
  for(let d=0;d<8;d++)delete c.used['chap'+d]
  save();trialPanel();msg('เปิดทุกตอนแล้ว')
+}
+function trialTie(){
+ const l=love()
+ if(l.partner<0)return msg('ยังไม่มีแฟน')
+ l.tie=Math.min(tieMax,l.tie+5)
+ save();trialPanel();msg('ความผูกพัน '+l.tie+'/'+tieMax)
 }
 function trialSleep(){closePanel();goSleep()}

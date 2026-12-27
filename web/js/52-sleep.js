@@ -126,11 +126,12 @@ function morningNotes(){
 function morningCard(day=dailyState().day){
  const notes=morningNotes()
  show(65,'Good morning! · Day '+day,`<div class="title"><h2 lang="en">Day ${day}</h2><small>วันที่ ${day}</small></div>
- ${bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',!!voice["Good morning! It's a new day."])}
+ ${weddingMorning(day)||bubble("Good morning! It's a new day.",'อรุณสวัสดิ์ วันใหม่เริ่มแล้ว',!!voice["Good morning! It's a new day."])}
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
  ${farmMorning()}
  ${mailReady()?'<button class="soft" onclick="mailbox()">มีจดหมายตอนเช้าจาก Ben</button>':''}
  <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
  ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
- if(s.auto)play("Good morning! It's a new day.")
+ if(s.love?.wed)speakAs=loveVoice(s.love.partner)       // the partner's greeting takes the place of the usual one
+ if(s.auto)play(s.love?.wed?wedMorning[day%wedMorning.length][0]:"Good morning! It's a new day.")
 }

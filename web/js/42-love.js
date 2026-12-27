@@ -14,6 +14,7 @@ function love(){
 const loveHearts=d=>s.love?s.love.hearts[d]:d<4?s.bonds[d]:0
 const loveRomance=d=>!!s.love?.adult&&s.love.path[d]===2
 const lovePartner=d=>s.love?.partner===d
+const loveTitle=d=>lovePartner(d)?s.love.wed?'คู่สมรส':'แฟน':''
 const loveKnown=()=>lovers.filter((_,d)=>loveHearts(d)||s.love?.talks[d]).length
 // One point of closeness per person per real day, whatever gave it (talk, flowers, lost thing). Three make a heart.
 // Says whether today's point of this person was still free. With five hearts nothing is added, the talk still counts.
@@ -28,7 +29,7 @@ function loveWarm(d,talk=false){
  return true
 }
 const loveFree=d=>quotaLeft('heart'+d)>0
-const loveWarmBar=d=>lovePartner(d)?`<div class="warmBar"><small>ความผูกพัน ${love().tie}/${tieMax} · คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น</small><div class="progress"><i style="--p:${love().tie*100/tieMax}%"></i></div></div>`:love().hearts[d]>=loveMax?'<small class="title">หัวใจเต็มแล้ว</small>':
+const loveWarmBar=d=>lovePartner(d)?`<div class="warmBar"><small>ความผูกพัน ${love().tie}/${tieMax} ${love().tie<tieMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${love().tie*100/tieMax}%"></i></div></div>`:love().hearts[d]>=loveMax?'<small class="title">หัวใจเต็มแล้ว</small>':
  `<div class="warmBar"><small>ความสนิท ${love().warm[d]}/${warmPerHeart} · ครบแล้วได้ 1 หัวใจ</small><div class="progress"><i style="--p:${love().warm[d]*100/warmPerHeart}%"></i></div></div>`
 
 // ---- Friend or partner. Offered after chapter 1 (a path chosen in 0.22.0-a stays).
@@ -56,7 +57,7 @@ function loveAdult(d){
 function lovePick(place){
  show(29,'เพื่อนที่'+trips[place][0],`<div class="grid suitors">${[place,place+4].map(loveCard).join('')}</div>`)
 }
-const loveCard=d=>{const p=lovers[d];return `<button class="card" onclick="meet(${d})">${pic(d<4?'gc'+d:p.art,'suit')}<b>${p.name} · ${p.job}</b>${lovePartner(d)?'<span class="chip">แฟน</span>':''}<small>${p.age} ปี · ${trips[d%4][0]}</small>${loveMeter(d)}</button>`}
+const loveCard=d=>{const p=lovers[d];return `<button class="card" onclick="meet(${d})">${pic(d<4?'gc'+d:p.art,'suit')}<b>${p.name} · ${p.job}</b>${lovePartner(d)?`<span class="chip">${loveTitle(d)}</span>`:''}<small>${p.age} ปี · ${trips[d%4][0]}</small>${loveMeter(d)}</button>`}
 
 // ---- Answering in English, three stages by rank(): pick one of two, put the words in order, type or say it.
 // A turn is a row of 41-love-lines.js. V0.22 PR B uses the same answerer in the story scenes.
@@ -146,13 +147,13 @@ function loveTalk(d){
  if(s.auto)play()
 }
 function loveTalkDone(d,row){
- const l=love(),before=l.hearts[d],point=loveWarm(d,true)
+ const l=love(),before=l.hearts[d],bond=l.tie,point=loveWarm(d,true)
  if(point)l.talks[d]=Math.min(9999,l.talks[d]+1)
  const gain=grantXp('love',5,3)
  save();ring()
  const [bye,th]=loveBye[(l.talks[d]+d)%loveBye.length]
  loveShow(d,lovers[d].name,`${bubble(bye,th,loveHas(d,bye))}
- <div class="center">${loveMeter(d)} ${l.hearts[d]>before?'<span class="chip">+1 หัวใจ</span>':point&&before<loveMax?'<span class="chip">+1 ความสนิท</span>':point&&lovePartner(d)?'<span class="chip">+1 ความผูกพัน</span>':''}${xpChip(gain)}</div>${loveWarmBar(d)}
+ <div class="center">${loveMeter(d)} ${l.hearts[d]>before?'<span class="chip">+1 หัวใจ</span>':point&&before<loveMax?'<span class="chip">+1 ความสนิท</span>':l.tie>bond?'<span class="chip">+1 ความผูกพัน</span>':''}${xpChip(gain)}</div>${loveWarmBar(d)}
  ${point?'':'<small class="title">รอบฝึก วันนี้รับแต้มแล้ว</small>'}<button class="soft" onclick="loveTalk(${d})">คุยต่อ</button>${goBack(d,'กลับ')}`)
  if(s.auto)play()
 }

@@ -37,8 +37,10 @@ function loveStart(d,n,kind=loveKind(d,n),album=false){
  loveStep()
 }
 const loveFree2=d=>quotaLeft('chap'+d)>0           // one new chapter per person per real day
-const loveScenePage=(d,n,html)=>{
- show(lovers[d].art,lovers[d].name+' · ตอน '+n,`<div class="loveSceneArt" style="background-image:url(${art['place'+d%4]})"><span class="loveActor">${pic(lovers[d].art)}</span></div><div class="chat loveBox">${html}</div>`,'',true)
+const loveScenePage=(d,n,html)=>loveStage(d,lovers[d].name+' · ตอน '+n,html)
+// face and place replace the friend and the friend's place (the wedding uses both).
+function loveStage(d,title,html,face=lovers[d].art,place='place'+d%4){
+ show(face,title,`<div class="loveSceneArt" style="background-image:url(${art[place]})"><span class="loveActor">${pic(face)}</span></div><div class="chat loveBox">${html}</div>`,'',true)
  panel.classList.add('loveFull')
  speakAs=loveVoice(d)
 }
@@ -110,7 +112,7 @@ function loveBusy(d){
 function loveLeave(d,step=0){
  const l=love(),p=lovers[d],[say,th]=lovePart[0]
  if(step<2&&!lovePartner(d))return meet(d)
- if(!step)return show(p.art,'คุยกับ '+p.name,`${couple(d)}<p class="title">กลับไปเป็นเพื่อนกันได้เสมอ หัวใจ ตอนที่ดูแล้ว และสมุดภาพอยู่ครบ<br>ความผูกพันจะเริ่มนับใหม่ถ้ากลับมาคบกัน</p>
+ if(!step)return show(p.art,'คุยกับ '+p.name,`${couple(d)}<p class="title">กลับไปเป็นเพื่อนกันได้เสมอ หัวใจ ตอนที่ดูแล้ว และสมุดภาพอยู่ครบ<br>ความผูกพันจะเริ่มนับใหม่ถ้ากลับมาคบกัน${l.prep?`<br>${l.wed?'การ์ดแต่งงานจะหายไป และ':''}ขั้นเตรียมแต่งงานจะเริ่มใหม่ทั้งหมด`:''}</p>
  <div class="sayRow"><button class="choice loveChoice" onclick="loveLeave(${d},1)"><span><span lang="en">${say}</span><small>${th}</small></span></button>${voice[playerVoice()+say]?`<button class="round" aria-label="ฟังประโยค" onclick="playerSay(lovePart[0][0])">${ico('play')}</button>`:''}</div>${goBack(d,'ยังก่อน')}`)
  if(step===1){
   l.partner=-1;l.tie=l.prep=l.ring=l.wed=0;l.path[d]=1
@@ -127,7 +129,7 @@ function loveAlbum(){
   const dated=l.adult&&s.dates.includes(d)
   const seen=[[1,''],[2,''],[3,'F'],[3,'R']].filter(([n,kind])=>loveSeen(d,n,kind)&&(kind!=='R'||l.adult))
   if(!seen.length&&!dated)return ''
-  return `<div class="card row">${pic(p.art,'friend')}<div class="stack"><h3>${p.name}${l.adult&&lovePartner(d)?' · แฟน':''}</h3>${seen.map(([n,kind])=>`<button class="soft" onclick="loveStart(${d},${n},'${kind}',true)">ดูซ้ำ ตอน ${n} · ${loveChapterName(n,kind)}</button>`).join('')}${dated?`<small>เคยเดต · ${locals[d][5]}</small>`:''}</div></div>`
+  return `<div class="card row">${pic(p.art,'friend')}<div class="stack"><h3>${p.name}${l.adult&&lovePartner(d)?' · '+loveTitle(d):''}</h3>${seen.map(([n,kind])=>`<button class="soft" onclick="loveStart(${d},${n},'${kind}',true)">ดูซ้ำ ตอน ${n} · ${loveChapterName(n,kind)}</button>`).join('')}${lovePartner(d)&&l.wed?'<button class="soft" onclick="weddingCard()">การ์ดแต่งงาน</button>':''}${dated?`<small>เคยเดต · ${locals[d][5]}</small>`:''}</div></div>`
  }).join('')
  show(29,'สมุดภาพ',(pages||'<p class="title">ยังไม่มีภาพ ดูตอนแรกได้เมื่อมี 1 หัวใจ</p>')+'<button class="soft" onclick="social()">ดูเพื่อนทุกคน</button>')
 }
