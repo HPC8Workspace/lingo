@@ -416,152 +416,152 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Would you like to live with me? | ljspeech + joe | ชวนย้ายเข้า ผู้เล่นพูด | ในโค้ด |
-| Yes! I would love to. | ljspeech + joe | ตอบตกลง | ในโค้ด |
-| This feels like home already. | ljspeech + joe | ย้ายเข้าแล้ว | ในโค้ด |
-| Breakfast is almost ready. | ljspeech + joe | ที่บ้าน เช้า | ในโค้ด |
-| I made some tea for you. | ljspeech + joe | ที่บ้าน เช้า | ในโค้ด |
-| Let's take a short break. | ljspeech + joe | ที่บ้าน บ่าย | ในโค้ด |
-| How is your day going? | ljspeech + joe | ที่บ้าน บ่าย | ในโค้ด |
-| You must be tired. Come and sit down. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |
-| The stars are bright tonight. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |
+| Would you like to live with me? | ljspeech + joe | ชวนย้ายเข้า ผู้เล่นพูด | มีเสียง |
+| Yes! I would love to. | ljspeech + joe | ตอบตกลง | มีเสียง |
+| This feels like home already. | ljspeech + joe | ย้ายเข้าแล้ว | มีเสียง |
+| Breakfast is almost ready. | ljspeech + joe | ที่บ้าน เช้า | มีเสียง |
+| I made some tea for you. | ljspeech + joe | ที่บ้าน เช้า | มีเสียง |
+| Let's take a short break. | ljspeech + joe | ที่บ้าน บ่าย | มีเสียง |
+| How is your day going? | ljspeech + joe | ที่บ้าน บ่าย | มีเสียง |
+| You must be tired. Come and sit down. | ljspeech + joe | ที่บ้าน กลางคืน | มีเสียง |
+| The stars are bright tonight. | ljspeech + joe | ที่บ้าน กลางคืน | มีเสียง |
 
 ## V0.23 ห้องเด็กและของแต่ง (PR B)
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Blanket | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| This blanket is soft and warm. | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| Curtain | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| Please close the curtain at night. | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| Toy box | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| Let's put the toys in the toy box. | ljspeech | คำในห้องเด็ก | ในโค้ด |
-| toy duck | ljspeech | ของแต่ง | ในโค้ด |
-| Can I play with the toy duck? | ljspeech | ของแต่ง | ในโค้ด |
-| toy boat | ljspeech | ของแต่ง | ในโค้ด |
-| The toy boat is red and white. | ljspeech | ของแต่ง | ในโค้ด |
-| moon lamp | ljspeech | ของแต่ง | ในโค้ด |
-| The moon lamp helps me sleep. | ljspeech | ของแต่ง | ในโค้ด |
-| play tent | ljspeech | ของแต่ง | ในโค้ด |
-| Let's read a story in the play tent. | ljspeech | ของแต่ง | ในโค้ด |
+| Blanket | ljspeech | คำในห้องเด็ก | มีเสียง |
+| This blanket is soft and warm. | ljspeech | คำในห้องเด็ก | มีเสียง |
+| Curtain | ljspeech | คำในห้องเด็ก | มีเสียง |
+| Please close the curtain at night. | ljspeech | คำในห้องเด็ก | มีเสียง |
+| Toy box | ljspeech | คำในห้องเด็ก | มีเสียง |
+| Let's put the toys in the toy box. | ljspeech | คำในห้องเด็ก | มีเสียง |
+| toy duck | ljspeech | ของแต่ง | มีเสียง |
+| Can I play with the toy duck? | ljspeech | ของแต่ง | มีเสียง |
+| toy boat | ljspeech | ของแต่ง | มีเสียง |
+| The toy boat is red and white. | ljspeech | ของแต่ง | มีเสียง |
+| moon lamp | ljspeech | ของแต่ง | มีเสียง |
+| The moon lamp helps me sleep. | ljspeech | ของแต่ง | มีเสียง |
+| play tent | ljspeech | ของแต่ง | มีเสียง |
+| Let's read a story in the play tent. | ljspeech | ของแต่ง | มีเสียง |
 
 ## V0.23 นกกระสาและทารก (PR C)
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Do you want to have a child someday? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | ในโค้ด |
-| Yes, I would love that. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | ในโค้ด |
-| Are you ready to be a parent? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | ในโค้ด |
-| I am ready. We can do it together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | ในโค้ด |
-| Please bring us a little one to love. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนแรก | ในโค้ด |
-| Would you like one more child? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
-| Yes, one more would be lovely. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
-| Will our little one like having company? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
-| Yes, they can play together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
-| Please bring us one more little one. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนที่สอง | ในโค้ด |
-| Let's write a letter to the stork. | ljspeech + joe | คู่สมรสชวนเขียนจดหมาย | ในโค้ด |
-| I can hardly wait! | ljspeech + joe | ก่อนส่งจดหมาย | ในโค้ด |
-| That's okay. We are happy as we are. | ljspeech + joe | ยังไม่พร้อม | ในโค้ด |
-| Look! The stork is here! | ljspeech + joe | นกกระสามาถึง | ในโค้ด |
-| Come and say hello. | ljspeech + joe | นกกระสามาถึง | ในโค้ด |
-| Welcome home, little one. | ljspeech + joe | ผู้เล่นทักทาย | ในโค้ด |
-| The baby is hungry. What should we do? | ljspeech + joe | ป้อนนม | ในโค้ด |
-| Let's warm up some milk. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
-| Is the milk too hot? | ljspeech + joe | ป้อนนม | ในโค้ด |
-| No, it is just right. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
-| Look, the bottle is empty! | ljspeech + joe | ป้อนนม จบ | ในโค้ด |
-| I think the baby is hungry again. | ljspeech + joe | ป้อนนม | ในโค้ด |
-| I will hold the baby. You get the bottle. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
-| Here you are. Be careful. | ljspeech + joe | ป้อนนม | ในโค้ด |
-| Slowly, little one. There is plenty. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
-| Good job! Time for a little burp. | ljspeech + joe | ป้อนนม จบ | ในโค้ด |
-| It's getting late. Is the baby sleepy? | ljspeech + joe | กล่อมนอน | ในโค้ด |
-| Yes, let's sing a song. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| The baby is closing both eyes. | ljspeech + joe | กล่อมนอน | ในโค้ด |
-| Good night. Sleep tight. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| Shh. The baby is asleep. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
-| The moon is up. What does the baby need? | ljspeech + joe | กล่อมนอน | ในโค้ด |
-| A soft blanket and a quiet room. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| Should I turn off the light? | ljspeech + joe | กล่อมนอน | ในโค้ด |
-| Yes, but leave the small lamp on. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| Sweet dreams, little one. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
-| The baby wants to play. Where are you? | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
-| Peekaboo! I'm right here. | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
-| What a big smile! Do it again! | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
-| Where is my nose? Here it is! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
-| The baby is laughing so much! | ljspeech + joe | จ๊ะเอ๋ จบ | ในโค้ด |
-| Look, the baby is reaching for the toy duck. | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
-| Here comes the duck! Quack, quack! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
-| The baby wants you to hide again. | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
-| One, two, three, peekaboo! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
-| What a happy baby! I love that laugh. | ljspeech + joe | จ๊ะเอ๋ จบ | ในโค้ด |
+| Do you want to have a child someday? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | มีเสียง |
+| Yes, I would love that. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | มีเสียง |
+| Are you ready to be a parent? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | มีเสียง |
+| I am ready. We can do it together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | มีเสียง |
+| Please bring us a little one to love. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนแรก | มีเสียง |
+| Would you like to have another child? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | มีเสียง |
+| Yes, one more would be lovely. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | มีเสียง |
+| Will our little one like having company? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | มีเสียง |
+| Yes, they can play together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | มีเสียง |
+| Please bring us another little one. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนที่สอง | มีเสียง |
+| Let's write a letter to the stork. | ljspeech + joe | คู่สมรสชวนเขียนจดหมาย | มีเสียง |
+| I can hardly wait! | ljspeech + joe | ก่อนส่งจดหมาย | มีเสียง |
+| That's okay. We are happy as we are. | ljspeech + joe | ยังไม่พร้อม | มีเสียง |
+| Look! The stork is here! | ljspeech + joe | นกกระสามาถึง | มีเสียง |
+| Come and say hello. | ljspeech + joe | นกกระสามาถึง | มีเสียง |
+| Welcome home, little one. | ljspeech + joe | ผู้เล่นทักทาย | มีเสียง |
+| The baby is hungry. What should we do? | ljspeech + joe | ป้อนนม | มีเสียง |
+| Let's warm up some milk. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | มีเสียง |
+| Is the milk too hot? | ljspeech + joe | ป้อนนม | มีเสียง |
+| No, it is just right. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | มีเสียง |
+| Look, the bottle is empty! | ljspeech + joe | ป้อนนม จบ | มีเสียง |
+| I think the baby is hungry again. | ljspeech + joe | ป้อนนม | มีเสียง |
+| I will hold the baby. You get the bottle. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | มีเสียง |
+| Here you are. Be careful. | ljspeech + joe | ป้อนนม | มีเสียง |
+| Slowly, little one. There is plenty. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | มีเสียง |
+| Good job! Time for a little burp. | ljspeech + joe | ป้อนนม จบ | มีเสียง |
+| It's getting late. Is the baby sleepy? | ljspeech + joe | กล่อมนอน | มีเสียง |
+| Yes, let's sing a song. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | มีเสียง |
+| The baby's eyes are closing. | ljspeech + joe | กล่อมนอน | มีเสียง |
+| Good night. Sleep tight. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | มีเสียง |
+| Quiet now. The baby is asleep. | ljspeech + joe | กล่อมนอน จบ | มีเสียง |
+| The moon is up. What does the baby need? | ljspeech + joe | กล่อมนอน | มีเสียง |
+| A soft blanket and a quiet room. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | มีเสียง |
+| Should I turn off the light? | ljspeech + joe | กล่อมนอน | มีเสียง |
+| Yes, but leave the small lamp on. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | มีเสียง |
+| Sweet dreams, little one. | ljspeech + joe | กล่อมนอน จบ | มีเสียง |
+| The baby wants to play. Where are you? | ljspeech + joe | จ๊ะเอ๋ | มีเสียง |
+| Peekaboo! I'm right here. | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | มีเสียง |
+| What a big smile! Do it again! | ljspeech + joe | จ๊ะเอ๋ | มีเสียง |
+| Where is my nose? Here it is! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | มีเสียง |
+| The baby is laughing so much! | ljspeech + joe | จ๊ะเอ๋ จบ | มีเสียง |
+| Look, the baby is reaching for the toy duck. | ljspeech + joe | จ๊ะเอ๋ | มีเสียง |
+| Here comes the duck! Quack, quack! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | มีเสียง |
+| The baby wants you to hide again. | ljspeech + joe | จ๊ะเอ๋ | มีเสียง |
+| One, two, three, peekaboo! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | มีเสียง |
+| What a happy baby! I love that laugh. | ljspeech + joe | จ๊ะเอ๋ จบ | มีเสียง |
 
 ## V0.23 เด็กเล็ก (PR D)
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Good morning! What are we doing today? | ljspeech | ลูกทัก เช้า | ในโค้ด |
-| Look, I can put on my shoes! | ljspeech | ลูกทัก เช้า | ในโค้ด |
-| Can we play together? | ljspeech | ลูกทัก บ่าย | ในโค้ด |
-| I drew a picture for you. | ljspeech | ลูกทัก บ่าย | ในโค้ด |
-| I'm not sleepy yet. | ljspeech | ลูกทัก กลางคืน | ในโค้ด |
-| Can you read me a story? | ljspeech | ลูกทัก กลางคืน | ในโค้ด |
-| Look who can walk now! | ljspeech + joe | โตเป็นเด็กเล็ก คู่สมรสพูด | ในโค้ด |
-| Look at me! I'm big now! | ljspeech | โตเป็นเด็กเล็ก ลูกพูด | ในโค้ด |
-| What's this? | ljspeech | สอนพูด ลูกถาม | ในโค้ด |
-| This is a fountain. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a mailbox. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a bench. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a lantern. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a bridge. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a duck. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is an umbrella. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a shell. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a sailboat. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a sheep. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a barn. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a pumpkin. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a tent. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a pine tree. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a waterfall. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a crystal. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a pool. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| This is a treasure chest. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
-| Good job! Say it one more time. | ljspeech + joe | สอนพูด ผู้เล่นชม | ในโค้ด |
-| Once upon a time, a little duck got lost. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
-| Oh no! What did the duck do? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| She asked a kind rabbit for help. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| Did she find her home? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| Yes, and her family was waiting. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| One more story, please! | ljspeech | นิทาน จบ ลูกพูด | ในโค้ด |
-| There was a small star who was afraid of the dark. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
-| Why was the star afraid? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| Because it was all alone in the sky. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| What happened next? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| The moon smiled and held its hand. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| That was a good story. Good night! | ljspeech | นิทาน จบ ลูกพูด | ในโค้ด |
-| A hungry bear found a big pot of honey. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
-| Did the bear eat it all? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| No, he shared it with his friends. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| Were his friends happy? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| Very happy. They had a party together. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| A slow turtle wanted to see the ocean. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
-| Is the ocean far away? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| Yes, but he walked a little every day. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| Did he get there? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
-| He did! The water was warm and blue. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
-| Where does the toy duck go? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| Put it in the toy box, please. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| And this book? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| That goes on the shelf. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| All clean! Look at my room! | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
-| Can I help you clean up? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| Yes, please pick up your blocks. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| Where should I put my shoes? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| Leave them next to the door. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| I'm a good helper, right? | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
-| My blanket is on the floor! | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| Fold it and put it on the bed. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| My toys are everywhere! | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
-| Let's put them back in the basket. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
-| That was fast! We are a good team. | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
+| Good morning! What are we doing today? | ljspeech | ลูกทัก เช้า | มีเสียง |
+| Look, I can put on my shoes! | ljspeech | ลูกทัก เช้า | มีเสียง |
+| Can we play together? | ljspeech | ลูกทัก บ่าย | มีเสียง |
+| I drew a picture for you. | ljspeech | ลูกทัก บ่าย | มีเสียง |
+| I'm not sleepy yet. | ljspeech | ลูกทัก กลางคืน | มีเสียง |
+| Can you read me a story? | ljspeech | ลูกทัก กลางคืน | มีเสียง |
+| Look who can walk now! | ljspeech + joe | โตเป็นเด็กเล็ก คู่สมรสพูด | มีเสียง |
+| Look at me! I'm big now! | ljspeech | โตเป็นเด็กเล็ก ลูกพูด | มีเสียง |
+| What's this? | ljspeech | สอนพูด ลูกถาม | มีเสียง |
+| This is a fountain. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a mailbox. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a bench. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a lantern. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a bridge. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a duck. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is an umbrella. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a shell. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a sailboat. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a sheep. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a barn. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a pumpkin. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a tent. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a pine tree. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a waterfall. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a crystal. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a pool. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| This is a treasure chest. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | มีเสียง |
+| Good job! Say it one more time. | ljspeech + joe | สอนพูด ผู้เล่นชม | มีเสียง |
+| Once upon a time, a little duck got lost. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | มีเสียง |
+| Oh no! What did the duck do? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| She asked a kind rabbit for help. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| Did she find her home? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| Yes, and her family was waiting. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| One more story, please! | ljspeech | นิทาน จบ ลูกพูด | มีเสียง |
+| There was a small star who was afraid of the dark. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | มีเสียง |
+| Why was the star afraid? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| Because it was all alone in the sky. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| What happened next? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| The moon smiled and held its hand. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| That was a good story. Good night! | ljspeech | นิทาน จบ ลูกพูด | มีเสียง |
+| A hungry bear found a big pot of honey. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | มีเสียง |
+| Did the bear eat it all? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| No, he shared it with his friends. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| Were his friends happy? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| Very happy. They had a party together. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| A slow turtle wanted to see the ocean. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | มีเสียง |
+| Was the ocean far away? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| Yes, but he walked a little every day. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| Did he get there? | ljspeech | นิทาน ลูกถาม | มีเสียง |
+| He did! The water was warm and blue. | ljspeech + joe | นิทาน ผู้เล่นตอบ | มีเสียง |
+| Where does the toy duck go? | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| Put it in the toy box, please. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| And this book? | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| That goes on the shelf. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| All clean! Look at my room! | ljspeech | เก็บของเล่น จบ ลูกพูด | มีเสียง |
+| Can I help you clean up? | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| Yes, please pick up your blocks. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| Where should I put my shoes? | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| Leave them next to the door. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| I'm a good helper, right? | ljspeech | เก็บของเล่น จบ ลูกพูด | มีเสียง |
+| My blanket is on the floor! | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| Fold it and put it on the bed. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| My toys are everywhere! | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
+| Let's put them back in the basket. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
+| That was fast! We are a good team. | ljspeech | เก็บของเล่น จบ ลูกพูด | มีเสียง |

@@ -959,7 +959,7 @@ dialog.loveFull{width:min(100vw,920px);max-width:100vw;height:100dvh;max-height:
 @media(max-width:600px){.roomKid{height:min(16%,32vw)}.roomKid.big{height:min(21%,42vw)}}
 .kidStage{align-items:flex-end;container-type:size}
 .kidStage .loveActor{align-self:flex-start}
-.kidCast{position:relative;flex:none;width:min(100cqw,112cqh);aspect-ratio:1.2;margin-bottom:1cqh}
+.kidCast{position:relative;flex:none;width:min(92vw,46vh);width:min(100cqw,112cqh);aspect-ratio:1.2;margin-bottom:1cqh}
 .kidCast>*{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:46%}
 .kidCast .kidParent{width:auto;height:82%;left:74%;bottom:5%;filter:drop-shadow(0 3px 3px #77412566)}
 .kidCast .kidParent.guy{height:98%;left:27%;aspect-ratio:.56;object-fit:cover}
@@ -976,6 +976,7 @@ dialog.loveFull{width:min(100vw,920px);max-width:100vw;height:100dvh;max-height:
 .familyScene{gap:4%}
 .familyScene .stageGuy img.guy{width:auto;aspect-ratio:.6;object-fit:cover;transform:none}
 .familyScene .kidGuy{height:46%}.familyScene .kidGuy.big{height:62%}
-@media(max-width:600px){.familyScene.four{gap:2%}.familyScene.four .stageGuy{height:66%}.familyScene.four .kidGuy{height:35%}.familyScene.four .kidGuy.big{height:46%}}
+@media(max-width:600px){.familyScene .stageGuy b{max-width:22vw}.familyScene.four{gap:2%}.familyScene.four .stageGuy b{max-width:19vw;font-size:.74em;padding:1px 7px}.familyScene.four .stageGuy{height:66%}.familyScene.four .kidGuy{height:35%}.familyScene.four .kidGuy.big{height:46%}}
 .kidAlbum summary{padding:.5em 0}.kidAlbum .kidLooks{margin:6px 0 12px}
 .kidWords{grid-template-columns:repeat(3,minmax(0,1fr))}.kidWords .card{display:grid;justify-items:center;gap:2px;padding:7px 4px;text-align:center}.kidWords img{height:46px;width:auto}
+.kidStage+.loveBox .wordart{height:clamp(56px,11dvh,96px);width:auto}

@@ -143,8 +143,8 @@ with sync_playwright() as pw:
     # ---- 5. The child's voice is the woman's clip played higher at the same pace; everybody else is as before.
     played = p('''()=>{const log=[],real=clipPlay,web=audio.play;clipPlay=(u,r,x)=>{log.push([u===voice.duck,r,x])};audio.play=()=>{log.push(['web',audio.playbackRate]);return Promise.resolve()}
       speakAs='kid:';play('duck');play('duck',true);speakAs='';play('duck');speakAs='joe:';play('duck');clipPlay=real;audio.play=web;speakAs='';return log}''')
-    assert played == [[True, 1, 1.25], [True, .73, 1.25], ['web', 1], ['web', 1]], played
-    made = p('''async()=>{ctx??=new AudioContext();const len=async(r,x)=>{const b=await clipBuffer(voice.duck,r/x);return b.duration/x};return [await len(1,1),await len(1,1.25)]}''')
+    assert played == [[True, 1, 1.18], [True, .73, 1.18], ['web', 1], ['web', 1]], played
+    made = p('''async()=>{ctx??=new AudioContext();const len=async(r,x)=>{const b=await clipBuffer(voice.duck,r/x);return b.duration/x};return [await len(1,1),await len(1,kidPitch)]}''')
     assert abs(made[0] - made[1]) < .08, made
 
     # ---- 6. The second child: seven new points after the first is a toddler, its own words of the talk, another name.
@@ -152,11 +152,11 @@ with sync_playwright() as pw:
     p(answer)
     assert '+1 ครอบครัว' in text(page) and p('s.family.pts') == 1
     p('s.family.pts=7;storkTalk()')
-    assert 'Would you like one more child?' in text(page)
+    assert 'Would you like to have another child?' in text(page)
     p(answer)
     p(answer)
     p('kidScene.next()')
-    assert p('loveTask.right') == 'Please bring us one more little one.'
+    assert p('loveTask.right') == 'Please bring us another little one.'
     p(answer)
     p('kidScene.next()')
     p('s.family.stork="2001-01-01";storkArrive();kidScene.next()')
@@ -226,6 +226,25 @@ with sync_playwright() as pw:
         page.locator('.roomKid').first.click()
         page.wait_for_selector('dialog[open]')
         assert 'Lily' in text(page)
+        page.close()
+
+    # Every window of the family fits a small screen, also with the longest names.
+    LONG = 'Maximilianna'
+    for size in ((320, 640), (360, 640), (740, 360)):
+        page = open_page(married(name=LONG, growth=PAID, coins=2000), size)
+        p = page.evaluate
+        one_big, both = [{**BIG, 'name': LONG, 'words': list(range(18))}], [{**BIG, 'name': LONG}, {**BOY, 'name': 'Wilhelminaaa', 'care': 4}]
+        views = [('s.family.kids=[];s.family.pts=7', ['spouseTalk()', 'meet(4)', 'familyPage()', 'storkTalk()', answer, answer, 'kidScene.next()', answer, 'kidScene.next()']),
+                 ('s.family.stork="2001-01-01"', ['morningCard()', 'meet(4)', 'storkArrive()', 'kidScene.next()', answer, f"kidDraft.name='{LONG}';kidForm()", 'kidNamed(new Event("submit"))', 'kidBorn()']),
+                 (f's.family.stork="";s.family.kids={json.dumps(one_big)}', ['kidPage(0);$(".kidAlbum").open=true', "kidStart(0,'teach')", "s.mode=1;kidStart(0,'story');kidScene.next()", "s.mode=2;kidStart(0,'tidy')", 'kidRename(0)', 'familyPage()', 'social()']),
+                 (f's.mode=0;s.family.kids={json.dumps(both)}', ['familyPage()', 'kidPage(1)', "kidStart(1,'sleep')", 'morningCard()', 'spouseTalk()', 'meet(4)', 'loveLeave(4)', 'housePlans()']),
+                 ('s.family.kids=[];s.family.room=false;s.growth.xp=9999', ['housePlans()', 'nurseryAsk()'])]
+        for setup, steps in views:
+            p(setup)
+            for step in steps:
+                p(step)
+                wide = p('[panel.open,panel.scrollWidth-panel.clientWidth,innerWidth-document.documentElement.scrollWidth]')
+                assert wide[0] and wide[1] <= 1 and wide[2] >= 0, (size, setup[:40], step[:60], wide)
         page.close()
 
     # ---- 9. Played for real, day by day from the wedding: the table of docs/v0.23-plan.md 2.5.
