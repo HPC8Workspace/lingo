@@ -35,8 +35,8 @@ with sync_playwright() as pw:
         assert listed.get(text) == 'ljspeech' or text in known, text
     orders = p('[0,1,2,3,4,5].flatMap(c=>[1,2,3].map(n=>guestOrderText([[c,n]])))')+p('[0,1,2].flatMap(q=>cropTable.map((_,c)=>guestQuestion(q,c).say))')
     said = p('''[...guestGreets.flatMap(g=>cropTable.map((_,c)=>g.reply(c))),...guestOtherReplies,...[0,1,2].flatMap(q=>cropTable.map((_,c)=>guestQuestion(q,c).right)),
-      ...guestGreets.map(g=>g.say),...Object.values(guestAsks).map(x=>x[0]),...guestPays.map(x=>x[0]),...guestThanks.map(x=>x[0]),guestWrongKind[0],guestWrongCount[0],guestSoldOut[0],noSales[0],'Welcome to my shop!']''')
-    # Everything a customer or the player says exists in both voices, and nothing else is listed.
+      ...guestGreets.map(g=>g.say),...Object.values(guestAsks).map(x=>x[0]),...guestPays.map(x=>x[0]),...guestThanks.map(x=>x[0]),guestWrongKind[0],guestWrongCount[0],guestSoldOut[0],noSales[0],'Welcome to my shop!',...words.map((_,j)=>teachLine(j)[0])]''')
+    # Everything a customer or the player says (also when teaching a child a word) exists in both voices, and nothing else is listed.
     for text in orders + said:
         for spoken in (text, 'joe:' + text):
             assert spoken in listed or spoken in known, spoken

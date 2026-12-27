@@ -495,3 +495,73 @@
 | The baby wants you to hide again. | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
 | One, two, three, peekaboo! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
 | What a happy baby! I love that laugh. | ljspeech + joe | จ๊ะเอ๋ จบ | ในโค้ด |
+
+## V0.23 เด็กเล็ก (PR D)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Good morning! What are we doing today? | ljspeech | ลูกทัก เช้า | ในโค้ด |
+| Look, I can put on my shoes! | ljspeech | ลูกทัก เช้า | ในโค้ด |
+| Can we play together? | ljspeech | ลูกทัก บ่าย | ในโค้ด |
+| I drew a picture for you. | ljspeech | ลูกทัก บ่าย | ในโค้ด |
+| I'm not sleepy yet. | ljspeech | ลูกทัก กลางคืน | ในโค้ด |
+| Can you read me a story? | ljspeech | ลูกทัก กลางคืน | ในโค้ด |
+| Look who can walk now! | ljspeech + joe | โตเป็นเด็กเล็ก คู่สมรสพูด | ในโค้ด |
+| Look at me! I'm big now! | ljspeech | โตเป็นเด็กเล็ก ลูกพูด | ในโค้ด |
+| What's this? | ljspeech | สอนพูด ลูกถาม | ในโค้ด |
+| This is a fountain. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a mailbox. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a bench. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a lantern. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a bridge. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a duck. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is an umbrella. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a shell. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a sailboat. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a sheep. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a barn. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a pumpkin. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a tent. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a pine tree. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a waterfall. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a crystal. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a pool. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| This is a treasure chest. | ljspeech + joe | สอนพูด ผู้เล่นตอบ | ในโค้ด |
+| Good job! Say it one more time. | ljspeech + joe | สอนพูด ผู้เล่นชม | ในโค้ด |
+| Once upon a time, a little duck got lost. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
+| Oh no! What did the duck do? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| She asked a kind rabbit for help. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| Did she find her home? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| Yes, and her family was waiting. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| One more story, please! | ljspeech | นิทาน จบ ลูกพูด | ในโค้ด |
+| There was a small star who was afraid of the dark. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
+| Why was the star afraid? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| Because it was all alone in the sky. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| What happened next? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| The moon smiled and held its hand. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| That was a good story. Good night! | ljspeech | นิทาน จบ ลูกพูด | ในโค้ด |
+| A hungry bear found a big pot of honey. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
+| Did the bear eat it all? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| No, he shared it with his friends. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| Were his friends happy? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| Very happy. They had a party together. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| A slow turtle wanted to see the ocean. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
+| Is the ocean far away? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| Yes, but he walked a little every day. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| Did he get there? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| He did! The water was warm and blue. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
+| Where does the toy duck go? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| Put it in the toy box, please. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| And this book? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| That goes on the shelf. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| All clean! Look at my room! | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
+| Can I help you clean up? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| Yes, please pick up your blocks. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| Where should I put my shoes? | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| Leave them next to the door. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| I'm a good helper, right? | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
+| My blanket is on the floor! | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| Fold it and put it on the bed. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| My toys are everywhere! | ljspeech | เก็บของเล่น ลูกถาม | ในโค้ด |
+| Let's put them back in the basket. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | ในโค้ด |
+| That was fast! We are a good team. | ljspeech | เก็บของเล่น จบ ลูกพูด | ในโค้ด |
