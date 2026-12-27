@@ -73,6 +73,7 @@ jobs:
           python tests/nursery.py
           python tests/kids.py
           python tests/kidgrow.py
+          python tests/familyart.py
           python tests/voices.py
 
       - name: Android SDK 36

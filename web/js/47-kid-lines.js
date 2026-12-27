@@ -12,7 +12,7 @@ const storkRows=[
 const storkSay={write:["Let's write a letter to the stork.",'มาเขียนจดหมายถึงนกกระสากัน'],sent:['I can hardly wait!','แทบรอไม่ไหวแล้ว'],
  wait:["That's okay. We are happy as we are.",'ไม่เป็นไรเลย ตอนนี้เราก็มีความสุขดีอยู่แล้ว'],here:['Look! The stork is here!','ดูสิ นกกระสามาแล้ว']}
 const storkHello=['Come and say hello.','มาทักทายกันสิ','Welcome home, little one.','ยินดีต้อนรับกลับบ้านนะเด็กน้อย','It costs ten coins.','welcome|hello|hi|little one']
-const kidNames={f:['Lily','Bella','Rosie','Daisy'],m:['Max','Toby','Oliver','Sunny']}
+const kidNames={f:['Emma','Bella','Rosie','Poppy'],m:['Max','Toby','Oliver','Sam']}         // not the names of the people of the town
 // Care of the baby: two versions of each, two rows and a closing line.
 const babyCare={
  milk:[{rows:[['The baby is hungry. What should we do?','ลูกหิวแล้ว ทำยังไงดี',"Let's warm up some milk.",'มาอุ่นนมกันเถอะ','The shop closes at five.','milk|warm|bottle|feed'],

@@ -143,8 +143,8 @@ with sync_playwright() as pw:
     # ---- 5. The child's voice is the woman's clip played higher at the same pace; everybody else is as before.
     played = p('''()=>{const log=[],real=clipPlay,web=audio.play;clipPlay=(u,r,x)=>{log.push([u===voice.duck,r,x])};audio.play=()=>{log.push(['web',audio.playbackRate]);return Promise.resolve()}
       speakAs='kid:';play('duck');play('duck',true);speakAs='';play('duck');speakAs='joe:';play('duck');clipPlay=real;audio.play=web;speakAs='';return log}''')
-    assert played == [[True, 1, 1.25], [True, .73, 1.25], ['web', 1], ['web', 1]], played
-    made = p('''async()=>{ctx??=new AudioContext();const len=async(r,x)=>{const b=await clipBuffer(voice.duck,r/x);return b.duration/x};return [await len(1,1),await len(1,1.25)]}''')
+    assert played == [[True, 1, 1.18], [True, .73, 1.18], ['web', 1], ['web', 1]], played
+    made = p('''async()=>{ctx??=new AudioContext();const len=async(r,x)=>{const b=await clipBuffer(voice.duck,r/x);return b.duration/x};return [await len(1,1),await len(1,kidPitch)]}''')
     assert abs(made[0] - made[1]) < .08, made
 
     # ---- 6. The second child: seven new points after the first is a toddler, its own words of the talk, another name.

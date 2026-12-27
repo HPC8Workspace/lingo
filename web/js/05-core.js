@@ -81,7 +81,7 @@ function halt(){
 // Customers and the player come in both sexes: a man's sound has the key 'joe:' + the sentence. show() clears it.
 // 'kid:' is a child of the family: the woman's sound, played higher.
 let speakAs=''
-const kidPitch=1.25
+const kidPitch=1.18
 function play(t=current,slow=false){
  halt()
  const clip=voice[speakAs+t]||voice[t]
