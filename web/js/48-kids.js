@@ -140,7 +140,7 @@ function kidPick(key,value){
 // The name as it is saved, or the reason why not.
 function kidNameCheck(text,own=-1){
  const name=String(text).trim()
- return !startName.test(name)?{why:'ใส่ชื่อภาษาอังกฤษ 1–12 ตัวอักษรก่อนนะ'}:kids().some((k,i)=>i!==own&&k.name.toLowerCase()===name.toLowerCase())?{why:'พี่ใช้ชื่อนี้แล้ว ลองชื่ออื่นนะ'}:{name}
+ return !startName.test(name)?{why:'ใส่ชื่อภาษาอังกฤษ 1–12 ตัวอักษรก่อนนะ'}:kids().some((k,i)=>i!==own&&k.name.toLowerCase()===name.toLowerCase())?{why:'มีลูกชื่อนี้แล้ว ลองชื่ออื่นนะ'}:{name}
 }
 function kidNamed(e){
  e.preventDefault()
