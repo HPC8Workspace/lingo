@@ -24,6 +24,7 @@ function trialPanel(){
  <button class="soft" onclick="trialTie()">ความผูกพัน +5</button>
  <button class="soft" onclick="trialWed()">แต่งงานกับแฟนเลย</button>
  <button class="soft" onclick="trialFamily()">แต้มครอบครัว +3</button>
+ <button class="soft" onclick="trialNursery()">สร้างห้องเด็กเลย</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -73,5 +74,9 @@ function trialFamily(){
  if(!familyHome())return msg('คู่สมรสยังไม่ได้ย้ายเข้าบ้าน')
  s.family.pts=Math.min(familyMax,s.family.pts+3)
  save();trialPanel();msg('แต้มครอบครัว '+s.family.pts+'/'+familyMax)
+}
+function trialNursery(){
+ s.house=Math.max(1,s.house);family().room=true
+ save();trialPanel();msg('มีบ้านสองชั้นและห้องเด็กแล้ว')
 }
 function trialSleep(){closePanel();goSleep()}

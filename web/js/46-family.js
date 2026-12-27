@@ -1,10 +1,12 @@
-// V0.23 PR A: the husband or wife moves in, stands in the room of that time of the day, and the family points (one a real day,
-// with today's talk). Everything saved is in s.family. Parting is loveLeave() in 43-love-scene.js, which calls familyLeave().
+// V0.23: the husband or wife moves in, stands in the room of that time of the day, the family points (one a real day, with
+// today's talk) and the nursery. Everything saved is in s.family. Parting is loveLeave() in 43-love-scene.js, which calls
+// familyLeave(): the partner goes, the nursery stays.
 const familyMax=7
-const familyFresh=()=>({home:false,pts:0})
+const familyFresh=()=>({home:false,pts:0,room:false})
 function family(){
- if(!s.family)s.family=familyFresh()
- return s.family
+ const f=s.family??={}
+ for(const [k,v] of Object.entries(familyFresh()))if(f[k]===undefined)f[k]=v
+ return f
 }
 const familyHome=()=>!!(s.family?.home&&s.love?.wed)
 // Sentences: docs/v0.23-lines.md. ask is a row like those of 41-love-lines.js.
@@ -64,7 +66,7 @@ function familyPoint(){
 }
 const familyBar=()=>`<div class="warmBar"><small>แต้มครอบครัว ${s.family.pts}/${familyMax} ${s.family.pts<familyMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${s.family.pts*100/familyMax}%"></i></div></div>`
 function familyLeave(){
- if(s.family)Object.assign(s.family,familyFresh())
+ if(s.family)Object.assign(s.family,{home:false,pts:0})
  spousePlace()
 }
 
@@ -102,4 +104,41 @@ function spouseTalk(){
  loveShow(d,lovers[d].name+' · ที่บ้าน',`${bubble(...line,loveHas(d,line[0]))}${familyBar()}
  <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button><button class="soft" onclick="meet(${d})">หน้าของ ${lovers[d].name}</button><button class="soft" onclick="closePanel()">ไว้คุยกันใหม่</button>`)
  if(s.auto)play()
+}
+
+// ---- The nursery: room 3 of the house. It needs the second floor and level 10, and is paid once. Coins never buy a child.
+const hasNursery=()=>!!s.family?.room
+const ownsRoom=room=>room===3?hasNursery():room<=s.house
+// Until the owner's picture inside3 is there, the bedroom in softer colours with things of the game stands in for it. The
+// words, the floor and the places for furniture are the same for both pictures (docs/v0.23-art-prompts.md).
+const roomPicture=room=>room===3&&!art.inside3?`background-image:linear-gradient(#a4e6cc4d,#ffe6a84d),linear-gradient(#8fdcf0,#fff0b8),url(${art.inside1});background-blend-mode:color,soft-light,normal`:`background-image:url(${art['inside'+room]})`
+const nurseryThings=[['dec5',82,59,14],[48,79,45.5,6],[52,87,43.5,6.4],[65,50,17,6.5]]
+const nurseryProps=()=>art.inside3?'':nurseryThings.map(([k,x,y,w])=>`<span class="nurseryProp" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%">${pic(k)}</span>`).join('')
+function nurseryCard(){
+ if(!hasNursery()&&!familyHome())return ''
+ const {coins,lv}=priceOf('nursery')
+ return `<button class="card row plan nurseryPlan" onclick="nurseryAsk()">${pic(48,'friend')}<div><b>ห้องเด็ก</b><small>${hasNursery()?'ห้องที่เพิ่มให้ครอบครัว':'เพิ่มในบ้านที่มีชั้นสอง สร้างเมื่อไรก็ได้'}</small></div>
+ <span>${hasNursery()?'เดินชม '+ico('next'):s.house<1?'ต่อเติมชั้นสองก่อน':hasLevel(lv)?currency(coins):lockTag(lv)}</span></button>`
+}
+// What is still missing, as a sentence. Empty: it can be built now.
+function nurseryNeeds(){
+ const {coins,lv}=priceOf('nursery')
+ return !familyHome()?'สร้างได้เมื่อคู่สมรสย้ายเข้ามาแล้ว':s.house<1?'ต่อเติมชั้นสองก่อน แล้วค่อยสร้างห้องเด็ก':!hasLevel(lv)?lockText(lv):
+  homeBalance()<coins?'เก็บเพิ่มอีก '+(coins-homeBalance())+' เหรียญ':''
+}
+function nurseryAsk(){
+ if(hasNursery())return home(s.house,3)
+ const need=nurseryNeeds(),{coins}=priceOf('nursery')
+ if(need)return msg(need)
+ show(12,'สร้างห้องเด็ก',`<div class="decorMap nurseryLook" style="${roomPicture(3)}">${nurseryProps()}</div>
+ <p>ใช้ ${coins} เหรียญ จ่ายครั้งเดียว หลังสร้างจะเหลือรวม ${homeBalance()-coins} เหรียญ</p><small>ได้ห้องใหม่ให้แต่ง และคำศัพท์ใหม่ 3 คำ</small>
+ <button class="primary" onclick="nurseryBuild()">ยืนยัน ${currency(coins)}</button><button class="soft" onclick="housePlans()">ยกเลิก</button>`,currency())
+}
+function nurseryBuild(){
+ if(hasNursery()||nurseryNeeds())return
+ payForHome(priceOf('nursery').coins)
+ family().room=true
+ const gain=grantXp('nursery',20)
+ save();ring();home(s.house,3)
+ msg('ห้องเด็กเสร็จแล้ว +'+gain+' XP')
 }

@@ -425,3 +425,22 @@
 | How is your day going? | ljspeech + joe | ที่บ้าน บ่าย | ในโค้ด |
 | You must be tired. Come and sit down. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |
 | The stars are bright tonight. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |
+
+## V0.23 ห้องเด็กและของแต่ง (PR B)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Blanket | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| This blanket is soft and warm. | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| Curtain | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| Please close the curtain at night. | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| Toy box | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| Let's put the toys in the toy box. | ljspeech | คำในห้องเด็ก | ในโค้ด |
+| toy duck | ljspeech | ของแต่ง | ในโค้ด |
+| Can I play with the toy duck? | ljspeech | ของแต่ง | ในโค้ด |
+| toy boat | ljspeech | ของแต่ง | ในโค้ด |
+| The toy boat is red and white. | ljspeech | ของแต่ง | ในโค้ด |
+| moon lamp | ljspeech | ของแต่ง | ในโค้ด |
+| The moon lamp helps me sleep. | ljspeech | ของแต่ง | ในโค้ด |
+| play tent | ljspeech | ของแต่ง | ในโค้ด |
+| Let's read a story in the play tent. | ljspeech | ของแต่ง | ในโค้ด |
