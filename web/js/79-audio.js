@@ -157,15 +157,16 @@ function stretchClip(buffer,rate){
  out.copyToChannel(y,0)
  return out
 }
-async function clipPlay(url,rate){
+// pitch above 1 makes the voice higher: the sound is stretched first, so the pace stays the same.
+async function clipPlay(url,rate,pitch=1){
  const id=++clipToken
  try{
   ctx??=new AudioContext()
   if(ctx.state==='suspended')await ctx.resume()
-  const buffer=await clipBuffer(url,rate)
+  const buffer=await clipBuffer(url,rate/pitch)
   if(id!==clipToken)return
   const source=ctx.createBufferSource()
-  source.buffer=buffer;source.connect(ctx.destination)
+  source.buffer=buffer;source.playbackRate.value=pitch;source.connect(ctx.destination)
   source.onended=()=>{if(clipSource===source)clipSource=null}
   clipSource=source
   source.start()
