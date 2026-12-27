@@ -100,7 +100,7 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed)$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein)$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
@@ -121,6 +121,14 @@ function dailyValidateBackup(progress){
   if(made.partner>=0?!made.adult||!(made.end[made.partner]&2):made.tie||made.prep||made.wed)invalid()
   if(made.wed&&(made.prep!==3||made.tie!==15))invalid()
   result.love=made
+ }
+ // V0.23: a file without "family" restores without it.
+ if(progress.family!==undefined){
+  const v=progress.family
+  if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.home!=='boolean')invalid()
+  const made={home:v.home,pts:integer(v.pts,0,7)}
+  if(made.home?!result.love?.wed:made.pts)invalid()
+  result.family=made
  }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
  if(progress.decor){

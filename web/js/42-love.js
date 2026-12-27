@@ -24,12 +24,12 @@ function loveWarm(d,talk=false){
  if(lovePartner(d)&&!talk&&l.hearts[d]>=loveMax)return false
  if(!quotaTake('heart'+d))return false
  if(l.hearts[d]<loveMax&&++l.warm[d]>=warmPerHeart){l.warm[d]=0;l.hearts[d]++}
- if(talk&&lovePartner(d))l.tie=Math.min(tieMax,l.tie+1)
+ if(talk&&lovePartner(d)){l.tie=Math.min(tieMax,l.tie+1);familyPoint()}
  save()
  return true
 }
 const loveFree=d=>quotaLeft('heart'+d)>0
-const loveWarmBar=d=>lovePartner(d)?`<div class="warmBar"><small>ความผูกพัน ${love().tie}/${tieMax} ${love().tie<tieMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${love().tie*100/tieMax}%"></i></div></div>`:love().hearts[d]>=loveMax?'<small class="title">หัวใจเต็มแล้ว</small>':
+const loveWarmBar=d=>lovePartner(d)&&familyHome()?familyBar():lovePartner(d)?`<div class="warmBar"><small>ความผูกพัน ${love().tie}/${tieMax} ${love().tie<tieMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${love().tie*100/tieMax}%"></i></div></div>`:love().hearts[d]>=loveMax?'<small class="title">หัวใจเต็มแล้ว</small>':
  `<div class="warmBar"><small>ความสนิท ${love().warm[d]}/${warmPerHeart} · ครบแล้วได้ 1 หัวใจ</small><div class="progress"><i style="--p:${love().warm[d]*100/warmPerHeart}%"></i></div></div>`
 
 // ---- Friend or partner. Offered after chapter 1 (a path chosen in 0.22.0-a stays).
@@ -147,13 +147,13 @@ function loveTalk(d){
  if(s.auto)play()
 }
 function loveTalkDone(d,row){
- const l=love(),before=l.hearts[d],bond=l.tie,point=loveWarm(d,true)
+ const l=love(),before=l.hearts[d],bond=l.tie,home=s.family?.pts||0,point=loveWarm(d,true)
  if(point)l.talks[d]=Math.min(9999,l.talks[d]+1)
  const gain=grantXp('love',5,3)
  save();ring()
  const [bye,th]=loveBye[(l.talks[d]+d)%loveBye.length]
  loveShow(d,lovers[d].name,`${bubble(bye,th,loveHas(d,bye))}
- <div class="center">${loveMeter(d)} ${l.hearts[d]>before?'<span class="chip">+1 หัวใจ</span>':point&&before<loveMax?'<span class="chip">+1 ความสนิท</span>':l.tie>bond?'<span class="chip">+1 ความผูกพัน</span>':''}${xpChip(gain)}</div>${loveWarmBar(d)}
+ <div class="center">${loveMeter(d)} ${l.hearts[d]>before?'<span class="chip">+1 หัวใจ</span>':point&&before<loveMax?'<span class="chip">+1 ความสนิท</span>':l.tie>bond?'<span class="chip">+1 ความผูกพัน</span>':(s.family?.pts||0)>home?'<span class="chip">+1 ครอบครัว</span>':''}${xpChip(gain)}</div>${loveWarmBar(d)}
  ${point?'':'<small class="title">รอบฝึก วันนี้รับแต้มแล้ว</small>'}<button class="soft" onclick="loveTalk(${d})">คุยต่อ</button>${goBack(d,'กลับ')}`)
  if(s.auto)play()
 }

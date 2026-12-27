@@ -411,3 +411,17 @@
 | I promise to make you laugh. | ljspeech + joe | คำสัญญา | มีเสียง |
 | I promise to be kind every day. | ljspeech + joe | คำสัญญา | มีเสียง |
 | Yes, I do. | ljspeech + joe | พิธี | มีเสียง |
+
+## V0.23 คู่สมรสย้ายเข้า (PR A)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Would you like to live with me? | ljspeech + joe | ชวนย้ายเข้า ผู้เล่นพูด | ในโค้ด |
+| Yes! I would love to. | ljspeech + joe | ตอบตกลง | ในโค้ด |
+| This feels like home already. | ljspeech + joe | ย้ายเข้าแล้ว | ในโค้ด |
+| Breakfast is almost ready. | ljspeech + joe | ที่บ้าน เช้า | ในโค้ด |
+| I made some tea for you. | ljspeech + joe | ที่บ้าน เช้า | ในโค้ด |
+| Let's take a short break. | ljspeech + joe | ที่บ้าน บ่าย | ในโค้ด |
+| How is your day going? | ljspeech + joe | ที่บ้าน บ่าย | ในโค้ด |
+| You must be tired. Come and sit down. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |
+| The stars are bright tonight. | ljspeech + joe | ที่บ้าน กลางคืน | ในโค้ด |

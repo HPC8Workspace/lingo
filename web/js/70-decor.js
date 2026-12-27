@@ -85,6 +85,7 @@ function renderDecor(){
  if(!area)return
  const layer=$('.decorFloor')
  if(layer)layer.innerHTML=floorProps(area.room).map(entry=>decorateMarkup(area.room,entry)).join('')
+ spousePlace()
 }
 function startDecor(item){
  const room=decorRoom()

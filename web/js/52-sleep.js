@@ -70,6 +70,7 @@ function sleepRefresh(){
  document.body.classList.toggle('night',s.night)
  if(region)refreshRegion()
  else if(!indoors)map()
+ else spousePlace()                      // the time of day moves the partner to another room
  updatePhone()
 }
 function nightHint(){msg(sleepThai+'\n'+sleepLine)}
@@ -130,6 +131,7 @@ function morningCard(day=dailyState().day){
  ${notes.length?'<div class="card stack">'+notes.map(n=>'<span>'+n+'</span>').join('')+'</div>':''}
  ${farmMorning()}
  ${mailReady()?'<button class="soft" onclick="mailbox()">มีจดหมายตอนเช้าจาก Ben</button>':''}
+ ${s.love?.wed&&day===s.love.wed+1&&moveInOpen(s.love.partner)?familyButton(s.love.partner):''}
  <button class="primary" onclick="closePanel()">เริ่มวันใหม่</button>
  ${notes.length?'<button class="soft" onclick="dailyBoard()">ดูภารกิจวันนี้</button>':''}`)
  if(s.love?.wed)speakAs=loveVoice(s.love.partner)       // the partner's greeting takes the place of the usual one
