@@ -31,7 +31,8 @@ const letters=[
 ]
 
 // Horizontal and vertical anchors are percentages of the illustrated room.
-const cottageRooms=['ห้องนั่งเล่น','ห้องนอน','เรือนกระจก']
+// Room 3 is the nursery (V0.23). It is built once and kept in s.family.room: it has nothing to do with the size of the house.
+const cottageRooms=['ห้องนั่งเล่น','ห้องนอน','เรือนกระจก','ห้องเด็ก']
 const cottageNames=['บ้านหลังเล็ก','บ้านสองชั้น','บ้านพร้อมเรือนกระจก']
 const cottageWords=[
  [[11,29,'Lamp','โคมไฟ','I turn on the lamp at night.','ฉันเปิดโคมไฟตอนกลางคืน'],
@@ -42,8 +43,14 @@ const cottageWords=[
  [78,33,'Desk','โต๊ะเขียนหนังสือ','I do my homework at my desk.','ฉันทำการบ้านที่โต๊ะเขียนหนังสือของฉัน']],
  [[16,29,'Sunflower','ดอกทานตะวัน','Look at that tall sunflower!','ดูดอกทานตะวันสูง ๆ ดอกนั้นสิ'],
  [50,35,'Fountain','น้ำพุ','I can hear the water in the fountain.','ฉันได้ยินเสียงน้ำในน้ำพุ'],
- [69,34,'Watering can','บัวรดน้ำ','Please fill the watering can.','ช่วยเติมน้ำในบัวรดน้ำหน่อยนะ']]
+ [69,34,'Watering can','บัวรดน้ำ','Please fill the watering can.','ช่วยเติมน้ำในบัวรดน้ำหน่อยนะ']],
+ [[18,41,'Blanket','ผ้าห่ม','This blanket is soft and warm.','ผ้าห่มผืนนี้นุ่มและอุ่น'],
+ [37,25,'Curtain','ผ้าม่าน','Please close the curtain at night.','ช่วยปิดม่านตอนกลางคืนด้วยนะ'],
+ [82,46,'Toy box','กล่องของเล่น',"Let's put the toys in the toy box.",'มาเก็บของเล่นใส่กล่องกันเถอะ']]
 ]
+const homeWordMax=()=>hasNursery()?12:9
+// A room is shown in the smallest house that has it. The nursery is always seen in the player's own house.
+const roomSize=(room,size)=>room===3?s.house:Math.max(size,room)
 
 let indoors=null
 function home(size=s.house,room=0){
@@ -56,7 +63,7 @@ function housePlans(){
  const list=cottageNames.map((label,i)=>`<button class="card row plan ${i===h?'equipped':''}" onclick="home(${i},${i})">
  ${pic(i+17,'friend')}<div><b>${label}</b><small>${['ห้องนั่งเล่นและมุมครัว','เพิ่มห้องนอนชั้นบน','เพิ่มเรือนกระจกดอกไม้'][i]}</small></div>
  <span>${i===h?'บ้านฉัน':'ลองเดินชม'} ${ico('next')}</span></button>`).join('')
- show(12,'บ้าน 3 ขนาด',`<p>ลองเดินชมได้ฟรีทุกหลัง บ้านของคุณได้โบนัสภารกิจละ ${5*h} เหรียญ</p>${list}
+ show(12,'บ้าน 3 ขนาด',`<p>ลองเดินชมได้ฟรีทุกหลัง บ้านของคุณได้โบนัสภารกิจละ ${5*h} เหรียญ</p>${list}${nurseryCard()}
  <button class="soft" onclick="openDecor()">ตกแต่งบ้าน</button>
  ${price?`<button class="soft" onclick="homeSavings()">เงินออม ${currency(jobState().savings)}</button><button class="primary enlarge ${hasLevel(build.lv)?'':'lockedBtn'}" onclick="confirmBuild(${h})">${h?'เพิ่มเรือนกระจก':'ต่อเติมชั้นสอง'} ${hasLevel(build.lv)?currency(price):lockTag(build.lv)}</button>`:'<div class="chip">ขยายบ้านครบแล้ว</div>'}`,currency())
 }
@@ -87,18 +94,18 @@ function enterHouse(size,room){
  stopWalking();clearHouse()
  const demo=size!==s.house
  const a=indoors={size,room,x:50,y:78,dx:1,petX:40,petY:79,keys:new Set(),route:[],target:null,frame:0}
- const tabs=cottageRooms.map((name,i)=>`<button class="${i===room?'here':''}" aria-pressed="${i===room}" onclick="changeRoom(${i})">${pic('inside'+i)}<span>${name}${i>size?'<small>ลองชมฟรี</small>':''}</span></button>`).join('')
+ const tabs=cottageRooms.map((name,i)=>i===3&&!hasNursery()?'':`<button class="${i===room?'here':''}" aria-pressed="${i===room}" onclick="changeRoom(${i})">${pic(i===3&&!art.inside3?48:'inside'+i)}<span>${name}${i<3&&i>size?'<small>ลองชมฟรี</small>':''}</span></button>`).join('')
  const stars=cottageWords[room].map(([x,y,en],i)=>`<button class="beacon homeStar ${s.homeBook.includes(3*room+i)?'found':''}" style="left:${x}%;top:${y}%" aria-label="${en}" onclick="visitObject(${i})"><span></span></button>`).join('')
  world.innerHTML=`<section class="houseView">
- <div class="houseScene" style="background-image:url(${art['inside'+room]})">
- <div class="decorFloor"></div>
+ <div class="houseScene" style="${roomPicture(room)}">
+ ${room===3?nurseryProps():''}<div class="decorFloor"></div>
  ${stars}
  ${room===0?`<button class="cream frontDoor" onclick="exitDoor()">ออกจากบ้าน ${ico('next')}</button>`:''}
  <i class="floorDot" hidden></i>
  ${s.pal>=0?`<div class="roomPal">${pic(petArt(s.pal))}</div>`:''}
  <div class="roomMali">${worn()}</div></div>
  <div class="houseBar"><button class="cream townBack" onclick="leaveHome()">${ico('next')} กลับเมือง</button>
- <button class="cream homeWords" onclick="roomBook()">${pic(31)}<span>${s.homeBook.length} / 9</span></button>
+ <button class="cream homeWords" onclick="roomBook()">${pic(31)}<span>${s.homeBook.length} / ${homeWordMax()}</span></button>
  <button class="cream plans" onclick="housePlans()">${pic(17+size)}<span>${demo?'บ้านตัวอย่าง':'บ้านของฉัน'} · ${['เล็ก','กลาง','ใหญ่'][size]}<small>บ้าน 3 ขนาด ${ico('next')}</small></span></button></div>
  <button class="cream houseCloset" onclick="closet()">${pic(11)} แต่งตัว</button>
  <button class="cream houseDecor" onclick="openDecor()">${pic(12)} ตกแต่งห้อง</button>
@@ -144,7 +151,7 @@ function positionHouse(){
 function homeStride(dir){indoorWalk(indoors.x+dir*20,indoors.y)}
   function inBounds(x,y,r){
  x=Math.max(11,Math.min(89,x))
- let minY=r===1?(x<29?65:56):r===0&&x>43&&x<58?55:61
+ let minY=r===1||r===3?(x<29?65:56):r===0&&x>43&&x<58?55:61
  return [x,Math.min(indoors.maxY,Math.max(minY,y))]
 }
 function indoorWalk(x,y,done){
@@ -200,7 +207,7 @@ function activateWalk(){
 function changeRoom(i){
  const a=indoors
  if(i===a.room)return
- indoorWalk(i===1?13:i===2?87:50,68,()=>enterHouse(Math.max(a.size,i),i))
+ indoorWalk([50,13,87,87][i],68,()=>enterHouse(roomSize(i,a.size),i))
 }
 function exitDoor(){indoorWalk(50,55,leaveHome)}
 function visitObject(i){
@@ -213,17 +220,17 @@ function homeWord(id){
  let gain=0
  if(first){
   s.homeBook.push(id);s.coins+=5;gain=grantXp('home:'+id,xpRules.word);save()
-  $('.homeWords span').textContent=s.homeBook.length+' / 9'
+  $('.homeWords span').textContent=s.homeBook.length+' / '+homeWordMax()
   if(indoors.room===Math.floor(id/3))document.querySelectorAll('.homeStar')[id%3].classList.add('found')
  }
  show(31,first?'พบคำศัพท์ในบ้าน':'ทบทวนคำศัพท์',`<div class="title"><h2 lang="en">${en}</h2>
- <button class="link" onclick="play('${en}')">${ico('play')} ฟังคำศัพท์</button> <button class="link" onclick="this.textContent='${th}'">ดูความหมาย</button></div>
- ${bubble(line,thai)}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>${isSleepSpot(Math.floor(id/3),id%3)?'<button class="soft" onclick="sleepAsk()">นอนพัก</button>':''}`,first?currency('+5')+xpChip(gain):currency())
+ ${voice[en]?`<button class="link" onclick="play('${en}')">${ico('play')} ฟังคำศัพท์</button>`:''} <button class="link" onclick="this.textContent='${th}'">ดูความหมาย</button></div>
+ ${bubble(line,thai,!!voice[line])}<button class="primary" onclick="closePanel()">เดินสำรวจต่อ</button>${isSleepSpot(Math.floor(id/3),id%3)?'<button class="soft" onclick="sleepAsk()">นอนพัก</button>':''}`,first?currency('+5')+xpChip(gain):currency())
  if(s.auto)play()
 }
 function roomBook(){
  show(31,'สมุดศัพท์ในบ้าน',`<p>แตะพื้นเพื่อเดิน แตะดาวเพื่อเรียนรู้คำศัพท์ใหม่ รับคำละ 5 เหรียญ</p>`+
- cottageRooms.map((label,r)=>`<div><h3>${label}</h3><div class="roomList">${cottageWords[r].map((word,i)=>{
+ cottageRooms.slice(0,homeWordMax()/3).map((label,r)=>`<div><h3>${label}</h3><div class="roomList">${cottageWords[r].map((word,i)=>{
   const id=r*3+i,has=s.homeBook.includes(id)
   return `<button class="card" onclick="findHomeWord(${id})">${has?word[2]:pic(13,'inline')+' สำรวจ'}</button>`
  }).join('')}</div></div>`).join(''),currency())
@@ -232,7 +239,7 @@ function findHomeWord(id){
  const r=Math.floor(id/3)
  if(s.homeBook.includes(id))return homeWord(id)
  closePanel()
- if(r!==indoors.room)enterHouse(Math.max(indoors.size,r),r)
+ if(r!==indoors.room)enterHouse(roomSize(r,indoors.size),r)
  visitObject(id%3)
 }
 function houseKey(e){

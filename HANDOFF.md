@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.23.0-a
+# ส่งต่อ Magic Lingo Town • V0.23.0-b
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -27,7 +27,7 @@
 | 43-love-scene.js | ฉากการ์ตูนตอน 1–3 คบ แยกทาง สมุดภาพ ทบทวนประโยคกับเพื่อน | loveStart, loveStep, loveFinish, loveNotYet, loveBusy, loveLeave, loveAlbum, loveReview |
 | 44-wedding.js | แหวน ขอแต่งงาน การ์ดเชิญ พิธี การ์ดแต่งงาน คำทักเช้าของคู่สมรส (แยกทางอยู่ loveLeave ใน 43) | weddingButton, weddingBeats, weddingFinish, weddingCard |
 | 45-travel-pets-mail.js | สมุดเดินทาง ดูแลสัตว์ จดหมาย ความเป็นส่วนตัวของเสียง | passport, mailbox, voiceReply |
-| 46-family.js | V0.23: คู่สมรสย้ายเข้าบ้าน ยืนในห้องตามเวลา แต้มครอบครัว | family, moveIn, spousePlace, spouseTalk, familyLeave |
+| 46-family.js | V0.23: คู่สมรสย้ายเข้าบ้าน ยืนในห้องตามเวลา แต้มครอบครัว ห้องเด็ก | family, moveIn, spousePlace, spouseTalk, familyLeave, hasNursery, ownsRoom, nurseryAsk |
 | 50-daily.js | วันและช่วงเวลา โทรศัพท์ ภารกิจรายวัน ร้านของขวัญ | dailyAdvance, townPhone |
 | 52-sleep.js | นอน: `overlayScene()`, `sleepNight()`, `goSleep()`, แผ่นยืนยันที่เตียง/โซฟา, การ์ดเช้า, คำใบ้กลางคืน | overlayScene, sleepNight, goSleep, sleepAsk |
 | 53-trial.js | แผงทดสอบ **เฉพาะ APK ทดลอง** pack.py ไม่อ่านไฟล์นี้ในบิลด์อื่น | trialPanel |
@@ -54,7 +54,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 631 ไฟล์, mp3 มีเสียง 856 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 32 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 33 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -100,6 +100,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/wedding.py
     python3 tests/loveart.py
     python3 tests/family.py
+    python3 tests/nursery.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -417,6 +418,18 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 - คู่สมรสอยู่ห้องนั่งเล่นตอนเช้า เรือนกระจกตอนบ่าย (ถ้ามี) ห้องนอนตอนเย็น (ถ้ามี) `spousePlace()` ถูกเรียกจาก `renderDecor()` และเลือกจุดที่ไม่มีเครื่องเรือนบัง บ้านตัวอย่างไม่มีคู่สมรส
 - แยกทาง: `loveLeave()` เรียก `familyLeave()` คู่สมรสหายจากห้องทันที
 - แผงทดสอบเพิ่ม "แต่งงานกับแฟนเลย" และ "แต้มครอบครัว +3" ประโยคใหม่ 9 แถวใน docs/audio-todo.md ยังไม่มีเสียง
+- ยังไม่ได้ตรวจบนมือถือจริง
+
+## V0.23 PR B: ห้องเด็กและของแต่ง (0.23.0-b, versionCode 33)
+
+กิ่ง `v0.23-b` ต่อจาก `v0.23-a`
+
+- ห้องเด็กคือห้องเลข 3 เก็บที่ `s.family.room` ไม่เกี่ยวกับ `s.house` (ยังเป็น 0–2) ใช้ `ownsRoom(room)` แทนการเทียบ `room<=s.house` และ `roomSize()` ตอนเปลี่ยนห้อง
+- ราคาอยู่ใน `priceTable.nursery` (400 เหรียญ Lv10) จ่ายจากเงินออมก่อนเหมือนต่อเติมบ้าน เงื่อนไขที่ขาดอยู่ใน `nurseryNeeds()`
+- `s.decor.rooms` มีรายการที่ 4 เมื่อมีห้องเด็ก ตัวตรวจไฟล์สำรองรับทั้ง 3 และ 4 ห้อง คำในห้องเด็กคือเลข 9–11 ใน `homeBook`
+- ยังไม่มีภาพ `inside3`: `roomPicture(3)` ใช้ห้องนอนโทนพาสเทลกับของที่มีในเกม พอมีคีย์ `inside3` ใน `art` จะใช้ภาพจริงเอง
+- ของแต่งใหม่เลข 10–13 อยู่ท้าย 75-seasons.js (เลข 6–9 เป็นของเทศกาล) ห้ามแทรก ให้ต่อท้ายเท่านั้น
+- แผงทดสอบเพิ่ม "สร้างห้องเด็กเลย" ประโยคใหม่ 14 แถวยังไม่มีเสียง
 - ยังไม่ได้ตรวจบนมือถือจริง
 
 เจ้าของสั่ง 26 ธ.ค. 2569: ให้ Mina, Hana, Ruby, Iris ยืนบนแผนที่ตอนขยายแผนที่ คนละตำแหน่งกับ Kai, Finn, Theo, Noah (ไม่ยืนคู่กัน) ตอนนี้ยังเข้าผ่านปุ่ม "เพื่อน"

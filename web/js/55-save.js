@@ -100,7 +100,7 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein)$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery)$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
@@ -126,18 +126,21 @@ function dailyValidateBackup(progress){
  if(progress.family!==undefined){
   const v=progress.family
   if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.home!=='boolean')invalid()
-  const made={home:v.home,pts:integer(v.pts,0,7)}
+  const yes=x=>x===undefined?false:typeof x==='boolean'?x:invalid()
+  const made={home:v.home,pts:integer(v.pts,0,7),room:yes(v.room)}
   if(made.home?!result.love?.wed:made.pts)invalid()
+  if(made.room&&!result.house)invalid()
   result.family=made
  }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
  if(progress.decor){
   const data=progress.decor
   const owned=[...new Set([0,...array(data.owned,decorItems.length,n=>integer(n,0,decorItems.length-1))])]
-  if(data.rooms?.length!==3)invalid()
+  // Three rooms, and a fourth list for the nursery of V0.23.
+  if(![3,4].includes(data.rooms?.length))invalid()
   const placed=new Set()
-  const rooms=array(data.rooms,3,(entries,room)=>{
-   if(room>result.house&&entries?.length)invalid()
+  const rooms=array(data.rooms,4,(entries,room)=>{
+   if((room===3?!result.family?.room:room>result.house)&&entries?.length)invalid()
    const used=new Set()
    return array(entries,decorItems.length,entry=>{
     if(!entry||typeof entry.flip!=='boolean')invalid()

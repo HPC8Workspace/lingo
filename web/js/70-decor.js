@@ -1,11 +1,17 @@
 const decorItems=[{"th": "พรมเดซี่", "en": "flower rug", "line": "Put the flower rug by the chair.", "thai": "วางพรมลายดอกไม้ข้างเก้าอี้", "price": 0, "width": 17, "flat": true}, {"th": "โต๊ะข้างมิ้นต์", "en": "side table", "line": "Leave the book on the side table.", "thai": "วางหนังสือไว้บนโต๊ะข้าง", "price": 40, "width": 10.5}, {"th": "เก้าอี้อ่านหนังสือ", "en": "armchair", "line": "I like to read in this armchair.", "thai": "ฉันชอบอ่านหนังสือบนเก้าอี้ตัวนี้", "price": 68, "width": 12}, {"th": "โคมไฟเห็ด", "en": "floor lamp", "line": "Turn on the floor lamp, please.", "thai": "ช่วยเปิดโคมไฟตั้งพื้นให้หน่อย", "price": 52, "width": 7.5}, {"th": "กระถางใบมิ้นต์", "en": "potted plant", "line": "The potted plant needs water.", "thai": "ต้นไม้ในกระถางต้องการน้ำ", "price": 32, "width": 8.2}, {"th": "หีบของเล่นดาว", "en": "toy chest", "line": "Put your toys in the toy chest.", "thai": "เก็บของเล่นไว้ในหีบ", "price": 46, "width": 11}];
 Object.assign(art,{"dec1": "@@assets/webp/98f82e62330e85eb.webp@@", "dec0": "@@assets/webp/5edc8539ba57efee.webp@@", "dec4": "@@assets/webp/f57df400056fab83.webp@@", "dec5": "@@assets/webp/0aab354818ae1799.webp@@", "dec2": "@@assets/webp/a173ef4715bb0d25.webp@@", "dec3": "@@assets/webp/7260cf3d661a77a6.webp@@"});
 Object.assign(voice,{"flower rug": "@@assets/mp3/177cf32263b841c0.mp3@@", "Put the flower rug by the chair.": "@@assets/mp3/8c21690afa237e18.mp3@@", "side table": "@@assets/mp3/062380bd390b2d5f.mp3@@", "Leave the book on the side table.": "@@assets/mp3/1622d6db74614349.mp3@@", "armchair": "@@assets/mp3/369e608fb6c7d84f.mp3@@", "I like to read in this armchair.": "@@assets/mp3/07f061e18fd30582.mp3@@", "floor lamp": "@@assets/mp3/34b940f86d10ca9d.mp3@@", "Turn on the floor lamp, please.": "@@assets/mp3/35cb2da4f4c5a4a1.mp3@@", "potted plant": "@@assets/mp3/52b9734a01013bb9.mp3@@", "The potted plant needs water.": "@@assets/mp3/e24d84ad3880238b.mp3@@", "toy chest": "@@assets/mp3/f6bea6f6e0bfd3b4.mp3@@", "Put your toys in the toy chest.": "@@assets/mp3/34dc56b9e77165f6.mp3@@"});
-const homeDecor=()=>s.decor??={owned:[0],rooms:[[],[],[]]}
+// rooms has a fourth list once the nursery is built (room 3); older saves have three.
+function homeDecor(){
+ const data=s.decor??={owned:[0],rooms:[[],[],[]]}
+ if(hasNursery()&&!data.rooms[3])data.rooms[3]=[]
+ return data
+}
 const decorSlots=[
  [[24,68],[37,69],[63,69],[76,68],[21,80],[35,80],[50,80],[65,80],[79,80]],
  [[25,72],[37,65],[64,65],[76,69],[20,81],[34,79],[50,80],[66,79],[80,81]],
- [[25,71],[38,67],[62,67],[75,70],[21,80],[34,80],[50,81],[66,80],[79,80]]
+ [[25,71],[38,67],[62,67],[75,70],[21,80],[34,80],[50,81],[66,80],[79,80]],
+ [[25,72],[37,65],[63,65],[76,70],[20,81],[34,79],[50,80],[66,79],[80,81]]
 ]
 let decorDraft=null
 function itemPlace(item){
@@ -13,7 +19,7 @@ function itemPlace(item){
  const room=rooms.findIndex(list=>list.some(entry=>entry.item===item))
  return room<0?null:{room,...rooms[room].find(entry=>entry.item===item)}
 }
-function decorRoom(){return indoors&&indoors.room<=s.house?indoors.room:null}
+function decorRoom(){return indoors&&ownsRoom(indoors.room)?indoors.room:null}
 function openDecor(){
  if(indoors){decorCatalog();return}
  browseHomeDecor()
@@ -27,7 +33,7 @@ function decorShop(){
  <button class="primary" onclick="${decorRoom()!==null?'decorCatalog()':'browseHomeDecor()'}">ไปจัดของที่บ้าน</button>`,currency())
 }
 function browseHomeDecor(){
- if(indoors&&indoors.room>s.house){enterHouse(s.house,s.house);decorCatalog();return}
+ if(indoors&&!ownsRoom(indoors.room)){enterHouse(s.house,s.house);decorCatalog();return}
  if(region)map()
  if(!indoors){
   walkTo(12,()=>{enterHouse(s.house,s.house);decorCatalog()})
@@ -67,8 +73,8 @@ function decorWord(i){
  const item=decorItems[i]
  show(31,'คำศัพท์ของแต่งบ้าน',`<div class="title">${pic('dec'+i,'quizArt')}
   <h3 lang="en">${item.en}</h3><p>${item.th}</p>
-  <button class="link" onclick="play(decorItems[${i}].en)">ฟังคำศัพท์</button></div>
-  ${bubble(item.line,item.thai)}<button class="soft" onclick="decorCatalog()">กลับไปตกแต่งห้อง</button>`)
+  ${voice[item.en]?`<button class="link" onclick="play(decorItems[${i}].en)">ฟังคำศัพท์</button>`:''}</div>
+  ${bubble(item.line,item.thai,!!voice[item.line])}<button class="soft" onclick="decorCatalog()">กลับไปตกแต่งห้อง</button>`)
  if(s.auto)play()
 }
 function decorateMarkup(room,entry,preview=false){
@@ -77,7 +83,7 @@ function decorateMarkup(room,entry,preview=false){
  return `<span class="decorSprite${cls}${preview?' decorGhost':''}" aria-hidden="true" style="left:${x}%;top:${y}%;width:${item.width}%;z-index:${item.flat?1:Math.round(y*10)}">${pic('dec'+entry.item,entry.flip?'decorMirror':'')}</span>`
 }
 function floorProps(room){
- if(room>s.house)return []
+ if(!ownsRoom(room))return []
  return homeDecor().rooms[room]
 }
 function renderDecor(){
@@ -119,7 +125,7 @@ function decorEditor(){
  const options=decorSlots[room].map(([x,y],index)=>decorSpotFits(room,item,index)?
  `<button class="decorPoint" style="left:${x}%;top:${y}%" aria-label="จุดวาง ${index+1}" aria-pressed="${slot===index}" onclick="decorChoose(${index})">${slot===index?'✓':''}</button>`:'').join('')
  show(12,decorItems[item].th,`
- <div class="decorMap" aria-label="แผนผัง${cottageRooms[room]}" style="background-image:url(${art['inside'+room]})">
+ <div class="decorMap" aria-label="แผนผัง${cottageRooms[room]}" style="${roomPicture(room)}">${room===3?nurseryProps():''}
   ${existing}${slot===null?'':decorateMarkup(room,decorDraft,true)}${options}</div>
  <p>${slot===null?'แตะจุดว่างบนพื้นเพื่อเลือกตำแหน่ง':cottageRooms[room]+' · จุดวาง '+(slot+1)}${placed&&placed.room!==room?' · ย้ายมาจาก'+cottageRooms[placed.room]:''}</p>
  <div class="duos"><button class="soft" onclick="decorTurn()" ${slot===null?'disabled':''}>กลับด้าน</button>

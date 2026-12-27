@@ -71,7 +71,9 @@ with sync_playwright() as pw:
     p(answer)
     assert '+1 ครอบครัว' in text(page) and p('s.family.pts') == 3
     saved = p('JSON.parse(JSON.stringify(s))')
-    assert p('t=>dailyValidateBackup(t).family', saved) == {'home': True, 'pts': 3}
+    point = 't=>{const f=dailyValidateBackup(t).family;return [f.home,f.pts]}'
+    assert p(point, saved) == [True, 3]
+    assert p(point, {**saved, 'family': {'home': True, 'pts': 3}}) == [True, 3], 'a save of 0.23.0-a'
     for bad in ({'home': 1, 'pts': 0}, {'home': True, 'pts': 8}, {'home': False, 'pts': 2}, [], None):
         assert p('t=>{try{dailyValidateBackup(t);return false}catch{return true}}', {**saved, 'family': bad}), bad
     assert p('t=>{try{dailyValidateBackup(t);return false}catch{return true}}', {**saved, 'love': {**saved['love'], 'wed': 0}})
@@ -87,9 +89,9 @@ with sync_playwright() as pw:
     p('loveLeave(4)')
     assert 'จะย้ายออก' in text(page)
     p('loveLeave(4,1)')
-    assert page.locator('.roomSpouse').count() == 0 and p('s.family') == {'home': False, 'pts': 0}
+    assert page.locator('.roomSpouse').count() == 0 and p('[s.family.home,s.family.pts]') == [False, 0]
     after = p('JSON.parse(JSON.stringify(s))')
-    assert p('t=>dailyValidateBackup(t).family', after) == {'home': False, 'pts': 0}
+    assert p(point, after) == [False, 0]
     xp = p('s.growth.xp')
     p('Object.assign(s.love,{partner:4,tie:15,prep:3,wed:dailyState().day});meet(4)')
     assert page.get_by_role('button', name='ชวนมาอยู่ด้วยกัน').is_disabled(), 'not on the wedding day'
