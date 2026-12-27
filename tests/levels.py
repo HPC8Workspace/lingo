@@ -249,7 +249,7 @@ with sync_playwright() as pw:
         lambda g: g.update(got=[]),
         lambda g: g['today']['by'].update({'cheat': 1}), lambda g: g['today']['by'].update({'replay': 99}),
         lambda g: g['today'].update(day=-1), lambda g: g['today'].update(day=10**7), lambda g: g.pop('today'),
-        lambda g: g.update(open=[9]), lambda g: g.update(open=[0, 1, 2, 3, 0]), lambda g: g.update(open='all'),
+        lambda g: g.update(open=[4]), lambda g: g.update(open=[8]), lambda g: g.update(open=[0, 1, 2, 3, 9, 0]), lambda g: g.update(open='all'),
     ]
     results = [variant(change) for change in bad]
     assert results == [False] * len(bad), results
