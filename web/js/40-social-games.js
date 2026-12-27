@@ -1,7 +1,7 @@
 function social(){
  love()
  show(29,'เพื่อนต่างเมือง',`<div class="grid suitors">${lovers.map((_,d)=>loveCard(d)).join('')}</div>
- <small>คุยวันนี้ ช่วยหาของ หรือให้ดอกไม้ ได้ความสนิทคนละ 1 แต้มต่อวัน จะเป็นเพื่อนหรือคนรักก็ได้</small><button class="soft" onclick="loveAlbum()">สมุดภาพ</button>${backFun}`)
+ <small>คุยวันนี้ ช่วยหาของ หรือให้ดอกไม้ ได้ความสนิทคนละ 1 แต้มต่อวัน จะเป็นเพื่อนหรือคนรักก็ได้</small>${familyLink()}<button class="soft" onclick="loveAlbum()">สมุดภาพ</button>${backFun}`)
 }
 const loveMeter=d=>`<span class="loveMeter">${[0,1,2,3,4].map(i=>pic(29,i>=loveHearts(d)?'dim':'')).join('')}${s.love?.adult&&s.dates.includes(d)?' ✓':''}</span>`
 const couple=(d,evening=false)=>`<div class="stage duoScene ${evening?'evening':''}" style="background-image:url(${art['place'+d%4]})"><span class="stageGuy">${pic(lovers[d].art)}<b>${lovers[d].name}</b></span>${evening?pic(29,'floatingLove'):''}<span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span></div>`

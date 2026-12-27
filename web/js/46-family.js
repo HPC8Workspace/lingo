@@ -1,8 +1,8 @@
 // V0.23: the husband or wife moves in, stands in the room of that time of the day, the family points (one a real day, with
 // today's talk) and the nursery. Everything saved is in s.family. Parting is loveLeave() in 43-love-scene.js, which calls
-// familyLeave(): the partner goes, the nursery stays.
+// familyLeave(): the partner goes, the nursery and the children (48-kids.js) stay.
 const familyMax=7
-const familyFresh=()=>({home:false,pts:0,room:false})
+const familyFresh=()=>({home:false,pts:0,room:false,stork:'',kids:[]})
 function family(){
  const f=s.family??={}
  for(const [k,v] of Object.entries(familyFresh()))if(f[k]===undefined)f[k]=v
@@ -22,7 +22,8 @@ const familyHello=[
 // ---- Moving in: from the day (in the game) after the wedding, in a house of any size.
 const moveInOpen=d=>lovePartner(d)&&!!s.love.wed&&!familyHome()&&dailyState().day>s.love.wed
 function familyButton(d){
- if(!lovePartner(d)||!s.love.wed||familyHome())return ''
+ if(!lovePartner(d)||!s.love.wed)return ''
+ if(familyHome())return storkButton()+familyLink()
  return moveInOpen(d)?`<button class="primary pink" onclick="moveIn(${d})">${pic(12,'inline')} ชวนมาอยู่ด้วยกัน</button>`:
   `<button class="soft" disabled>${pic(12,'inline')} ชวนมาอยู่ด้วยกันได้หลังตื่นนอนพรุ่งนี้</button>`
 }
@@ -53,7 +54,7 @@ function moveInDone(){
  <p class="title">${lovers[d].name} ย้ายมาอยู่บ้านคุณแล้ว คุยกันวันละครั้งได้แต้มครอบครัว</p>
  <button class="primary" onclick="familyVisit()">ดูที่บ้าน</button>${goBack(d,'กลับ')}`)
  if(s.auto)play()
- spousePlace()
+ homePeople()
 }
 function familyVisit(){
  if(region)map()
@@ -61,13 +62,13 @@ function familyVisit(){
 }
 // Today's talk at home. Says whether a point was added; called by loveWarm() after the day's limit was counted.
 function familyPoint(){
- if(!familyHome()||s.family.pts>=familyMax)return
+ if(!familyGrows()||s.family.pts>=familyMax)return
  s.family.pts++
 }
-const familyBar=()=>`<div class="warmBar"><small>แต้มครอบครัว ${s.family.pts}/${familyMax} ${s.family.pts<familyMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${s.family.pts*100/familyMax}%"></i></div></div>`
+const familyBar=()=>!familyGrows()?'':`<div class="warmBar"><small>แต้มครอบครัว ${s.family.pts}/${familyMax} ${s.family.pts<familyMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${s.family.pts*100/familyMax}%"></i></div></div>`
 function familyLeave(){
- if(s.family)Object.assign(s.family,{home:false,pts:0})
- spousePlace()
+ if(s.family)Object.assign(s.family,{home:false,pts:0,stork:''})
+ homePeople()
 }
 
 // ---- In the house. Mornings in the living room, afternoons in the greenhouse if there is one, nights in the bedroom.
@@ -75,10 +76,11 @@ const spouseRoom=()=>[0,s.house>=2?2:0,s.house>=1?1:0][dailyState().period]
 // Places on the floor away from the word stars and the door, the first one beside the player's own so that a narrow screen
 // shows it at once. The first one with no furniture in front is used.
 const spouseSpots=[[[41,65],[61,65],[83,65]],[[41,64],[60,64],[70,64]],[[41,65],[59,65],[84,65]]]
-function spouseSpot(room){
- const things=floorProps(room).filter(e=>!decorItems[e.item].flat).map(e=>decorSlots[room][e.slot])
- return spouseSpots[room].find(([x,y])=>!things.some(([tx,ty])=>Math.abs(tx-x)<9&&ty>=y-2&&ty<y+13))||spouseSpots[room][0]
-}
+const homeSpotFree=(room,[x,y])=>!floorProps(room).some(e=>{
+ const [tx,ty]=decorSlots[room][e.slot]
+ return !decorItems[e.item].flat&&Math.abs(tx-x)<9&&ty>=y-2&&ty<y+13
+})
+const spouseSpot=room=>spouseSpots[room].find(spot=>homeSpotFree(room,spot))||spouseSpots[room][0]
 // Walks up to somebody in the room, then opens the talk. With furniture all around it opens from where the player stands.
 function homeApproach(x,y,talk){
  const to=inBounds(x+(x>50?-9:9),y+4,indoors.room)
@@ -101,8 +103,8 @@ function spousePlace(){
 function spouseTalk(){
  if(!familyHome())return
  const d=s.love.partner,state=dailyState(),list=familyHello[state.period],line=list[state.day%list.length]
- loveShow(d,lovers[d].name+' · ที่บ้าน',`${bubble(...line,loveHas(d,line[0]))}${familyBar()}
- <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button><button class="soft" onclick="meet(${d})">หน้าของ ${lovers[d].name}</button><button class="soft" onclick="closePanel()">ไว้คุยกันใหม่</button>`)
+ loveShow(d,lovers[d].name+' · ที่บ้าน',`${bubble(...line,loveHas(d,line[0]))}${familyBar()}${storkButton()}
+ <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button><button class="soft" onclick="meet(${d})">หน้าของ ${lovers[d].name}</button>${familyLink()}<button class="soft" onclick="closePanel()">ไว้คุยกันใหม่</button>`)
  if(s.auto)play()
 }
 

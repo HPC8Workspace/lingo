@@ -1,0 +1,30 @@
+// V0.23: the sentences about the stork and the children, the same as in docs/v0.23-lines.md. Data only, no logic.
+// A row is like those of 41-love-lines.js: [sentence, Thai, right reply, Thai, wrong reply, key].
+// The husband or wife says the first sentence, the player answers. first = the first child, second = one more child.
+const storkRows=[
+ {talk:[['Do you want to have a child someday?','วันหนึ่งคุณอยากมีลูกไหม','Yes, I would love that.','อยากมี ฉันยินดีเลย','It costs ten coins.','yes|love|would like|want|of course|i do'],
+  ['Are you ready to be a parent?','คุณพร้อมเป็นพ่อแม่หรือยัง','I am ready. We can do it together.','พร้อมแล้ว เราทำด้วยกันได้','She is my sister.','ready|together|yes|i am']],
+  letter:['','','Please bring us a little one to love.','ช่วยพาเด็กน้อยมาให้เรารักด้วยนะ','The shop closes at five.','bring us|little one|a child|a baby']},
+ {talk:[['Would you like one more child?','คุณอยากมีลูกอีกคนไหม','Yes, one more would be lovely.','อยากมี อีกคนคงดีมากเลย','I wake up at six.','yes|one more|another|lovely|love|of course'],
+  ['Will our little one like having company?','ลูกเราจะชอบมีเพื่อนเล่นไหม','Yes, they can play together.','ชอบสิ จะได้เล่นด้วยกัน','I had eggs and toast.','yes|play|together|friend|fun']],
+  letter:['','','Please bring us one more little one.','ช่วยพาเด็กน้อยมาให้เราอีกคนนะ','My favorite color is green.','bring us|little one|one more|another']}
+]
+const storkSay={write:["Let's write a letter to the stork.",'มาเขียนจดหมายถึงนกกระสากัน'],sent:['I can hardly wait!','แทบรอไม่ไหวแล้ว'],
+ wait:["That's okay. We are happy as we are.",'ไม่เป็นไรเลย ตอนนี้เราก็มีความสุขดีอยู่แล้ว'],here:['Look! The stork is here!','ดูสิ นกกระสามาแล้ว']}
+const storkHello=['Come and say hello.','มาทักทายกันสิ','Welcome home, little one.','ยินดีต้อนรับกลับบ้านนะเด็กน้อย','It costs ten coins.','welcome|hello|hi|little one']
+const kidNames={f:['Lily','Bella','Rosie','Daisy'],m:['Max','Toby','Oliver','Sunny']}
+// Care of the baby: two versions of each, two rows and a closing line.
+const babyCare={
+ milk:[{rows:[['The baby is hungry. What should we do?','ลูกหิวแล้ว ทำยังไงดี',"Let's warm up some milk.",'มาอุ่นนมกันเถอะ','The shop closes at five.','milk|warm|bottle|feed'],
+   ['Is the milk too hot?','นมร้อนไปไหม','No, it is just right.','ไม่ร้อน กำลังดีเลย','She is my sister.','just right|warm|no|not|ok|okay|good|fine']],end:['Look, the bottle is empty!','ดูสิ กินหมดขวดเลย']},
+  {rows:[['I think the baby is hungry again.','ฉันว่าลูกหิวอีกแล้ว','I will hold the baby. You get the bottle.','ฉันอุ้มลูกเอง คุณไปหยิบขวดนมนะ','My favorite color is green.','hold|bottle|milk|feed|get'],
+   ['Here you are. Be careful.','นี่จ้ะ ระวังนะ','Slowly, little one. There is plenty.','ค่อย ๆ นะเด็กน้อย มีอีกเยอะเลย','It costs ten coins.','slowly|slow|plenty|careful|thank']],end:['Good job! Time for a little burp.','เก่งมาก ถึงเวลาเรอแล้ว']}],
+ sleep:[{rows:[["It's getting late. Is the baby sleepy?",'เริ่มดึกแล้ว ลูกง่วงหรือยัง',"Yes, let's sing a song.",'ง่วงแล้ว มาร้องเพลงกัน','It costs ten coins.','yes|sing|song|sleepy|tired|bed'],
+   ['The baby is closing both eyes.','ลูกกำลังหลับตาแล้ว','Good night. Sleep tight.','ราตรีสวัสดิ์ หลับให้สบายนะ','I had eggs and toast.','good night|sleep|sweet dreams|night']],end:['Shh. The baby is asleep.','ชู่ว์ ลูกหลับแล้ว']},
+  {rows:[['The moon is up. What does the baby need?','พระจันทร์ขึ้นแล้ว ลูกต้องการอะไรนะ','A soft blanket and a quiet room.','ผ้าห่มนุ่ม ๆ กับห้องเงียบ ๆ','I wake up at six.','blanket|quiet|sleep|bed|song'],
+   ['Should I turn off the light?','ปิดไฟเลยไหม','Yes, but leave the small lamp on.','ปิดเลย แต่เปิดโคมไฟดวงเล็กไว้นะ','The shop closes at five.','yes|lamp|leave|light|please']],end:['Sweet dreams, little one.','ฝันดีนะเด็กน้อย']}],
+ peek:[{rows:[['The baby wants to play. Where are you?','ลูกอยากเล่น คุณอยู่ไหน',"Peekaboo! I'm right here.",'จ๊ะเอ๋ อยู่นี่ไง','I wake up at six.','peekaboo|here|peek|boo'],
+   ['What a big smile! Do it again!','ยิ้มกว้างเลย เล่นอีกสิ','Where is my nose? Here it is!','จมูกอยู่ไหนนะ อยู่นี่เอง','The shop closes at five.','nose|here|where|again|peekaboo|eyes|ears']],end:['The baby is laughing so much!','ลูกหัวเราะใหญ่เลย']},
+  {rows:[['Look, the baby is reaching for the toy duck.','ดูสิ ลูกเอื้อมหาเป็ดของเล่น','Here comes the duck! Quack, quack!','เป็ดมาแล้ว ก้าบ ก้าบ','She is my sister.','duck|quack|here'],
+   ['The baby wants you to hide again.','ลูกอยากให้คุณซ่อนอีก','One, two, three, peekaboo!','หนึ่ง สอง สาม จ๊ะเอ๋','I had eggs and toast.','peekaboo|three|one two|peek|boo']],end:['What a happy baby! I love that laugh.','ลูกอารมณ์ดีจัง ฉันชอบเสียงหัวเราะนี้']}]
+}
