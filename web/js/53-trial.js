@@ -25,6 +25,8 @@ function trialPanel(){
  <button class="soft" onclick="trialWed()">แต่งงานกับแฟนเลย</button>
  <button class="soft" onclick="trialFamily()">แต้มครอบครัว +3</button>
  <button class="soft" onclick="trialNursery()">สร้างห้องเด็กเลย</button>
+ <button class="soft" onclick="trialStork()">นกกระสามาเลย</button>
+ <button class="soft" onclick="trialCare()">แต้มดูแลลูก +5</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -78,5 +80,18 @@ function trialFamily(){
 function trialNursery(){
  s.house=Math.max(1,s.house);family().room=true
  save();trialPanel();msg('มีบ้านสองชั้นและห้องเด็กแล้ว')
+}
+function trialStork(){
+ if(!familyHome())return msg('คู่สมรสยังไม่ได้ย้ายเข้าบ้าน')
+ if(kids().length>=kidMax||!kids().every(kidBig))return msg('ลูกคนแรกต้องเป็นเด็กเล็กก่อน และมีได้ 2 คน')
+ s.house=Math.max(1,s.house)
+ Object.assign(family(),{room:true,stork:'2000-01-01',pts:0})
+ save();closePanel();storkArrive()
+}
+function trialCare(){
+ const k=kids().find(x=>!kidBig(x))
+ if(!k)return msg('ไม่มีทารกตอนนี้')
+ k.care=Math.min(kidGrow-1,k.care+5)                   // the last point is always earned by an activity
+ save();trialPanel();msg('ดูแล '+k.care+'/'+kidGrow)
 }
 function trialSleep(){closePanel();goSleep()}

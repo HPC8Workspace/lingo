@@ -100,11 +100,11 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery)$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery|kid[01])$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
-  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|love|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|love|kid|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
    open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
  }
@@ -127,9 +127,16 @@ function dailyValidateBackup(progress){
   const v=progress.family
   if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.home!=='boolean')invalid()
   const yes=x=>x===undefined?false:typeof x==='boolean'?x:invalid()
-  const made={home:v.home,pts:integer(v.pts,0,7),room:yes(v.room)}
+  const made={home:v.home,pts:integer(v.pts,0,7),room:yes(v.room),stork:v.stork===undefined?'':typeof v.stork==='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(v.stork)?v.stork:invalid(),
+   kids:array(v.kids===undefined?[]:v.kids,kidMax,k=>{
+    if(!k||typeof k!=='object'||typeof k.name!=='string'||!startName.test(k.name)||k.name!==k.name.trim()||!['f','m'].includes(k.sex))invalid()
+    return {name:k.name,sex:k.sex,hair:integer(k.hair,0,3),tone:integer(k.tone,0,5),care:integer(k.care,0,kidGrow),
+     day:integer(k.day,1,integer(progress.daily?.day??1,1,1000000)),words:[...new Set(array(k.words,words.length,n=>integer(n,0,words.length-1)))]}
+   })}
   if(made.home?!result.love?.wed:made.pts)invalid()
-  if(made.room&&!result.house)invalid()
+  if(made.room&&!result.house||!made.room&&(made.kids.length||made.stork)||made.stork&&!made.home)invalid()
+  // One baby at a time, and no letter while there is a baby or two children.
+  if((made.kids[1]||made.stork)&&made.kids[0]&&made.kids[0].care<kidGrow||made.stork&&made.kids.length>=kidMax)invalid()
   result.family=made
  }
  if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}

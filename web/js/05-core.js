@@ -4,7 +4,7 @@ const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img 
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
-const appVersion='0.23.0-b'
+const appVersion='0.23.0-c'
 // The build number of the GitHub Actions run that made this app. pack.py writes it in; a local build has none.
 const buildRun='@@run@@'
 // True only in a test build (package th.lingotown.adventure.trial). pack.py leaves the test panel out of every other build.
@@ -61,7 +61,7 @@ world.innerHTML='<div class="map">'+loc.map((p,i)=>{
 let name=i===4?'My Home':places[i][0]
 let status=i===4?'':cleared(i)?33:i===3&&count()<3?32:null   // the lesson tick: for good, never resets
 // Today's shift (resets when the player sleeps): a small "งาน" chip, a small tick once it is paid today.
-const shift=i<3?(jobPaid(i)?'<span class="jobChip done" role="img" aria-label="กะงานวันนี้ทำแล้ว">✓</span>':'<span class="jobChip">งาน</span>'):''
+const shift=i<3?(jobPaid(i)?'<span class="jobChip done" role="img" aria-label="กะงานวันนี้ทำแล้ว">✓</span>':'<span class="jobChip">งาน</span>'):i===4&&storkHere()?'<span class="jobChip stork">นกกระสามาแล้ว</span>':''
 return '<button class="spot" style="'+xy(p)+'" onclick="visit('+i+')" aria-label="'+name+(i<3&&!jobPaid(i)?' · มีงานวันนี้':'')+'"><span class="tag">'+pic(p[4],i===0?'wide':'')+name+shift+(status?pic(status,'status'):'')+'</span></button>'}).join('')+
 npc(0,[32.6,46.2,36,49.3])+npc(1,[68.7,45.8,63,49.3])+npc(2,[68.4,68.8,62,78.8])+npc(4,[50,77.7,50,70.3])+
 dots.map(([x,y],i)=>'<i class="shine" style="--x:'+x+'%;--y:'+y+'%;--d:-'+(i*.63)+'s"></i>').join('')+'</div>'+

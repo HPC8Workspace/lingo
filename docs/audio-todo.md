@@ -444,3 +444,54 @@
 | The moon lamp helps me sleep. | ljspeech | ของแต่ง | ในโค้ด |
 | play tent | ljspeech | ของแต่ง | ในโค้ด |
 | Let's read a story in the play tent. | ljspeech | ของแต่ง | ในโค้ด |
+
+## V0.23 นกกระสาและทารก (PR C)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Do you want to have a child someday? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | ในโค้ด |
+| Yes, I would love that. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | ในโค้ด |
+| Are you ready to be a parent? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | ในโค้ด |
+| I am ready. We can do it together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | ในโค้ด |
+| Please bring us a little one to love. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนแรก | ในโค้ด |
+| Would you like one more child? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
+| Yes, one more would be lovely. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
+| Will our little one like having company? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
+| Yes, they can play together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
+| Please bring us one more little one. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนที่สอง | ในโค้ด |
+| Let's write a letter to the stork. | ljspeech + joe | คู่สมรสชวนเขียนจดหมาย | ในโค้ด |
+| I can hardly wait! | ljspeech + joe | ก่อนส่งจดหมาย | ในโค้ด |
+| That's okay. We are happy as we are. | ljspeech + joe | ยังไม่พร้อม | ในโค้ด |
+| Look! The stork is here! | ljspeech + joe | นกกระสามาถึง | ในโค้ด |
+| Come and say hello. | ljspeech + joe | นกกระสามาถึง | ในโค้ด |
+| Welcome home, little one. | ljspeech + joe | ผู้เล่นทักทาย | ในโค้ด |
+| The baby is hungry. What should we do? | ljspeech + joe | ป้อนนม | ในโค้ด |
+| Let's warm up some milk. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
+| Is the milk too hot? | ljspeech + joe | ป้อนนม | ในโค้ด |
+| No, it is just right. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
+| Look, the bottle is empty! | ljspeech + joe | ป้อนนม จบ | ในโค้ด |
+| I think the baby is hungry again. | ljspeech + joe | ป้อนนม | ในโค้ด |
+| I will hold the baby. You get the bottle. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
+| Here you are. Be careful. | ljspeech + joe | ป้อนนม | ในโค้ด |
+| Slowly, little one. There is plenty. | ljspeech + joe | ป้อนนม ผู้เล่นพูด | ในโค้ด |
+| Good job! Time for a little burp. | ljspeech + joe | ป้อนนม จบ | ในโค้ด |
+| It's getting late. Is the baby sleepy? | ljspeech + joe | กล่อมนอน | ในโค้ด |
+| Yes, let's sing a song. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
+| The baby is closing both eyes. | ljspeech + joe | กล่อมนอน | ในโค้ด |
+| Good night. Sleep tight. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
+| Shh. The baby is asleep. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
+| The moon is up. What does the baby need? | ljspeech + joe | กล่อมนอน | ในโค้ด |
+| A soft blanket and a quiet room. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
+| Should I turn off the light? | ljspeech + joe | กล่อมนอน | ในโค้ด |
+| Yes, but leave the small lamp on. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
+| Sweet dreams, little one. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
+| The baby wants to play. Where are you? | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
+| Peekaboo! I'm right here. | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
+| What a big smile! Do it again! | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
+| Where is my nose? Here it is! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
+| The baby is laughing so much! | ljspeech + joe | จ๊ะเอ๋ จบ | ในโค้ด |
+| Look, the baby is reaching for the toy duck. | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
+| Here comes the duck! Quack, quack! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
+| The baby wants you to hide again. | ljspeech + joe | จ๊ะเอ๋ | ในโค้ด |
+| One, two, three, peekaboo! | ljspeech + joe | จ๊ะเอ๋ ผู้เล่นพูด | ในโค้ด |
+| What a happy baby! I love that laugh. | ljspeech + joe | จ๊ะเอ๋ จบ | ในโค้ด |
