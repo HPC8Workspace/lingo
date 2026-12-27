@@ -5,9 +5,9 @@ const storkRows=[
  {talk:[['Do you want to have a child someday?','วันหนึ่งคุณอยากมีลูกไหม','Yes, I would love that.','อยากมี ฉันยินดีเลย','It costs ten coins.','yes|love|would like|want|of course|i do'],
   ['Are you ready to be a parent?','คุณพร้อมเป็นพ่อแม่หรือยัง','I am ready. We can do it together.','พร้อมแล้ว เราทำด้วยกันได้','She is my sister.','ready|together|yes|i am']],
   letter:['','','Please bring us a little one to love.','ช่วยพาเด็กน้อยมาให้เรารักด้วยนะ','The shop closes at five.','bring us|little one|a child|a baby']},
- {talk:[['Would you like one more child?','คุณอยากมีลูกอีกคนไหม','Yes, one more would be lovely.','อยากมี อีกคนคงดีมากเลย','I wake up at six.','yes|one more|another|lovely|love|of course'],
+ {talk:[['Would you like to have another child?','คุณอยากมีลูกอีกคนไหม','Yes, one more would be lovely.','อยากมี อีกคนคงดีมากเลย','I wake up at six.','yes|one more|another|lovely|love|of course'],
   ['Will our little one like having company?','ลูกเราจะชอบมีเพื่อนเล่นไหม','Yes, they can play together.','ชอบสิ จะได้เล่นด้วยกัน','I had eggs and toast.','yes|play|together|friend|fun']],
-  letter:['','','Please bring us one more little one.','ช่วยพาเด็กน้อยมาให้เราอีกคนนะ','My favorite color is green.','bring us|little one|one more|another']}
+  letter:['','','Please bring us another little one.','ช่วยพาเด็กน้อยมาให้เราอีกคนนะ','My favorite color is green.','bring us|little one|one more|another']}
 ]
 const storkSay={write:["Let's write a letter to the stork.",'มาเขียนจดหมายถึงนกกระสากัน'],sent:['I can hardly wait!','แทบรอไม่ไหวแล้ว'],
  wait:["That's okay. We are happy as we are.",'ไม่เป็นไรเลย ตอนนี้เราก็มีความสุขดีอยู่แล้ว'],here:['Look! The stork is here!','ดูสิ นกกระสามาแล้ว']}
@@ -20,7 +20,7 @@ const babyCare={
   {rows:[['I think the baby is hungry again.','ฉันว่าลูกหิวอีกแล้ว','I will hold the baby. You get the bottle.','ฉันอุ้มลูกเอง คุณไปหยิบขวดนมนะ','My favorite color is green.','hold|bottle|milk|feed|get'],
    ['Here you are. Be careful.','นี่จ้ะ ระวังนะ','Slowly, little one. There is plenty.','ค่อย ๆ นะเด็กน้อย มีอีกเยอะเลย','It costs ten coins.','slowly|slow|plenty|careful|thank']],end:['Good job! Time for a little burp.','เก่งมาก ถึงเวลาเรอแล้ว']}],
  sleep:[{rows:[["It's getting late. Is the baby sleepy?",'เริ่มดึกแล้ว ลูกง่วงหรือยัง',"Yes, let's sing a song.",'ง่วงแล้ว มาร้องเพลงกัน','It costs ten coins.','yes|sing|song|sleepy|tired|bed'],
-   ['The baby is closing both eyes.','ลูกกำลังหลับตาแล้ว','Good night. Sleep tight.','ราตรีสวัสดิ์ หลับให้สบายนะ','I had eggs and toast.','good night|sleep|sweet dreams|night']],end:['Shh. The baby is asleep.','ชู่ว์ ลูกหลับแล้ว']},
+   ["The baby's eyes are closing.",'ลูกเริ่มหลับตาแล้ว','Good night. Sleep tight.','ราตรีสวัสดิ์ หลับให้สบายนะ','I had eggs and toast.','good night|sleep|sweet dreams|night']],end:['Quiet now. The baby is asleep.','เบา ๆ นะ ลูกหลับแล้ว']},
   {rows:[['The moon is up. What does the baby need?','พระจันทร์ขึ้นแล้ว ลูกต้องการอะไรนะ','A soft blanket and a quiet room.','ผ้าห่มนุ่ม ๆ กับห้องเงียบ ๆ','I wake up at six.','blanket|quiet|sleep|bed|song'],
    ['Should I turn off the light?','ปิดไฟเลยไหม','Yes, but leave the small lamp on.','ปิดเลย แต่เปิดโคมไฟดวงเล็กไว้นะ','The shop closes at five.','yes|lamp|leave|light|please']],end:['Sweet dreams, little one.','ฝันดีนะเด็กน้อย']}],
  peek:[{rows:[['The baby wants to play. Where are you?','ลูกอยากเล่น คุณอยู่ไหน',"Peekaboo! I'm right here.",'จ๊ะเอ๋ อยู่นี่ไง','I wake up at six.','peekaboo|here|peek|boo'],
@@ -50,7 +50,7 @@ const toddlerCare={
    rows:[['Did the bear eat it all?','หมีกินหมดเลยไหม','No, he shared it with his friends.','ไม่ เขาแบ่งให้เพื่อน ๆ','My favorite color is green.','shared|share|friends|no'],
     ['Were his friends happy?','เพื่อน ๆ ดีใจไหม','Very happy. They had a party together.','ดีใจมาก พวกเขาจัดปาร์ตี้ด้วยกัน','The shop closes at five.','happy|party|together|yes']],end:['One more story, please!','ขออีกเรื่องนะ']},
   {open:['A slow turtle wanted to see the ocean.','เต่าตัวช้าอยากเห็นทะเล'],
-   rows:[['Is the ocean far away?','ทะเลอยู่ไกลไหม','Yes, but he walked a little every day.','ไกล แต่เขาเดินวันละนิดทุกวัน','It costs ten coins.','yes|walked|every day|little|far'],
+   rows:[['Was the ocean far away?','ทะเลอยู่ไกลไหม','Yes, but he walked a little every day.','ไกล แต่เขาเดินวันละนิดทุกวัน','It costs ten coins.','yes|walked|every day|little|far'],
     ['Did he get there?','เขาไปถึงไหม','He did! The water was warm and blue.','ถึงสิ น้ำอุ่นและเป็นสีฟ้า','I had eggs and toast.','he did|yes|water|blue|warm']],end:['That was a good story. Good night!','นิทานสนุกจัง ราตรีสวัสดิ์']}],
  tidy:[{rows:[['Where does the toy duck go?','เป็ดของเล่นเก็บตรงไหน','Put it in the toy box, please.','เก็บในกล่องของเล่นนะ','I wake up at six.','toy box|box'],
    ['And this book?','แล้วหนังสือเล่มนี้ล่ะ','That goes on the shelf.','เล่มนั้นวางบนชั้นนะ','She is my sister.','shelf']],end:['All clean! Look at my room!','สะอาดหมดแล้ว ดูห้องหนูสิ']},

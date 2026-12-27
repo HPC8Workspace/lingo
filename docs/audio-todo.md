@@ -454,11 +454,11 @@
 | Are you ready to be a parent? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนแรก | ในโค้ด |
 | I am ready. We can do it together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนแรก | ในโค้ด |
 | Please bring us a little one to love. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนแรก | ในโค้ด |
-| Would you like one more child? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
+| Would you like to have another child? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
 | Yes, one more would be lovely. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
 | Will our little one like having company? | ljspeech + joe | คุยเรื่องครอบครัว ลูกคนที่สอง | ในโค้ด |
 | Yes, they can play together. | ljspeech + joe | ผู้เล่นตอบ ลูกคนที่สอง | ในโค้ด |
-| Please bring us one more little one. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนที่สอง | ในโค้ด |
+| Please bring us another little one. | ljspeech + joe | จดหมายถึงนกกระสา ลูกคนที่สอง | ในโค้ด |
 | Let's write a letter to the stork. | ljspeech + joe | คู่สมรสชวนเขียนจดหมาย | ในโค้ด |
 | I can hardly wait! | ljspeech + joe | ก่อนส่งจดหมาย | ในโค้ด |
 | That's okay. We are happy as we are. | ljspeech + joe | ยังไม่พร้อม | ในโค้ด |
@@ -477,9 +477,9 @@
 | Good job! Time for a little burp. | ljspeech + joe | ป้อนนม จบ | ในโค้ด |
 | It's getting late. Is the baby sleepy? | ljspeech + joe | กล่อมนอน | ในโค้ด |
 | Yes, let's sing a song. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| The baby is closing both eyes. | ljspeech + joe | กล่อมนอน | ในโค้ด |
+| The baby's eyes are closing. | ljspeech + joe | กล่อมนอน | ในโค้ด |
 | Good night. Sleep tight. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
-| Shh. The baby is asleep. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
+| Quiet now. The baby is asleep. | ljspeech + joe | กล่อมนอน จบ | ในโค้ด |
 | The moon is up. What does the baby need? | ljspeech + joe | กล่อมนอน | ในโค้ด |
 | A soft blanket and a quiet room. | ljspeech + joe | กล่อมนอน ผู้เล่นพูด | ในโค้ด |
 | Should I turn off the light? | ljspeech + joe | กล่อมนอน | ในโค้ด |
@@ -546,7 +546,7 @@
 | Were his friends happy? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
 | Very happy. They had a party together. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
 | A slow turtle wanted to see the ocean. | ljspeech + joe | นิทาน ผู้เล่นอ่าน | ในโค้ด |
-| Is the ocean far away? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
+| Was the ocean far away? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
 | Yes, but he walked a little every day. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |
 | Did he get there? | ljspeech | นิทาน ลูกถาม | ในโค้ด |
 | He did! The water was warm and blue. | ljspeech + joe | นิทาน ผู้เล่นตอบ | ในโค้ด |

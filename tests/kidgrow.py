@@ -152,11 +152,11 @@ with sync_playwright() as pw:
     p(answer)
     assert '+1 ครอบครัว' in text(page) and p('s.family.pts') == 1
     p('s.family.pts=7;storkTalk()')
-    assert 'Would you like one more child?' in text(page)
+    assert 'Would you like to have another child?' in text(page)
     p(answer)
     p(answer)
     p('kidScene.next()')
-    assert p('loveTask.right') == 'Please bring us one more little one.'
+    assert p('loveTask.right') == 'Please bring us another little one.'
     p(answer)
     p('kidScene.next()')
     p('s.family.stork="2001-01-01";storkArrive();kidScene.next()')
