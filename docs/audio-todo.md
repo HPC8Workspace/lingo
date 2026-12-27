@@ -570,17 +570,17 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| Train | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| The train leaves at nine. | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Ticket booth | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| You can buy a ticket at the ticket booth. | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Rowing boat | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| We crossed the lake in a rowing boat. | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Station clock | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| The station clock is five minutes fast. | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Bench | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Let's wait on the bench. | ljspeech | คำศัพท์สถานี | ในโค้ด |
-| Welcome to Lake Station! Take a look around. | ljspeech | Olive | ในโค้ด |
-| I need two tickets to Pine Hill. Where should I go? | ljspeech | Olive | ในโค้ด |
-| The last train has left. How can we cross the lake? | ljspeech | Olive | ในโค้ด |
-| Thank you for your help. Have a nice trip! | ljspeech | Olive | ในโค้ด |
+| Train | ljspeech | คำศัพท์สถานี | มีเสียง |
+| The train leaves at nine. | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Ticket booth | ljspeech | คำศัพท์สถานี | มีเสียง |
+| You can buy a ticket at the ticket booth. | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Rowing boat | ljspeech | คำศัพท์สถานี | มีเสียง |
+| We crossed the lake in a rowing boat. | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Station clock | ljspeech | คำศัพท์สถานี | มีเสียง |
+| The station clock is five minutes fast. | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Bench | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Let's wait on the bench. | ljspeech | คำศัพท์สถานี | มีเสียง |
+| Welcome to Lake Station! Take a look around. | ljspeech | Olive | มีเสียง |
+| I need two tickets to Pine Hill. Where should I go? | ljspeech | Olive | มีเสียง |
+| The last train has left. How can we cross the lake? | ljspeech | Olive | มีเสียง |
+| Thank you for your help. Have a nice trip! | ljspeech | Olive | มีเสียง |
