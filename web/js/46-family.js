@@ -1,0 +1,105 @@
+// V0.23 PR A: the husband or wife moves in, stands in the room of that time of the day, and the family points (one a real day,
+// with today's talk). Everything saved is in s.family. Parting is loveLeave() in 43-love-scene.js, which calls familyLeave().
+const familyMax=7
+const familyFresh=()=>({home:false,pts:0})
+function family(){
+ if(!s.family)s.family=familyFresh()
+ return s.family
+}
+const familyHome=()=>!!(s.family?.home&&s.love?.wed)
+// Sentences: docs/v0.23-lines.md. ask is a row like those of 41-love-lines.js.
+const familySay={ask:['','','Would you like to live with me?','มาอยู่ด้วยกันไหม','The shop closes at five.','live with me|live together|move in'],
+ yes:['Yes! I would love to.','ได้เลย ฉันอยากอยู่ด้วย'],in:['This feels like home already.','รู้สึกเหมือนเป็นบ้านแล้ว']}
+// Greetings at home by dailyState().period: morning, afternoon, night.
+const familyHello=[
+ [['Breakfast is almost ready.','มื้อเช้าใกล้เสร็จแล้ว'],['I made some tea for you.','ฉันชงชาไว้ให้คุณ']],
+ [["Let's take a short break.",'มาพักสักหน่อยกันเถอะ'],['How is your day going?','วันนี้เป็นยังไงบ้าง']],
+ [['You must be tired. Come and sit down.','เหนื่อยแล้วใช่ไหม มานั่งพักก่อน'],['The stars are bright tonight.','คืนนี้ดาวสว่างจัง']]
+]
+
+// ---- Moving in: from the day (in the game) after the wedding, in a house of any size.
+const moveInOpen=d=>lovePartner(d)&&!!s.love.wed&&!familyHome()&&dailyState().day>s.love.wed
+function familyButton(d){
+ if(!lovePartner(d)||!s.love.wed||familyHome())return ''
+ return moveInOpen(d)?`<button class="primary pink" onclick="moveIn(${d})">${pic(12,'inline')} ชวนมาอยู่ด้วยกัน</button>`:
+  `<button class="soft" disabled>${pic(12,'inline')} ชวนมาอยู่ด้วยกันได้หลังตื่นนอนพรุ่งนี้</button>`
+}
+let moveStep=null
+function moveIn(d){
+ if(!moveInOpen(d))return meet(d)
+ moveStep={d}
+ loveTask=loveTurn(familySay.ask,()=>moveInYes(d))
+ loveStage(d,'ชวน '+lovers[d].name+' มาอยู่ด้วยกัน',`<p class="title">พูดเป็นภาษาอังกฤษ: “${familySay.ask[3]}”</p>${loveAnswer()}${warning}${goBack(d,'ไว้ก่อน')}`,loveFace(d),'inside0')
+ current=''
+}
+function moveInYes(d){
+ const line=familySay.yes
+ loveStage(d,lovers[d].name,bubble(...line,loveHas(d,line[0]))+`<button class="primary pink" onclick="moveInDone()">ยินดีต้อนรับกลับบ้าน</button>`,loveFace(d,2),'inside0')
+ loveHold('.loveBox')
+ if(s.auto)play()
+}
+function moveInDone(){
+ const scene=moveStep
+ moveStep=null
+ if(!scene)return
+ if(!moveInOpen(scene.d))return meet(scene.d)      // the save changed meanwhile (a restored file)
+ family().home=true
+ const gain=grantXp('movein',20)
+ save();ring()
+ const d=scene.d,line=familySay.in
+ loveShow(d,'บ้านของเรา',`${bubble(...line,loveHas(d,line[0]))}<div class="center">${xpChip(gain)}</div>
+ <p class="title">${lovers[d].name} ย้ายมาอยู่บ้านคุณแล้ว คุยกันวันละครั้งได้แต้มครอบครัว</p>
+ <button class="primary" onclick="familyVisit()">ดูที่บ้าน</button>${goBack(d,'กลับ')}`)
+ if(s.auto)play()
+ spousePlace()
+}
+function familyVisit(){
+ if(region)map()
+ enterHouse(s.house,spouseRoom())
+}
+// Today's talk at home. Says whether a point was added; called by loveWarm() after the day's limit was counted.
+function familyPoint(){
+ if(!familyHome()||s.family.pts>=familyMax)return
+ s.family.pts++
+}
+const familyBar=()=>`<div class="warmBar"><small>แต้มครอบครัว ${s.family.pts}/${familyMax} ${s.family.pts<familyMax?'· คุยวันละครั้งได้ 1 ไม่ลดเมื่อหยุดเล่น':'· เต็มแล้ว'}</small><div class="progress"><i style="--p:${s.family.pts*100/familyMax}%"></i></div></div>`
+function familyLeave(){
+ if(s.family)Object.assign(s.family,familyFresh())
+ spousePlace()
+}
+
+// ---- In the house. Mornings in the living room, afternoons in the greenhouse if there is one, nights in the bedroom.
+const spouseRoom=()=>[0,s.house>=2?2:0,s.house>=1?1:0][dailyState().period]
+// Places on the floor away from the word stars and the door, the first one beside the player's own so that a narrow screen
+// shows it at once. The first one with no furniture in front is used.
+const spouseSpots=[[[41,65],[61,65],[83,65]],[[41,64],[60,64],[70,64]],[[41,65],[59,65],[84,65]]]
+function spouseSpot(room){
+ const things=floorProps(room).filter(e=>!decorItems[e.item].flat).map(e=>decorSlots[room][e.slot])
+ return spouseSpots[room].find(([x,y])=>!things.some(([tx,ty])=>Math.abs(tx-x)<9&&ty>=y-2&&ty<y+13))||spouseSpots[room][0]
+}
+// Walks up to somebody in the room, then opens the talk. With furniture all around it opens from where the player stands.
+function homeApproach(x,y,talk){
+ const to=inBounds(x+(x>50?-9:9),y+4,indoors.room)
+ if(decorPath(indoors,to).length)indoorWalk(...to,talk)
+ else talk()
+}
+function spousePlace(){
+ $('.roomSpouse')?.remove()
+ const a=indoors
+ if(!a||!a.scene||a.size!==s.house||!familyHome()||a.room!==spouseRoom())return
+ const d=s.love.partner,[x,y]=spouseSpot(a.room),el=document.createElement('button')
+ el.className='roomSpouse'
+ el.setAttribute('aria-label','คุยกับ '+lovers[d].name)
+ el.innerHTML=pic(lovers[d].art)
+ el.onclick=()=>homeApproach(x,y,spouseTalk)
+ put(el,[x,y])
+ el.style.zIndex=Math.round(y*10)
+ a.scene.append(el)
+}
+function spouseTalk(){
+ if(!familyHome())return
+ const d=s.love.partner,state=dailyState(),list=familyHello[state.period],line=list[state.day%list.length]
+ loveShow(d,lovers[d].name+' · ที่บ้าน',`${bubble(...line,loveHas(d,line[0]))}${familyBar()}
+ <button class="primary" onclick="loveTalk(${d})">คุยวันนี้${loveFree(d)?'':' · ฝึก'}</button><button class="soft" onclick="meet(${d})">หน้าของ ${lovers[d].name}</button><button class="soft" onclick="closePanel()">ไว้คุยกันใหม่</button>`)
+ if(s.auto)play()
+}

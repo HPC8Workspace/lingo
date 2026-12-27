@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.22.0
+# ส่งต่อ Magic Lingo Town • V0.23.0-a
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -27,6 +27,7 @@
 | 43-love-scene.js | ฉากการ์ตูนตอน 1–3 คบ แยกทาง สมุดภาพ ทบทวนประโยคกับเพื่อน | loveStart, loveStep, loveFinish, loveNotYet, loveBusy, loveLeave, loveAlbum, loveReview |
 | 44-wedding.js | แหวน ขอแต่งงาน การ์ดเชิญ พิธี การ์ดแต่งงาน คำทักเช้าของคู่สมรส (แยกทางอยู่ loveLeave ใน 43) | weddingButton, weddingBeats, weddingFinish, weddingCard |
 | 45-travel-pets-mail.js | สมุดเดินทาง ดูแลสัตว์ จดหมาย ความเป็นส่วนตัวของเสียง | passport, mailbox, voiceReply |
+| 46-family.js | V0.23: คู่สมรสย้ายเข้าบ้าน ยืนในห้องตามเวลา แต้มครอบครัว | family, moveIn, spousePlace, spouseTalk, familyLeave |
 | 50-daily.js | วันและช่วงเวลา โทรศัพท์ ภารกิจรายวัน ร้านของขวัญ | dailyAdvance, townPhone |
 | 52-sleep.js | นอน: `overlayScene()`, `sleepNight()`, `goSleep()`, แผ่นยืนยันที่เตียง/โซฟา, การ์ดเช้า, คำใบ้กลางคืน | overlayScene, sleepNight, goSleep, sleepAsk |
 | 53-trial.js | แผงทดสอบ **เฉพาะ APK ทดลอง** pack.py ไม่อ่านไฟล์นี้ในบิลด์อื่น | trialPanel |
@@ -53,7 +54,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 631 ไฟล์, mp3 มีเสียง 856 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 31 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 32 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -98,6 +99,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/lovepair.py
     python3 tests/wedding.py
     python3 tests/loveart.py
+    python3 tests/family.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -159,7 +161,8 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 
 - V0.20.0 (versionCode 18): PR #7–#11 (PR A–E) merge เข้า main แล้วเมื่อ 23 ธ.ค. 2569 ข้อความ "ยังไม่ merge" ในหัวข้อ PR B ด้านล่างเป็นบันทึก ณ ตอนทำ PR นั้น ยังเหลือการเล่นจริง 5 วันในเกมเพื่อปรับสมดุล (ดูหัวข้อ PR E)
 - V0.21 ร้านของผู้เล่นเอง (docs/v0.21-plan.md): ปิดรุ่นแล้ว PR A–E และแก้ไมค์ (#17–#20) อยู่ใน main ครบเมื่อ 25 ธ.ค. 2569 เจ้าของทดสอบไมค์บนมือถือจริงแล้วใช้ได้ ยังไม่ได้เล่นร้านครบ 5 วันในเกม ถ้าเหรียญไม่พอดีเจ้าของจะแจ้ง
-- V0.22 ฉากการ์ตูนและความสัมพันธ์ (docs/v0.22-plan.md): PR A (#22) และ PR B (#23) merge แล้ว PR C (#24) merge แล้ว PR D (#25) อยู่ที่กิ่ง `v0.22-d` และ PR E ปิดรุ่นอยู่ที่กิ่ง `v0.22-e` ต่อจาก PR D ให้ merge ตามลำดับ และหัวข้อ PR ที่จะทำ ส่วนบทอยู่ใน docs/v0.22-lines.md และ prompt ภาพอยู่ใน docs/v0.22-art-prompts.md
+- V0.22 ฉากการ์ตูนและความสัมพันธ์ (docs/v0.22-plan.md): ปิดรุ่นแล้ว PR A–E (#22–#26) อยู่ใน main ครบเมื่อ 27 ธ.ค. 2569 ยังไม่ได้ตรวจบนมือถือจริง
+- V0.23 บ้าน คู่สมรส และลูก (docs/v0.23-plan.md): เจ้าของสั่ง 27 ธ.ค. 2569 ให้ทำต่อจนจบและตัดสินใจเองไปก่อน แต่ละ PR แตกกิ่งต่อจาก PR ก่อนหน้า (`v0.23-plan` → `v0.23-a` → `-b` → `-c` → `-d` → `-e`) ให้ merge ตามลำดับ
 - มีเดินสำรวจ 2D บ้านสามขนาด บทเรียนอ่าน ฟัง พูด พิมพ์ มินิเกม แต่งตัว ทำผม ภารกิจรายวัน มิตรภาพ สัตว์คู่ใจ งานร้านค้า เงินออม แต่งบ้าน และเทศกาลสี่ฤดู แก้เครื่องหมายตกใจค้างและขอบผมม่วงในรุ่นก่อนแล้ว
 - เซฟ localStorage คีย์ lingo-town-homes-v1 แยกตาม origin และแอป รักษาคีย์เดิมและรองรับเซฟเก่าเมื่อเพิ่มฟิลด์ ไม่มีระบบซิงก์บัญชี
 - ตรวจแล้วว่า HTML ที่ประกอบและไฟล์ใน APK ตรงกับเว็บ V0.17 ทุกไบต์ tests/seasons.py ผ่านทั้งสี่ฤดู เสียง คำแปล รางวัลครั้งเดียว เฟอร์นิเจอร์ และกู้เซฟ
@@ -404,5 +407,16 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 
   นับเฉพาะวันที่เล่น ครบ 15 วันได้คบ ครบ 30 วันแต่งงานได้ ขาดวันไหนก็ช้าออกไปโดยไม่เสียอะไร
 - ยังไม่ได้ตรวจบนมือถือจริง: ฟังเสียงใหม่ และติดตั้งทับรุ่นเดิม
+
+## V0.23 PR A: คู่สมรสย้ายเข้า (0.23.0-a, versionCode 32)
+
+กิ่ง `v0.23-a` ต่อจาก `v0.23-plan`
+
+- `s.family` สร้างครั้งแรกตอนย้ายเข้า (`family()`) เซฟที่แต่งงานแล้วจาก V0.22 ชวนได้ทันทีเมื่อวันในเกมเลยวันแต่ง (`moveInOpen`)
+- แต้มครอบครัว (`pts` 0–7) ได้จากคุยวันนี้กับคู่สมรสที่ย้ายเข้าแล้วเท่านั้น อยู่ใน `loveWarm(d,true)` จึงใช้โควตา `heart<คน>` เดียวกัน
+- คู่สมรสอยู่ห้องนั่งเล่นตอนเช้า เรือนกระจกตอนบ่าย (ถ้ามี) ห้องนอนตอนเย็น (ถ้ามี) `spousePlace()` ถูกเรียกจาก `renderDecor()` และเลือกจุดที่ไม่มีเครื่องเรือนบัง บ้านตัวอย่างไม่มีคู่สมรส
+- แยกทาง: `loveLeave()` เรียก `familyLeave()` คู่สมรสหายจากห้องทันที
+- แผงทดสอบเพิ่ม "แต่งงานกับแฟนเลย" และ "แต้มครอบครัว +3" ประโยคใหม่ 9 แถวใน docs/audio-todo.md ยังไม่มีเสียง
+- ยังไม่ได้ตรวจบนมือถือจริง
 
 เจ้าของสั่ง 26 ธ.ค. 2569: ให้ Mina, Hana, Ruby, Iris ยืนบนแผนที่ตอนขยายแผนที่ คนละตำแหน่งกับ Kai, Finn, Theo, Noah (ไม่ยืนคู่กัน) ตอนนี้ยังเข้าผ่านปุ่ม "เพื่อน"

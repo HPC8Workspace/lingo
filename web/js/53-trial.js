@@ -22,6 +22,8 @@ function trialPanel(){
  <button class="soft" onclick="trialHearts()">+1 หัวใจทุกคน</button>
  <button class="soft" onclick="trialChapters()">เปิดทุกตอน</button>
  <button class="soft" onclick="trialTie()">ความผูกพัน +5</button>
+ <button class="soft" onclick="trialWed()">แต่งงานกับแฟนเลย</button>
+ <button class="soft" onclick="trialFamily()">แต้มครอบครัว +3</button>
  <button class="primary" onclick="trialSleep()">นอนทันที</button>
  <small>เหรียญตอนนี้ ${s.coins} · วันที่ ${dailyState().day}<br>วันจริงที่นับ ${realDay()}${clock().hold?' (พักรางวัล: เวลาเครื่องถูกปรับ)':''}<br>ใช้ไป ${safe(JSON.stringify(clock().used))}</small>
  <button class="soft" onclick="settings()">กลับการตั้งค่า</button>`)
@@ -58,5 +60,18 @@ function trialTie(){
  if(l.partner<0)return msg('ยังไม่มีแฟน')
  l.tie=Math.min(tieMax,l.tie+5)
  save();trialPanel();msg('ความผูกพัน '+l.tie+'/'+tieMax)
+}
+// Married since yesterday, so the partner can be asked to move in at once.
+function trialWed(){
+ const l=love(),state=dailyState()
+ if(l.partner<0)return msg('ยังไม่มีแฟน')
+ if(state.day<2)state.day=2
+ l.tie=tieMax;l.prep=3;l.wed=state.day-1
+ save();trialPanel();msg('แต่งงานแล้ว')
+}
+function trialFamily(){
+ if(!familyHome())return msg('คู่สมรสยังไม่ได้ย้ายเข้าบ้าน')
+ s.family.pts=Math.min(familyMax,s.family.pts+3)
+ save();trialPanel();msg('แต้มครอบครัว '+s.family.pts+'/'+familyMax)
 }
 function trialSleep(){closePanel();goSleep()}

@@ -11,7 +11,7 @@ const weddingRing=i=>`<span class="wedRing ${i?'gold':''}" role="img" aria-label
 function weddingButton(d){
  const l=love()
  if(!lovePartner(d))return ''
- if(l.wed)return `<button class="soft" onclick="weddingCard()">${pic(29,'inline')} การ์ดแต่งงานของเรา</button>`
+ if(l.wed)return familyButton(d)+`<button class="soft" onclick="weddingCard()">${pic(29,'inline')} การ์ดแต่งงานของเรา</button>`
  const [need,name]=weddingSteps[l.prep]
  return l.tie<need?`<button class="soft" disabled>${pic(32,'inline')} ${name} เมื่อความผูกพันครบ ${need}</button>`:
   `<button class="primary pink" onclick="weddingStart(${d},${l.prep})">${pic(29,'inline')} ${name}</button>`

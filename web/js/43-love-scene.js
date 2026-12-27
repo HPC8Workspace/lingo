@@ -114,10 +114,11 @@ function loveBusy(d){
 function loveLeave(d,step=0){
  const l=love(),p=lovers[d],[say,th]=lovePart[0]
  if(step<2&&!lovePartner(d))return meet(d)
- if(!step)return show(p.art,'คุยกับ '+p.name,`${couple(d)}<p class="title">กลับไปเป็นเพื่อนกันได้เสมอ หัวใจ ตอนที่ดูแล้ว และสมุดภาพอยู่ครบ<br>ความผูกพันจะเริ่มนับใหม่ถ้ากลับมาคบกัน${l.prep?`<br>${l.wed?'การ์ดแต่งงานจะหายไป และ':''}ขั้นเตรียมแต่งงานจะเริ่มใหม่ทั้งหมด`:''}</p>
+ if(!step)return show(p.art,'คุยกับ '+p.name,`${couple(d)}<p class="title">กลับไปเป็นเพื่อนกันได้เสมอ หัวใจ ตอนที่ดูแล้ว และสมุดภาพอยู่ครบ<br>ความผูกพันจะเริ่มนับใหม่ถ้ากลับมาคบกัน${l.prep?`<br>${familyHome()?p.name+' จะย้ายออกจากบ้านอย่างเข้าใจกัน ':''}${l.wed?'การ์ดแต่งงานจะหายไป และ':''}ขั้นเตรียมแต่งงานจะเริ่มใหม่ทั้งหมด`:''}</p>
  <div class="sayRow"><button class="choice loveChoice" onclick="loveLeave(${d},1)"><span><span lang="en">${say}</span><small>${th}</small></span></button>${voice[playerVoice()+say]?`<button class="round" aria-label="ฟังประโยค" onclick="playerSay(lovePart[0][0])">${ico('play')}</button>`:''}</div>${goBack(d,'ยังก่อน')}`)
  if(step===1){
   l.partner=-1;l.tie=l.prep=l.ring=l.wed=0;l.path[d]=1
+  familyLeave()
   save()
  }
  const line=lovePart[step]
