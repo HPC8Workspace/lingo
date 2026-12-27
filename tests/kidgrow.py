@@ -228,6 +228,25 @@ with sync_playwright() as pw:
         assert 'Lily' in text(page)
         page.close()
 
+    # Every window of the family fits a small screen, also with the longest names.
+    LONG = 'Maximilianna'
+    for size in ((320, 640), (360, 640), (740, 360)):
+        page = open_page(married(name=LONG, growth=PAID, coins=2000), size)
+        p = page.evaluate
+        one_big, both = [{**BIG, 'name': LONG, 'words': list(range(18))}], [{**BIG, 'name': LONG}, {**BOY, 'name': 'Wilhelminaaa', 'care': 4}]
+        views = [('s.family.kids=[];s.family.pts=7', ['spouseTalk()', 'meet(4)', 'familyPage()', 'storkTalk()', answer, answer, 'kidScene.next()', answer, 'kidScene.next()']),
+                 ('s.family.stork="2001-01-01"', ['morningCard()', 'meet(4)', 'storkArrive()', 'kidScene.next()', answer, f"kidDraft.name='{LONG}';kidForm()", 'kidNamed(new Event("submit"))', 'kidBorn()']),
+                 (f's.family.stork="";s.family.kids={json.dumps(one_big)}', ['kidPage(0);$(".kidAlbum").open=true', "kidStart(0,'teach')", "s.mode=1;kidStart(0,'story');kidScene.next()", "s.mode=2;kidStart(0,'tidy')", 'kidRename(0)', 'familyPage()', 'social()']),
+                 (f's.mode=0;s.family.kids={json.dumps(both)}', ['familyPage()', 'kidPage(1)', "kidStart(1,'sleep')", 'morningCard()', 'spouseTalk()', 'meet(4)', 'loveLeave(4)', 'housePlans()']),
+                 ('s.family.kids=[];s.family.room=false;s.growth.xp=9999', ['housePlans()', 'nurseryAsk()'])]
+        for setup, steps in views:
+            p(setup)
+            for step in steps:
+                p(step)
+                wide = p('[panel.open,panel.scrollWidth-panel.clientWidth,innerWidth-document.documentElement.scrollWidth]')
+                assert wide[0] and wide[1] <= 1 and wide[2] >= 0, (size, setup[:40], step[:60], wide)
+        page.close()
+
     # ---- 9. Played for real, day by day from the wedding: the table of docs/v0.23-plan.md 2.5.
     print('played          moved in  letter  child 1  toddler 1  child 2  toddler 2')
     for label, skip, want in (('every day', lambda n: False, [31, 37, 38, 47, 54, 63]), ('3 days of 4', lambda n: n % 4 == 0, None), ('every 2nd day', lambda n: n % 2 == 0, None)):

@@ -259,7 +259,7 @@ function familyPage(){
  const list=kids(),home=familyHome(),d=home?s.love.partner:-1
  if(!home&&!list.length)return social()
  show(29,'ครอบครัวของฉัน',`<div class="stage duoScene familyScene${home&&list.length>1?' four':''}" style="${roomPicture(0)}">${home?`<span class="stageGuy">${pic(lovers[d].art)}<b>${lovers[d].name}</b></span>`:''}<span class="stageGuy">${worn()}<b>${safe(s.name)}</b></span>${list.map(k=>`<span class="stageGuy kidGuy${kidBig(k)?' big':''}">${kidPic(k)}<b>${safe(k.name)}</b></span>`).join('')}</div>
- ${list.map((k,i)=>`<button class="card row" onclick="kidPage(${i})">${kidPic(k,'friend')}<div><h3>${safe(k.name)}</h3><small>${kidBig(k)?'เด็กเล็ก · พูดได้ '+k.words.length+' คำ':'ทารก · ดูแล '+k.care+'/'+kidGrow} · มาถึงวันที่ ${k.day}</small></div>${kidFree(i)?`<span class="chip">${kidBig(k)?'วันนี้ยังไม่ได้เล่นด้วย':'วันนี้ยังไม่ได้ดูแล'}</span>`:ico('next')}</button>`).join('')}
+ ${list.map((k,i)=>`<button class="card row" onclick="kidPage(${i})">${kidPic(k,'friend')}<div><h3>${safe(k.name)}</h3><small>${kidBig(k)?'เด็กเล็ก · พูดได้ '+k.words.length+' คำ':'ทารก · ดูแล '+k.care+'/'+kidGrow} · มาถึงวันที่ ${k.day}</small>${kidFree(i)?`<br><span class="chip">${kidBig(k)?'วันนี้ยังไม่ได้เล่นด้วย':'วันนี้ยังไม่ได้ดูแล'}</span>`:''}</div>${ico('next')}</button>`).join('')}
  ${home?familyBar()+storkButton():''}
  ${list.length?'<button class="soft" onclick="kidVisit()">ไปห้องเด็ก</button>':''}${home?`<button class="soft" onclick="meet(${d})">หน้าของ ${lovers[d].name}</button>`:''}`)
 }
