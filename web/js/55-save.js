@@ -95,18 +95,23 @@ function dailyValidateBackup(progress){
   if(result.palLog.egg>0&&!log.grove)invalid()
   if((result.palLog.egg===3)!==result.pets.includes(3))invalid()
  }
+ // V0.24: Lake Station. A file without it restores without it.
+ if(progress.station!==undefined){
+  if(!progress.station||typeof progress.station!=='object')invalid()
+  result.station={words:[...new Set(array(progress.station.words,5,n=>integer(n,0,4)))],stamps:[...new Set(array(progress.station.stamps,2,n=>integer(n,0,1)))]}
+ }
  if(progress.growth){
   // XP and what was already rewarded. A file without it restores with the default: Lv1, nothing rewarded.
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery|kid[01]|grow[01])$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|station:[0-4]|stationStamp:[01]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery|kid[01]|grow[01])$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
   const by=record(data.today.by,/^(replay|miniAgain|care|workAgain|order|stall|speak|love|kid|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
-   open:[...new Set(array(data.open,4,n=>integer(n,0,3)))]}
+   open:[...new Set(array(data.open,5,n=>n===9?9:integer(n,0,3)))]}
  }
  // V0.22: a file without "love" restores without it; the friend pages make it from bonds again.
  if(progress.love!==undefined){

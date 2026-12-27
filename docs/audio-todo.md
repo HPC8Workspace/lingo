@@ -565,3 +565,22 @@
 | My toys are everywhere! | ljspeech | เก็บของเล่น ลูกถาม | มีเสียง |
 | Let's put them back in the basket. | ljspeech + joe | เก็บของเล่น ผู้เล่นตอบ | มีเสียง |
 | That was fast! We are a good team. | ljspeech | เก็บของเล่น จบ ลูกพูด | มีเสียง |
+
+## V0.24 สถานีทะเลสาบ (PR B)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Train | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| The train leaves at nine. | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Ticket booth | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| You can buy a ticket at the ticket booth. | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Rowing boat | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| We crossed the lake in a rowing boat. | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Station clock | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| The station clock is five minutes fast. | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Bench | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Let's wait on the bench. | ljspeech | คำศัพท์สถานี | ในโค้ด |
+| Welcome to Lake Station! Take a look around. | ljspeech | Olive | ในโค้ด |
+| I need two tickets to Pine Hill. Where should I go? | ljspeech | Olive | ในโค้ด |
+| The last train has left. How can we cross the lake? | ljspeech | Olive | ในโค้ด |
+| Thank you for your help. Have a nice trip! | ljspeech | Olive | ในโค้ด |

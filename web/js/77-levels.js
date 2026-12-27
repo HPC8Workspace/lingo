@@ -16,7 +16,7 @@ const xpRules={
 }
 
 // Level needed for each locked thing. Everything not listed here stays open from Lv1.
-const gates={closet:3,farm:4,hair:5,stall:6,mountain:7,plot6:8,stall2:9,floor2:10,nursery:10,cave:12,plot8:12,stall3:13,greenhouse:15,badge:20}
+const gates={closet:3,farm:4,hair:5,stall:6,mountain:7,plot6:8,stall2:9,floor2:10,nursery:10,cave:12,plot8:12,stall3:13,station:14,greenhouse:15,badge:20}
 // Text for the level-up card and the profile list. Same numbers as gates, so the two cannot drift.
 const levelUnlocks=[
  [gates.closet,'เปลี่ยนชุดและซื้อเครื่องประดับที่ห้องแต่งตัว'],
@@ -34,6 +34,7 @@ const levelUnlocks=[
  [gates.cave,'ถ้ำประกายดาว'],
  [gates.plot8,'แปลงผัก 8 แปลง และเมล็ดฟักทอง'],
  [gates.stall3,'ขยายร้านของคุณเป็นขั้น 3'],
+ [gates.station,'สถานีทะเลสาบ'],
  [gates.greenhouse,'เพิ่มเรือนกระจก'],
  [gates.badge,'ตรา Town Star ในโปรไฟล์']
 ]
@@ -51,7 +52,7 @@ const priceTable={
  stall:[priced(300,gates.stall),priced(500,gates.stall2),priced(900,gates.stall3)], // the player's market stall, index = tier - 1, each paid once
  build:[priced(180,gates.floor2),priced(330,gates.greenhouse)],     // index = current house size
  nursery:[priced(400,gates.nursery)],                           // one room, needs the second floor and a partner at home
- area:[priced(0,1),priced(200,gates.farm),priced(200,gates.mountain),priced(200,gates.cave)] // opened once, index = trip
+ area:Object.assign([priced(0,1),priced(200,gates.farm),priced(200,gates.mountain),priced(200,gates.cave)],{9:priced(300,gates.station)}) // opened once, index = trip, 9 = Lake Station
 }
 const priceOf=(kind,i=0)=>priceTable[kind][i]??null
 
@@ -130,10 +131,10 @@ const closetOpen=()=>hasLevel(gates.closet)||s.own.length>1||wardrobe().items.le
 // An outside area the save has already explored stays open without paying.
 const areaVisited=d=>[0,1,2,3,4].some(j=>known(d,j))||s.stamps.includes(mark(d,0))||s.stamps.includes(mark(d,1))
 const areaFree=d=>{const a=priceOf('area',d);return !!a&&a.coins===0&&hasLevel(a.lv)}   // the first area (beach) costs nothing
-const areaOpen=d=>d>=4||areaFree(d)||growth().open.includes(d)||areaVisited(d)
+const areaOpen=d=>d===stationIndex?growth().open.includes(d):d>=4||areaFree(d)||growth().open.includes(d)||areaVisited(d)
 function areaGate(d){
  const {coins,lv}=priceOf('area',d),levelOk=hasLevel(lv),coinsOk=s.coins>=coins
- show(8,trips[d][0],'<div class="title">'+pic('place'+d,'tryon')+'<h3>เปิดพื้นที่ใหม่</h3></div>'+
+ show(8,districtTitle(d)[0],'<div class="title">'+pic(districtArt(d),'tryon')+'<h3>เปิดพื้นที่ใหม่</h3></div>'+
   '<p class="title">'+(levelOk?'ถึง Lv '+lv+' แล้ว':lockText(lv))+'</p>'+
   '<p class="title">เปิดครั้งเดียว '+currency(coins)+(levelOk&&!coinsOk?' · ขาดอีก '+(coins-s.coins)+' เหรียญ':'')+'</p>'+
   '<button class="primary" onclick="openArea('+d+')" '+(levelOk&&coinsOk?'':'disabled')+'>เปิดและเดินทาง</button>'+

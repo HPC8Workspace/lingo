@@ -980,3 +980,7 @@ dialog.loveFull{width:min(100vw,920px);max-width:100vw;height:100dvh;max-height:
 .kidAlbum summary{padding:.5em 0}.kidAlbum .kidLooks{margin:6px 0 12px}
 .kidWords{grid-template-columns:repeat(3,minmax(0,1fr))}.kidWords .card{display:grid;justify-items:center;gap:2px;padding:7px 4px;text-align:center}.kidWords img{height:46px;width:auto}
 .kidStage+.loveBox .wordart{height:clamp(56px,11dvh,96px);width:auto}
+/* V0.24: Lake Station. The word pictures are squares cut from the map; the fifth card of the travel book fills its row. */
+.stationPic{border-radius:18%}
+.album .postcard:last-child:nth-child(odd){grid-column:1/-1}
+.album .postcard:last-child:nth-child(odd) img:first-child{aspect-ratio:3/1;object-fit:cover;object-position:50% 45%}
