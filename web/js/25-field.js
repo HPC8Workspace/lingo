@@ -62,6 +62,8 @@ const shops=[
  [[25,27,25,63],[50,29,45,64],[74,27,74,63]]
 ]
 const roomRatio=1672/941
+// V0.24: the second friend of each outside area (lovers[d+4]) stands across the plaza from the host: [her feet, the player's stop].
+const areaFriends=[[[72,60],[66,66]],[[74,66],[67,68]],[[66,63],[60,66]],[[73,76],[66,73]]]
 shops.forEach(stops=>districts.push({start:[43.8,81],host:[57.2,73],stops,limits:[8,92,61]}))
 const metric=(p,q)=>Math.hypot((p[0]-q[0])*16/9,p[1]-q[1])
 const between=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
@@ -153,12 +155,14 @@ function journey(d){
  r.p=land.start.slice();r.pet=shop?[51.7,83]:[r.p[0]-7,r.p[1]]
  r.host=grove?land.host:shop?[44.6,74]:[[48,66],[49,68],[49,66],[49,61]][d]
  r.stops=land.stops.map(a=>a.slice(2))
+ r.friend=areaFriends[d]||null
  const [th,en]=districtTitle(d)
  world.innerHTML=`<section class="fieldView ${shop?'shopWalk':grove?'groveView':''}">
  <div class="fieldPlane" style="--image:url(${art[districtArt(d)]})">
  <div class="fieldPins"></div>
  <i class="floorDot" hidden></i>
  <div class="fieldCast"><button class="fieldHost" aria-label="${grove?'สำรวจรัง':'คุยกับ '+localName(who)}" onclick="seekHost()">${pic(grove?'palEgg':localArt(who))}<span class="badge">!</span><strong>${grove?'รังลึกลับ':localName(who)}</strong></button>
+ ${r.friend?`<button class="fieldHost fieldFriend" aria-label="คุยกับ ${lovers[d+4].name}" onclick="seekFriend()">${pic(lovers[d+4].art)}<span class="badge">!</span><strong>${lovers[d+4].name}</strong></button>`:''}
  ${s.pal>=0?`<div class="roomPal fieldPet">${pic(petArt(s.pal))}</div>`:''}
  <div class="roomMali fieldHero">${worn()}</div></div>
  </div>
@@ -173,6 +177,7 @@ function journey(d){
  const host=$('.fieldHost')
  put(host,land.host)
  host.style.zIndex=Math.round(land.host[1])
+ if(r.friend){put($('.fieldFriend'),r.friend[0]);$('.fieldFriend').style.zIndex=Math.round(r.friend[0][1])}
  bindField(r)
  refreshRegion()
  sizeRegion()
@@ -199,6 +204,7 @@ function refreshRegion(){
  badge.hidden=shop&&stamped
  badge.textContent=stamped?'✓':ready?'!':'•••'
  $('.fieldHost .badge').classList.toggle('ready',!ready||!!stamped)
+ friendBadge()
  const n=[0,1,2].filter(j=>known(d,j)).length
  const side=[3,4].filter(j=>!shop&&known(d,j)).length
  $('.fieldDock').innerHTML=`<button onclick="guideNext()" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${n}/3</b></span></button>
@@ -228,13 +234,13 @@ function fieldOverview(){
  const {land,d,p,who,shop}=region
  const [th,en]=districtTitle(d)
  show(8,th,`<div class="fieldMini">${pic(districtArt(d),'miniArt')}${fieldPins()}
- <button class="miniHost" style="left:${land.host[0]}%;top:${land.host[1]}%" onclick="seekHost()">${pic(localArt(who))}</button><i style="left:${p[0]}%;top:${p[1]}%"></i></div>
+ <button class="miniHost" style="left:${land.host[0]}%;top:${land.host[1]}%" onclick="seekHost()">${pic(localArt(who))}</button>${region.friend?`<button class="miniHost" aria-label="คุยกับ ${lovers[d+4].name}" style="left:${region.friend[0][0]}%;top:${region.friend[0][1]}%" onclick="seekFriend()">${pic(lovers[d+4].art)}</button>`:''}<i style="left:${p[0]}%;top:${p[1]}%"></i></div>
  <div class="pad"><div class="spread"><b>${en}</b>${currency()}</div>
  <small>แตะแผนที่เพื่อเดิน หรือใช้ลูกศร / WASD กด E เพื่อไปยังจุดใกล้ที่สุด จอแนวตั้งลากเพื่อมองรอบ ๆ ได้</small>
  <div class="fieldList">${land.stops.map((_,j)=>{
   const primary=!shop&&j<3,name=primary?words[mainIndex(d,j)][0]:fieldNotes[noteIndex(d,j)][0]
   return `<button class="card" onclick="fieldStop(${j})">${known(d,j)?name:(!shop&&j>=3?'จุดลับ '+(j-2):'สำรวจ '+(j+1))}</button>`
- }).join('')}<button class="card equipped" onclick="seekHost()">${localName(who)}</button></div>
+ }).join('')}<button class="card equipped" onclick="seekHost()">${localName(who)}</button>${region.friend?`<button class="card equipped" onclick="seekFriend()">${lovers[d+4].name}</button>`:''}</div>
  <button class="soft" onclick="passport()">เปลี่ยนจุดหมาย</button></div>`,'',true)
  panel.classList.add('excursion')
  $('.fieldMini').onclick=e=>{
@@ -265,6 +271,14 @@ function seekHost(){
  if(panel.open)closePanel()
  const r=region
  walkField(r.host,talkLocal)
+}
+// "!" while today's talk with her still counts (the same quota as the friend page).
+function friendBadge(){if(region?.friend)$('.fieldFriend .badge').hidden=!loveFree(region.d+4)}
+function seekFriend(){
+ if(!region?.friend)return
+ if(panel.open)closePanel()
+ const d=region.d
+ walkField(region.friend[1],()=>meet(d+4))
 }
 function talkLocal(){
  if(region.grove){eggNest();return}
@@ -406,6 +420,7 @@ function fieldTap(p){
 
  if(inFarmBed(p))return farmWalk()
  if(metric(p,r.land.host)<5)return seekHost()
+ if(r.friend&&metric(p,r.friend[0])<5)return seekFriend()
  const idx=r.land.stops.findIndex(([x,y],j)=>metric(p,[x,y])<(j>=3?6:8)||metric(p,r.stops[j])<3)
  if(idx!==-1)return fieldStop(idx)
  walkField(p)
@@ -434,10 +449,10 @@ function bindField(r){
 }
 function nearestField(){
  const r=region
- const sites=[r.land.host,...r.stops]
+ const sites=[r.land.host,...r.stops,...(r.friend?[r.friend[1]]:[])]
  let best=0
  sites.forEach((p,i)=>{if(metric(r.p,p)<metric(r.p,sites[best]))best=i})
- if(best===0)seekHost();else fieldStop(best-1)
+ if(best===0)seekHost();else if(best>r.stops.length)seekFriend();else fieldStop(best-1)
 }
 document.addEventListener('keydown',e=>{
  const r=region

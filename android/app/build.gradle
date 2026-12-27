@@ -6,8 +6,8 @@ android {
         applicationId 'th.lingotown.adventure'
         minSdk 26
         targetSdk 36
-        versionCode 36
-        versionName '0.23.0'
+        versionCode 37
+        versionName '0.24.0-a'
     }
     buildTypes { debug { applicationIdSuffix '.trial' } }
     compileOptions {

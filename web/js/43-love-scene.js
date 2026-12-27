@@ -93,7 +93,7 @@ function loveFinish(){
  }
  if(kind==='R'&&!lovePartner(d)){
   l.partner=d;l.tie=l.prep=l.ring=l.wed=0
-  quotaTake('heart'+d)                              // the bond starts to grow on the next real day
+  quotaTake('heart'+d);friendBadge()                // the bond starts to grow on the next real day
  }
  save();ring()
  const p=lovers[d]

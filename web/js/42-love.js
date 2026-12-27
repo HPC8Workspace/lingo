@@ -23,6 +23,7 @@ function loveWarm(d,talk=false){
  const l=love()
  if(lovePartner(d)&&!talk&&l.hearts[d]>=loveMax)return false
  if(!quotaTake('heart'+d))return false
+ friendBadge()
  if(l.hearts[d]<loveMax&&++l.warm[d]>=warmPerHeart){l.warm[d]=0;l.hearts[d]++}
  if(talk&&lovePartner(d)){l.tie=Math.min(tieMax,l.tie+1);familyPoint()}
  save()
