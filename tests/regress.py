@@ -80,7 +80,8 @@ with sync_playwright() as pw:
     page = open_page()
     p = page.evaluate
     assert p('[playerLevel(),s.coins]') == [1, 120]
-    assert p('priceTable.area.map(x=>x.coins)') == [0, 200, 200, 200]
+    assert p('priceTable.area.slice(0,4).map(x=>x.coins)') == [0, 200, 200, 200]
+    assert p("priceTable.area[9].coins") == 300
     assert p('[areaOpen(0),areaOpen(1),areaOpen(2),areaOpen(3)]') == [True, False, False, False]
     p('s.coins=0;save();journey(0)')
     page.wait_for_function('region&&region.d===0')

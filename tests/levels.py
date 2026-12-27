@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     assert p('priceTable.outfit.map(x=>x.coins)') == [0, 90, 150, 240, 0, 85, 165, 115, 55, 75]
     assert p('priceTable.ornament.map(x=>x.coins)') == [0, 18, 24, 32]
     assert p('priceTable.build.map(x=>x.coins)') == [180, 330]
-    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.map(x=>x.coins)') == [0, 200, 200, 200]
+    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.slice(0,4).map(x=>x.coins)') == [0, 200, 200, 200]
     assert p('''(()=>{const all=Object.values(priceTable).flat().map(x=>x.lv),listed=levelUnlocks.map(x=>x[0])
         return [all.filter(lv=>lv>1&&!listed.includes(lv)),listed.filter(lv=>!all.includes(lv)&&![gates.badge,gates.plot6,gates.plot8,...cropTable.map(c=>c.lv)].includes(lv))]})()''') == [[], []]   # the badge and the farm plots come with the level, nothing to buy
 
