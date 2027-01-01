@@ -1,0 +1,67 @@
+# Builds the Android App Bundle (AAB) that Google Play asks for, with the store package id and without the test panel.
+# Run it by hand from the Actions page, or push a branch named release/<version>.
+# The bundle is NOT signed: sign it on your own computer with the upload key (docs/release/play-store.md), then upload it to Play Console.
+name: Play Store bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/**']
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TOOLS_VERSION: 36.0.0
+      BUNDLETOOL: 1.18.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Android SDK 36
+        run: |
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$manager" --licenses > /dev/null
+          "$manager" --install "platforms;android-36" "build-tools;$TOOLS_VERSION" > /dev/null
+
+      - name: Build
+        run: |
+          gradle -p android --no-daemon :app:bundleRelease
+          mkdir -p out
+          cp android/app/build/outputs/bundle/release/app-release.aab out/LingoTown-unsigned.aab
+
+      - name: Check the bundle
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" "https://github.com/google/bundletool/releases/download/$BUNDLETOOL/bundletool-all-$BUNDLETOOL.jar"
+          tool() { java -jar "$RUNNER_TEMP/bundletool.jar" "$@"; }
+          tool validate --bundle out/LingoTown-unsigned.aab > /dev/null
+          tool dump manifest --bundle out/LingoTown-unsigned.aab | tee out/manifest.xml
+          grep -q 'package="th.lingotown.adventure"' out/manifest.xml
+          ! grep -q 'android:debuggable="true"' out/manifest.xml
+          # The test panel gives free coins and levels. It must never reach the store.
+          panel=$(unzip -p out/LingoTown-unsigned.aab base/assets/index.html | grep -c 'trialPanel' || true)
+          flag=$(unzip -p out/LingoTown-unsigned.aab base/assets/index.html | grep -c "const buildTrial='none'==='trial'" || true)
+          if [ "$panel" != 0 ] || [ "$flag" = 0 ]; then
+            echo "::error::The store bundle contains the test panel."
+            exit 1
+          fi
+          (cd out && sha256sum LingoTown-unsigned.aab | tee SHA256.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LingoTown-play-unsigned
+          path: out
+          retention-days: 90
+          compression-level: 0
