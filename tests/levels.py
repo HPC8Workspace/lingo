@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     assert p('priceTable.outfit.map(x=>x.coins)') == [0, 90, 150, 240, 0, 85, 165, 115, 55, 75]
     assert p('priceTable.ornament.map(x=>x.coins)') == [0, 18, 24, 32]
     assert p('priceTable.build.map(x=>x.coins)') == [180, 330]
-    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.map(x=>x.coins)') == [0, 200, 200, 200]
+    assert p('priceOf("hair").coins') == 60 and p('priceTable.area.slice(0,4).map(x=>x.coins)') == [0, 200, 200, 200]
     assert p('''(()=>{const all=Object.values(priceTable).flat().map(x=>x.lv),listed=levelUnlocks.map(x=>x[0])
         return [all.filter(lv=>lv>1&&!listed.includes(lv)),listed.filter(lv=>!all.includes(lv)&&![gates.badge,gates.plot6,gates.plot8,...cropTable.map(c=>c.lv)].includes(lv))]})()''') == [[], []]   # the badge and the farm plots come with the level, nothing to buy
 
@@ -249,7 +249,7 @@ with sync_playwright() as pw:
         lambda g: g.update(got=[]),
         lambda g: g['today']['by'].update({'cheat': 1}), lambda g: g['today']['by'].update({'replay': 99}),
         lambda g: g['today'].update(day=-1), lambda g: g['today'].update(day=10**7), lambda g: g.pop('today'),
-        lambda g: g.update(open=[9]), lambda g: g.update(open=[0, 1, 2, 3, 0]), lambda g: g.update(open='all'),
+        lambda g: g.update(open=[4]), lambda g: g.update(open=[8]), lambda g: g.update(open=[0, 1, 2, 3, 9, 0]), lambda g: g.update(open='all'),
     ]
     results = [variant(change) for change in bad]
     assert results == [False] * len(bad), results
@@ -259,6 +259,6 @@ with sync_playwright() as pw:
 
     # ---- 9. Version text.
     p('safetyInfo()')
-    assert '0.24.0-a2' in dialog_text(page) and '0.19.0' not in dialog_text(page)
+    assert '0.24.0-b' in dialog_text(page) and '0.19.0' not in dialog_text(page)
     assert not errors, errors
 print('levels ok')

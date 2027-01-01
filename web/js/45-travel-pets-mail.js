@@ -9,7 +9,7 @@ function changeTime(n=!s.night,menu=false){
  else if(!menu)msg('เช้าแล้ว • ลองแวะทักทายชาวเมือง')
 }
 function passport(){
- show(8,'สมุดเดินทาง',regionTabs()+'<div class="spread"><b>ตราประทับ '+s.stamps.length+' / 8</b><div class="dayOptions"><button class="'+(!s.night?'on':'')+'" onclick="changeTime(false,true)">กลางวัน</button><button class="'+(s.night?'on':'')+'" onclick="changeTime(true,true)">กลางคืน</button></div></div><div class="album">'+trips.map(([th,en],d)=>'<button class="postcard" onclick="journey('+d+')">'+pic('place'+d)+'<div class="spread"><span><b>'+th+'</b><small>'+en+'</small></span>'+(areaOpen(d)?pic(s.stamps.includes(mark(d))?33:8):areaTag(d))+'</div></button>').join('')+'</div><small>แตะทางเดินหรือใช้ลูกศร / WASD เก็บดาวสีทอง 3 ดวงแล้วคุยกับชาวเมือง ลองกลับมาอีกช่วงเวลาเพื่อเก็บตราอีกดวง</small>')
+ show(8,'สมุดเดินทาง',regionTabs()+'<div class="spread"><b>ตราประทับ '+stampCount()+' / '+stampTotal+'</b><div class="dayOptions"><button class="'+(!s.night?'on':'')+'" onclick="changeTime(false,true)">กลางวัน</button><button class="'+(s.night?'on':'')+'" onclick="changeTime(true,true)">กลางคืน</button></div></div><div class="album">'+[0,1,2,3,stationIndex].map(d=>[...districtTitle(d),d]).map(([th,en,d])=>'<button class="postcard" onclick="journey('+d+')">'+pic(districtArt(d))+'<div class="spread"><span><b>'+th+'</b><small>'+en+'</small></span>'+(areaOpen(d)?pic((d===stationIndex?s.station?.stamps.includes(Number(s.night)):s.stamps.includes(mark(d)))?33:8):areaTag(d))+'</div></button>').join('')+'</div><small>แตะทางเดินหรือใช้ลูกศร / WASD เก็บดาวสีทอง 3 ดวงแล้วคุยกับชาวเมือง ลองกลับมาอีกช่วงเวลาเพื่อเก็บตราอีกดวง</small>')
  panel.classList.add('excursion')
 }
 function travelCard(k){
@@ -36,7 +36,7 @@ function stamp(d){
  let fresh=!s.stamps.includes(mark(d)),gain=0
  if(fresh){s.stamps.push(mark(d));s.stars+=1;s.coins+=35;gain=grantXp('stamp:'+mark(d),xpRules.stamp)}
  s.skills[0]++;save();refreshRegion();ring()
- show(33,fresh?'ได้รับตราประทับ!':'ตอบถูกอีกครั้ง!', '<div class="petStage">'+pic(s.night?65:27)+'<h2>'+trips[d][0]+' · '+(s.night?'กลางคืน':'กลางวัน')+'</h2></div>'+(fresh?'<div class="center">'+currency('+1',13)+currency('+35')+xpChip(gain)+'</div>':'')+'<p class="title">'+(s.stamps.length===8?'สะสมครบทั้ง 8 ตราแล้ว!':'สะสมแล้ว '+s.stamps.length+' / 8 ตรา')+'</p><button class="primary" onclick="passport()">เปิดสมุดเดินทาง</button><button class="soft" onclick="closePanel();map()">กลับเมือง</button>')
+ show(33,fresh?'ได้รับตราประทับ!':'ตอบถูกอีกครั้ง!', '<div class="petStage">'+pic(s.night?65:27)+'<h2>'+trips[d][0]+' · '+(s.night?'กลางคืน':'กลางวัน')+'</h2></div>'+(fresh?'<div class="center">'+currency('+1',13)+currency('+35')+xpChip(gain)+'</div>':'')+'<p class="title">'+(stampCount()===stampTotal?'สะสมครบทั้ง '+stampTotal+' ตราแล้ว!':'สะสมแล้ว '+stampCount()+' / '+stampTotal+' ตรา')+'</p><button class="primary" onclick="passport()">เปิดสมุดเดินทาง</button><button class="soft" onclick="closePanel();map()">กลับเมือง</button>')
 }
 function reviewButton(){
  return s.book.length<2?'':'<button class="primary" onclick="review()">ฝึกฟังคำศัพท์'+(s.missed.length?' • ทบทวนคำที่พลาด '+s.missed.length+' คำ':'')+'</button>'

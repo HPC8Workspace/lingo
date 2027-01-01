@@ -1,0 +1,2 @@
+// Written by tools/station_art.py. Do not edit by hand.
+Object.assign(art,{"place4": "@@assets/webp/481fd9389a8c8828.webp@@", "olive": "@@assets/webp/bd27284dfe1738d4.webp@@", "station0": "@@assets/webp/fc6596b7e96e8940.webp@@", "station1": "@@assets/webp/edfefb95e17b03de.webp@@", "station2": "@@assets/webp/ffcf948f6f954f05.webp@@", "station3": "@@assets/webp/e6bd584764a110d5.webp@@", "station4": "@@assets/webp/a9139ff637743c57.webp@@"})

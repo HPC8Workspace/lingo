@@ -747,5 +747,19 @@ Object.assign(voice,{
 "My toys are everywhere!": "@@assets/mp3/35574e6d72989347.mp3@@",
 "Let's put them back in the basket.": "@@assets/mp3/4bde5ea40ba4a118.mp3@@",
 "joe:Let's put them back in the basket.": "@@assets/mp3/c78b3d8ba25c674f.mp3@@",
-"That was fast! We are a good team.": "@@assets/mp3/bd605afdf0773a29.mp3@@"
+"That was fast! We are a good team.": "@@assets/mp3/bd605afdf0773a29.mp3@@",
+"Train": "@@assets/mp3/a8eb0c9521631863.mp3@@",
+"The train leaves at nine.": "@@assets/mp3/648c9a92758d15d9.mp3@@",
+"Ticket booth": "@@assets/mp3/aeb2a654693b8be1.mp3@@",
+"You can buy a ticket at the ticket booth.": "@@assets/mp3/fd8e9246fcbe77b6.mp3@@",
+"Rowing boat": "@@assets/mp3/3863177f1d27c8a9.mp3@@",
+"We crossed the lake in a rowing boat.": "@@assets/mp3/e6abe794fdb2ac72.mp3@@",
+"Station clock": "@@assets/mp3/26a38f6c13810817.mp3@@",
+"The station clock is five minutes fast.": "@@assets/mp3/648cdc218020d67b.mp3@@",
+"Bench": "@@assets/mp3/810b8c32bc0d4964.mp3@@",
+"Let's wait on the bench.": "@@assets/mp3/98886f075125d9f3.mp3@@",
+"Welcome to Lake Station! Take a look around.": "@@assets/mp3/f9a0a52a0638ed01.mp3@@",
+"I need two tickets to Pine Hill. Where should I go?": "@@assets/mp3/dc415744652690fa.mp3@@",
+"The last train has left. How can we cross the lake?": "@@assets/mp3/58b296c2a5853970.mp3@@",
+"Thank you for your help. Have a nice trip!": "@@assets/mp3/2ead06f311098ad4.mp3@@"
 })
