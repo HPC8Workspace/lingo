@@ -44,7 +44,7 @@ const cottageWords=[
  [[16,29,'Sunflower','ดอกทานตะวัน','Look at that tall sunflower!','ดูดอกทานตะวันสูง ๆ ดอกนั้นสิ'],
  [50,35,'Fountain','น้ำพุ','I can hear the water in the fountain.','ฉันได้ยินเสียงน้ำในน้ำพุ'],
  [69,34,'Watering can','บัวรดน้ำ','Please fill the watering can.','ช่วยเติมน้ำในบัวรดน้ำหน่อยนะ']],
- [[18,41,'Blanket','ผ้าห่ม','This blanket is soft and warm.','ผ้าห่มผืนนี้นุ่มและอุ่น'],
+ [[22,41,'Blanket','ผ้าห่ม','This blanket is soft and warm.','ผ้าห่มผืนนี้นุ่มและอุ่น'],
  [37,25,'Curtain','ผ้าม่าน','Please close the curtain at night.','ช่วยปิดม่านตอนกลางคืนด้วยนะ'],
  [82,46,'Toy box','กล่องของเล่น',"Let's put the toys in the toy box.",'มาเก็บของเล่นใส่กล่องกันเถอะ']]
 ]

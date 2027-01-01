@@ -111,7 +111,7 @@ function spouseTalk(){
 // ---- The nursery: room 3 of the house. It needs the second floor and level 10, and is paid once. Coins never buy a child.
 const hasNursery=()=>!!s.family?.room
 const ownsRoom=room=>room===3?hasNursery():room<=s.house
-// Until the owner's picture inside3 is there, the bedroom in softer colours with things of the game stands in for it. The
+// Should the owner's picture inside3 be missing, the bedroom in softer colours with things of the game stands in for it. The
 // words, the floor and the places for furniture are the same for both pictures (docs/v0.23-art-prompts.md).
 const roomPicture=room=>room===3&&!art.inside3?`background-image:linear-gradient(#a4e6cc4d,#ffe6a84d),linear-gradient(#8fdcf0,#fff0b8),url(${art.inside1});background-blend-mode:color,soft-light,normal`:`background-image:url(${art['inside'+room]})`
 const nurseryThings=[['dec5',82,59,14],[48,79,45.5,6],[52,87,43.5,6.4],[65,50,17,6.5]]

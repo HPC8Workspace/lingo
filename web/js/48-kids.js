@@ -14,7 +14,7 @@ const kidHas=t=>!!(voice[kidSpeaker()+t]||voice[t])
 const kidVoice=by=>by==='kid'?'kid:':by==='me'?playerVoice():kidSpeaker()
 const kidFree=i=>quotaLeft('kid'+i)>0
 
-// ---- Pictures. babyAwake, babySleep and storkScene come from the owner later (tools/family_art.py). Until then the baby is
+// ---- Pictures. babyAwake, babySleep and storkScene are the owner's (tools/family_art.py). Without them the baby is
 // the player's kind of figure, head only, in the basket of the market.
 const babyBasket=inside=>`<span class="babyBasket">${pic('stallBasket')}${inside?`<span class="babyHead">${inside}</span>`:''}</span>`
 const kidFigure=(k,c='')=>styled(k.sex==='m'?205:103,k.hair,k.tone,c,false)
