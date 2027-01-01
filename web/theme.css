@@ -1017,3 +1017,7 @@ dialog svg.riderClock{display:block;width:clamp(112px,17vh,136px);height:auto;ma
 .bookRight{display:flex;align-items:center;gap:10px}
 .bookRight img{width:64px;height:54px;object-fit:contain;display:block}
 .trailchoice small{display:block}
+/* V0.25 PR C: today's practice. */
+.practiceDots{gap:12px}
+.practiceDots i{width:20px;height:20px;border-radius:50%;background:#f0dcc0;box-shadow:inset 0 2px 3px #b8895a55}
+.practiceDots i.on{background:#4db894;box-shadow:0 2px 0 #2f8f70}

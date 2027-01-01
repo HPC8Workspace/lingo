@@ -47,5 +47,6 @@ function learnProfile(){
  const {skill,step}=learnData(),weak=weakSkill()
  return `<h3>ทักษะภาษาอังกฤษ</h3><div class="grid skillGrid">${skillNames.map((name,k)=>`<div class="card"><div class="spread"><b>${name}</b><small>${k===2&&!s.skills[2]?'ยังไม่ได้ลอง':stepNames[step[k]]}</small></div>
  <div class="progress"><i style="--p:${skill[k]*100/skillMax}%"></i></div><small>ตอบถูก ${s.skills[k]} ครั้ง</small></div>`).join('')}</div>
- ${weak<0?'<small>คล่องทุกทักษะแล้ว เก่งมาก!</small>':`<button class="card row skillTip" onclick="${learnTips[weak][1]}"><div><b>แนะนำ: ฝึก${skillNames[weak]}</b><small>${learnTips[weak][0]}</small></div>${ico('next')}</button>`}`
+ ${weak<0?'<small>คล่องทุกทักษะแล้ว เก่งมาก!</small>':`<button class="card row skillTip" onclick="${learnTips[weak][1]}"><div><b>แนะนำ: ฝึก${skillNames[weak]}</b><small>${learnTips[weak][0]}</small></div>${ico('next')}</button>`}
+ <button class="soft" onclick="testOffer(true)">วัดระดับใหม่</button>`
 }

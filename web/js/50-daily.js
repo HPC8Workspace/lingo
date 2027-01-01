@@ -40,6 +40,7 @@ function dailyBoard(){
  const t=dailyTasks(),left=dailyPending()
  const row=(x,action,icon,title)=>`<button class="card row" onclick="${action}">${pic(icon,'friend')}<div><h3>${title}</h3><small>${x.where}</small></div>${x.done?'<span class="chip">✓ ทำแล้ว</span>':ico('next')}</button>`
  show(9,'ภารกิจวันนี้',`<div class="spread"><b>วันที่ ${t.day}</b><span class="chip">${left?'เหลือ '+left+' งาน':'ครบแล้ว'}</span></div>
+ ${practiceRow()}
  <h3>ภารกิจเพื่อน</h3><div class="stack">${t.friends.map(x=>row(x,'dailyContact('+x.index+')',x.icon,x.name)).join('')}</div>
  <h3>งานพิเศษที่ร้าน</h3><div class="stack">${t.shifts.map(x=>row(x,'jobDetails('+x.shop+')',jobMarks[x.shop],x.title)).join('')}</div>
  ${t.stall?`<h3>ร้านของฉัน</h3><button class="card row" onclick="stallGo()">${pic(14,'friend')}<div><h3>รับลูกค้าที่ร้าน</h3><small>${t.stall.done||!t.stall.idle?'รับแล้ว '+t.stall.served+' / '+guestsPerDay+' คน':'ยังไม่มีของขาย เก็บเกี่ยวที่ไร่ก่อน'}</small></div>${t.stall.done?'<span class="chip">✓ ทำแล้ว</span>':ico('next')}</button>`:''}
@@ -123,7 +124,7 @@ function dailyMeet(index,shop){
  <button class="primary" onclick="dailyChallenge(${index},${shop})">${done?'ทบทวนงานวันนี้':'ช่วยงานวันนี้'}</button>
  ${hasGift?`<button class="soft" onclick="dailyGive(${index},${shop})">มอบ${person.giftName}</button>`:''}
  ${state.friend[index]>=3?`<button class="soft" onclick="dailyMemory(${index})">${state.memories[index]?'ดูความทรงจำ':'ชวนใช้เวลาด้วยกัน'}</button>`:''}
- <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจภาษาเดิม${cleared(shop)?'':' • ยังไม่ผ่าน'}</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div>${leaveShopButton()}</div>`,'',true)
+ <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจแนะนำตัว${cleared(shop)?'':' • ยังไม่ผ่าน'}</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div>${leaveShopButton()}</div>`,'',true)
 }
 const leaveShopButton=(cls='soft')=>region?.shop?'<button class="'+cls+' leaveShop" onclick="closePanel();map()">ออกจากร้าน กลับเมือง</button>':''
 function dailyScene(index,shop){

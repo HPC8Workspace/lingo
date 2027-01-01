@@ -48,4 +48,5 @@ function startGo(e){
  closePanel()
  map()
  musicApply()
+ testOffer()                                           // six questions, or straight into the town
 }
