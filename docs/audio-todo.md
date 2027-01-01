@@ -637,37 +637,37 @@
 
 | ประโยค | เสียง | ใช้ที่ | สถานะ |
 |---|---|---|---|
-| One ticket to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Two tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Three tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| One ticket to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Two tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Three tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| One ticket to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Two tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Three tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| One ticket to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Two tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Three tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| What time does the train to Pearl Beach leave? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| What time does the train to Sunny Farm leave? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| What time does the train to Pine Hill leave? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| What time does the train to Star Cave leave? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| How do I get to the train? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Excuse me, where is the ticket booth? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| How do I get to the lake? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Which way is the bridge? | ljspeech + joe | ผู้โดยสารพูด | ในโค้ด |
-| Here is your ticket. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| Here are your tickets. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at seven o'clock. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at a quarter past eight. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at half past ten. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at a quarter to twelve. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at half past one. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at five past two. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at twenty past four. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| It leaves at ten to seven. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| Turn left and go up the steps. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| Go straight ahead. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| Turn right and follow the path. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
-| Turn around and walk back. | ljspeech | คำตอบของผู้เล่น | ในโค้ด |
+| One ticket to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Pearl Beach leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Sunny Farm leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Pine Hill leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Star Cave leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| How do I get to the train? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Excuse me, where is the ticket booth? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| How do I get to the lake? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Which way is the bridge? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Here is your ticket. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Here are your tickets. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at seven o'clock. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at a quarter past eight. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at half past ten. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at a quarter to twelve. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at half past one. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at five past two. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at twenty past four. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at ten to seven. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn left and go up the steps. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Go straight ahead. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn right and follow the path. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn around and walk back. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
