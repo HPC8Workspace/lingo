@@ -24,3 +24,10 @@ if '--baseline' in sys.argv:
     assert game == '0ba567201457a094ee8fca0adbe396f48bd4daa52fae5c0f4bae75b058abd6c6', game
     assert page == '488f65f64dc9af7806b5220f1c4c5cc1b38c1a0ad6aea070c07e31bf50dcfda6', page
 print('split ok', len(parts), 'files')
+# All files become one script: a second function of the same name would silently replace the first.
+import re
+seen = {}
+for f in sorted((Path(__file__).resolve().parents[1] / 'web/js').glob('*.js')):
+    for name in re.findall(r'^(?:async )?function (\w+)', f.read_text(encoding='utf8'), re.M):
+        assert name not in seen, f'{name} is in {seen[name]} and {f.name}'
+        seen[name] = f.name

@@ -148,11 +148,12 @@ function stallCheck(){
  if(!d||!atBen()||!stallCount(d.c))return
  const wordOk=d.word===cropTable[d.c].plural,priceOk=d.price===priceWords(stallPrice(d.c))
  if(!wordOk||!priceOk){
+  d.miss=true
   $('#warning').textContent=!wordOk?'ดูชื่อของอีกครั้ง ของมีหลายชิ้นต้องใช้รูปพหูพจน์':'ราคายังไม่ตรง ลองอ่านตัวเลขอีกครั้ง'
   return
  }
  s.stall.sign={c:d.c,open:false}
- s.skills[0]++
+ s.skills[0]++;practised(0,!d.miss)
  stallDraft=null
  save();ring();myShop()
 }

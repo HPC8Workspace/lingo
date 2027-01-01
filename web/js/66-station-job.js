@@ -99,11 +99,11 @@ function riderGive(){
  rider.step='say';rider.miss=0;riderShow()
 }
 function riderAnswer(){
- const level=rank(),choices=`<div class="stack">${rider.choices.map((t,i)=>`<button class="choice" lang="en" onclick="riderReply(rider.choices[${i}])">${t}</button>`).join('')}</div>`
+ const level=rank(),choices=`<div class="stack">${rider.choices.map((t,i)=>`<button class="choice" lang="en" onclick="riderReply(rider.choices[${i}],'choice')">${t}</button>`).join('')}</div>`
  if(level===0)return `<small>เลือกคำตอบ</small>${choices}`
  if(level===1)return `<small>แตะคำเรียงเป็นคำตอบ</small><div class="riderLine" lang="en" role="status">${rider.built.map(i=>rider.words[i]).join(' ')||'…'}</div>
  <div class="riderWords">${rider.words.map((w,i)=>`<button class="soft" lang="en" onclick="riderWord(${i})" ${rider.built.includes(i)?'disabled':''}>${w}</button>`).join('')}</div>
- <div class="duos"><button class="soft" onclick="riderUndo()" ${rider.built.length?'':'disabled'}>ลบคำล่าสุด</button><button class="primary" onclick="riderReply(rider.built.map(i=>rider.words[i]).join(' '))" ${rider.built.length===rider.words.length?'':'disabled'}>ตอบ</button></div>`
+ <div class="duos"><button class="soft" onclick="riderUndo()" ${rider.built.length?'':'disabled'}>ลบคำล่าสุด</button><button class="primary" onclick="riderReply(rider.built.map(i=>rider.words[i]).join(' '),'order')" ${rider.built.length===rider.words.length?'':'disabled'}>ตอบ</button></div>`
  return `${form('ตอบเป็นภาษาอังกฤษ…','riderReply')}<details class="riderHelp" ${rider.miss>=2?'open':'hidden'}><summary>ดูตัวเลือก</summary>${choices}</details>`
 }
 function riderWord(i){if(rider?.step==='say'&&!rider.built.includes(i)){rider.built.push(i);riderShow()}}
@@ -119,16 +119,17 @@ function riderWrong(text){
  $('#warning').scrollIntoView({block:'nearest'})
  rider.slip=true
 }
-function riderReply(text){
+function riderReply(text,how){
  if(!rider||rider.step!=='say'||rider.locked||!region?.station)return
  const {line,id}=rider
  if(!riderRight(line,text))return riderWrong(line.hint)
  rider.locked=true
- const spoken=run?.spoken&&run.spoken===text,level=rank(),paid=quotaTake('station')
+ const spoken=!how&&run?.spoken&&run.spoken===text,level=rank(),paid=quotaTake('station')
  if(!rider.slip){const log=stationLog();log.miss=riderMisses().filter(i=>i!==id)}
  let gain=0
  if(paid){s.coins+=riderPay;gain=grantXp('station',riderXp,realQuota.station)}
- s.skills[spoken?2:level===2?3:0]++
+ s.skills[spoken?2:how?0:3]++
+ learnAnswer(how||(spoken?'voice':'typed'),!rider.slip,level)
  save();stationRefresh();ring()
  const left=quotaLeft('station')
  show(33,'ช่วยผู้โดยสารแล้ว!',`<div class="title">${pic(rider.who,'quizArt')}<h3>${guestNames[rider.who]}</h3></div>${bubble(line.right,line.rightTh)}

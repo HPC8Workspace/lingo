@@ -94,10 +94,11 @@ function jobDeliver(i){
  if(draft?.day!==jobDay()||jobPaid(i)||!draft.items.some(Boolean))return
  const expected=jobsData[i].orders[draft.orders[draft.number]][2]
  if(draft.items.some((n,j)=>n!==expected[j])){
-  draft.errors++
+  draft.errors++;draft.slip=true
   $('#warning').textContent='จำนวนหรือชนิดยังไม่ตรง ลองฟังหรืออ่านข้อความอีกครั้งค่ะ'
   return
  }
+ practised(draft.listening?1:0,!draft.slip);draft.slip=false
  if(draft.listening)draft.heard++
  else draft.read++
  draft.number++

@@ -24,7 +24,7 @@ function chat(){
 function hint(){let tips=$('#tips');if(!tips.hidden)$('#options').hidden=false;tips.hidden=false;$('#answers .link').textContent=$('#options').hidden?'ดูตัวเลือก':'คำใบ้';}
 function wrong(t,penalty=true){
  let r=run;if(!r||r.answered)return
- if(penalty){r.errors++;r.miss++;s.ability=Math.max(0,s.ability-2);save()}
+ if(penalty){r.errors++;r.miss++}
  $('#warning').textContent=t
  if(r.miss&&$('#tips'))$('#tips').hidden=false
  if(r.miss>=2&&$('#options'))$('#options').hidden=false
@@ -33,7 +33,9 @@ function wrong(t,penalty=true){
 }
 function correct(skill){
  let r=run;r.answered=true;halt()
- if(!r.miss)s.ability=Math.min(10,s.ability+1)
+ // In the talk (the first two questions) the help decides what was asked for; everywhere else it is the skill itself.
+ if(skill===2)learnAnswer('voice',!r.miss)
+ else if(skill!==null)practised(r.i<3&&r.k<2&&!skill&&r.miss&&r.difficulty===2?3:skill,!r.miss)
  if(skill!==null)s.skills[skill]++
  r.miss=0;save()
 }
@@ -57,7 +59,7 @@ function mini(){
  if(run.i===2)return bouquet()
  let r=run,{i,d,idx}=r
  r.answered=false
- if(!idx){r.rounds=d+rank()===0?2:3;r.memory=rank()===2||d===2}
+ if(!idx){r.rounds=d+rank(1)===0?2:3;r.memory=rank(1)===2||d===2}
  let target=r.order[idx],items=places[i][5].split('|')
  current=orders[i][target];r.target=target
  let done=Array.from({length:r.rounds},(_,x)=>'<span class="chip">'+(x<idx?pic(places[i][6]+r.order[x]):x+1)+'</span>').join('')

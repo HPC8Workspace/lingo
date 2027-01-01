@@ -183,7 +183,8 @@ function review(){
 function solve(v){
  if(!puzzle)return
  let {pet:j,right,trip}=puzzle
- if(right!==v){if(!s.missed.includes(right)){s.missed.push(right);save()}$('#warning').textContent='ลองอีกครั้งนะ • '+words[v][0]+' เป็นคำอื่น';play();return}
+ if(right!==v){puzzle.miss=true;if(!s.missed.includes(right)){s.missed.push(right);save()}$('#warning').textContent='ลองอีกครั้งนะ • '+words[v][0]+' เป็นคำอื่น';play();return}
+ practised(j<0?1:0,!puzzle.miss)
  puzzle=null;s.missed=s.missed.filter(k=>k!==v)
  if(trip!==undefined)return stamp(trip)
  if(j<0){

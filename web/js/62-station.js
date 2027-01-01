@@ -87,7 +87,9 @@ function stationTalk(){
  <button class="primary" onclick="closePanel();stationNext(0,3)">พาไปหาดาวดวงถัดไป</button><button class="soft" onclick="closePanel()">เดินสำรวจเอง</button>`)
  if(s.auto)play()
 }
+let stationSlip=false
 function stationTask(){
+ stationSlip=false
  const [q,th]=stationTasks[Number(s.night)]
  show(9,'ภารกิจ'+(s.night?'ยามค่ำ':'กลางวัน'),`<div class="title">${pic('olive','quizArt')}<h3>Olive</h3></div>${bubble(q,th)}
  <div class="trailchoice">${mix([0,1,2]).map(j=>`<button class="card" aria-label="${stationWords[j][0]}" onclick="stationAnswer(${j})">${pic('station'+j,'stationPic')}${rank()<2?'<b>'+stationWords[j][0]+'</b>':''}</button>`).join('')}</div>${warning}`)
@@ -96,11 +98,11 @@ function stationTask(){
 function stationAnswer(j){
  if(region?.d!==stationIndex||!stationReady())return
  const n=Number(s.night),log=stationLog()
- if(j!==stationTasks[n][2]){$('#warning').textContent='ยังไม่ใช่ ลองฟังช้า ๆ หรือเปิดคำแปลดูนะ';return}
+ if(j!==stationTasks[n][2]){stationSlip=true;$('#warning').textContent='ยังไม่ใช่ ลองฟังช้า ๆ หรือเปิดคำแปลดูนะ';return}
  const fresh=!log.stamps.includes(n)
  let gain=0
  if(fresh){log.stamps.push(n);s.stars++;s.coins+=35;gain=grantXp('stationStamp:'+n,xpRules.stamp)}
- s.skills[0]++;save();stationRefresh();ring()
+ s.skills[0]++;practised(0,!stationSlip);save();stationRefresh();ring()
  show(33,fresh?'ได้รับตราประทับ!':'ตอบถูกอีกครั้ง!',`<div class="petStage">${pic(n?65:27)}<h2>สถานีทะเลสาบ · ${n?'กลางคืน':'กลางวัน'}</h2></div>${bubble(...stationThanks)}
  ${fresh?`<div class="center">${currency('+1',13)}${currency('+35')}${xpChip(gain)}</div>`:''}<p class="title">${stampCount()===stampTotal?'สะสมครบทั้ง '+stampTotal+' ตราแล้ว!':'สะสมแล้ว '+stampCount()+' / '+stampTotal+' ตรา'}</p>
  <button class="primary" onclick="seekRider()">ช่วยงานผู้โดยสาร</button><button class="soft" onclick="passport()">เปิดสมุดเดินทาง</button>`)

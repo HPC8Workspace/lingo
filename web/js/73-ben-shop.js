@@ -168,6 +168,7 @@ function benReply(reply,how){
  task.locked=true
  region.benAnswered=true                    // one answer per visit: the rest of this visit is plain shopping
  s.skills[method==='voice'?2:method==='typed'?3:0]++
+ learnAnswer(method,!run?.miss,rank())
  const paid=method==='voice'&&quotaTake('speak')
  if(paid)s.coins+=speakBonus
  save()
@@ -216,10 +217,11 @@ function benDeliver(n){
  const o=dayOrders()[n],order=benOrders[o?.id]
  if(!order||o.done||!atBen()||!orderAffordable(order))return benShop('orders')
  const need=noItems();order[2].forEach(([c,k])=>{need[c]=k})
- if(need.some((k,c)=>k!==benGive[c])){$('#warning').textContent='ชนิดหรือจำนวนยังไม่ตรงกับใบสั่ง ลองอ่านอีกครั้ง หรือดูคำแปล';return}
+ if(need.some((k,c)=>k!==benGive[c])){benGive.slip=true;$('#warning').textContent='ชนิดหรือจำนวนยังไม่ตรงกับใบสั่ง ลองอ่านอีกครั้ง หรือดูคำแปล';return}
  const f=farm(),pay=orderPay(order)
  if(need.some((k,c)=>k>f.box[c]))return benShop('orders')
  need.forEach((k,c)=>{f.box[c]-=k;f.sold+=k})
+ practised(0,!benGive.slip)
  o.done=true;benGive=noItems()
  s.coins+=pay;benSpend(pay);s.skills[0]++
  const gain=grantXp('order',xpRules.order,ordersPerDay)
