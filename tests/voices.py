@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     ben = p('''[...benLetters.map(x=>x[0]),benWaiting[0],...benOrders.map(x=>x[0]),
       ...cropTable.map((c,i)=>'How many '+(i===3?'ears of corn':c.plural)+' do you have?')]''')
     other = p('''[...cropTable.map(c=>c.line),...cropTable.map(c=>'Your '+c.plural+(c.plural==='corn'?' is':' are')+' ready to harvest!')]''')
-    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[2-6]-*.js'))+''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('4[1-46-8]-*.js')) + ''.join((root / 'web/js' / f).read_text(encoding='utf8') for f in ('20-home.js', '52-sleep.js', '62-station.js', '64-fair.js'))
+    code = ''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('7[2-6]-*.js'))+''.join(f.read_text(encoding='utf8') for f in (root / 'web/js').glob('4[1-46-8]-*.js')) + ''.join((root / 'web/js' / f).read_text(encoding='utf8') for f in ('20-home.js', '52-sleep.js', '62-station.js', '64-fair.js', '66-station-job.js'))
     known = p('Object.keys(voice)')
     for text in ben:
         assert listed.get(text) == 'joe' or text in known, text
@@ -40,9 +40,10 @@ with sync_playwright() as pw:
     for text in orders + said:
         for spoken in (text, 'joe:' + text):
             assert spoken in listed or spoken in known, spoken
+    riders = p('Array.from({length:24},(_,i)=>riderLine(i)).flatMap(l=>[l.say,l.right])')
     for text in set(listed) - set(ben) - set(other):
         text = text.removeprefix('joe:')
-        assert text in orders + said or text in code, 'listed but not in the game: ' + text
+        assert text in orders + said + riders or text in code, 'listed but not in the game: ' + text
     # Single lines said in the shop, the letters and the morning card.
     for text in re.findall(r'''!!voice\[(?:'([^']+)'|"([^"]+)")\]''', code):
         assert (text[0] or text[1]) in listed or (text[0] or text[1]) in known, text

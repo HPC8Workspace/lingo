@@ -632,3 +632,42 @@
 | Here you are. Be careful, it is hot. | ljspeech | Mia | มีเสียง |
 | What did you wish for? | joe | Ben | มีเสียง |
 | I hope your wish comes true. | joe | Ben | มีเสียง |
+
+## V0.24 งานผู้โดยสาร (PR C)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| One ticket to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Pearl Beach, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Sunny Farm, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Pine Hill, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| One ticket to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Two tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Three tickets to Star Cave, please. | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Pearl Beach leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Sunny Farm leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Pine Hill leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| What time does the train to Star Cave leave? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| How do I get to the train? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Excuse me, where is the ticket booth? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| How do I get to the lake? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Which way is the bridge? | ljspeech + joe | ผู้โดยสารพูด | มีเสียง |
+| Here is your ticket. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Here are your tickets. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at seven o'clock. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at a quarter past eight. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at half past ten. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at a quarter to twelve. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at half past one. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at five past two. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at twenty past four. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| It leaves at ten to seven. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn left and go up the steps. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Go straight ahead. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn right and follow the path. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
+| Turn around and walk back. | ljspeech | คำตอบของผู้เล่น | มีเสียง |
