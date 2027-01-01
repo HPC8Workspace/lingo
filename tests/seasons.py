@@ -28,7 +28,11 @@ with sync_playwright() as pw:
  tap('กลับปฏิทิน')
  def official(expected):
   tap('เดินไปงาน')
+  page.wait_for_function('region?.fair&&!panel.open')
+  p('seekHost()')
+  page.wait_for_function('panel.open')
   head(expected)
+  d.get_by_role('button',name='ดูกิจกรรม').tap()
   tap('เริ่มกิจกรรม')
  def basket(items):
   for item in items:tap(item)
@@ -49,7 +53,7 @@ with sync_playwright() as pw:
  basket(['เดซี่','เดซี่','ทิวลิป'])
  assert p('s.coins===131 && s.stars===6')
  def advance(index):
-  p('()=>{for(let i=0;i<9;i++)dailyAdvance();seasonCalendar()}')
+  p('()=>{map();for(let i=0;i<9;i++)dailyAdvance();seasonCalendar()}')
   assert p('seasonIndex()')==index
   expect(page.locator('.seasonAtmosphere')).to_have_attribute('data-season',str(index))
  advance(1)

@@ -584,3 +584,51 @@
 | I need two tickets to Pine Hill. Where should I go? | ljspeech | Olive | มีเสียง |
 | The last train has left. How can we cross the lake? | ljspeech | Olive | มีเสียง |
 | Thank you for your help. Have a nice trip! | ljspeech | Olive | มีเสียง |
+
+## V0.24 ลานเทศกาล (PR B2)
+
+| ประโยค | เสียง | ใช้ที่ | สถานะ |
+|---|---|---|---|
+| Flower stall | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| The flower stall opens at eight. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Bunting | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| We hung bunting across the square. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Blossom | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| The trees are covered in pink blossom. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Lemonade stand | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| There is a long line at the lemonade stand. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Parasol | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Let's sit under the parasol. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| The sunflower turns toward the sun. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Garland | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| A garland of leaves hangs over the door. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Hay bale | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| You can sit on a hay bale. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Maple leaf | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| A red maple leaf fell on my hat. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Sky lantern | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| We made a wish and let the sky lantern go. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| String lights | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| The string lights come on at dusk. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Water mill | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| The water mill stops when the river freezes. | ljspeech | คำศัพท์เทศกาล | มีเสียง |
+| Welcome to the flower festival! Can you help me? | ljspeech | Lily | มีเสียง |
+| Welcome to the river market! Are you thirsty? | ljspeech | Mia | มีเสียง |
+| Welcome to the harvest fair! Look at these pumpkins. | joe | Ben | มีเสียง |
+| Welcome to the lantern night! Keep warm. | joe | Mr. Leo | มีเสียง |
+| Which flowers do you like best? | ljspeech | Mia | มีเสียง |
+| Me too! They smell so sweet. | ljspeech | Mia | มีเสียง |
+| When does the parade start? | joe | Mr. Leo | มีเสียง |
+| Great, we still have time for a walk. | joe | Mr. Leo | มีเสียง |
+| It is so hot today! What would you like to drink? | joe | Ben | มีเสียง |
+| Good idea. I will get two glasses. | joe | Ben | มีเสียง |
+| Is this seat free? | ljspeech | Lily | มีเสียง |
+| Thank you. The shade feels lovely. | ljspeech | Lily | มีเสียง |
+| How much is this pumpkin? | ljspeech | Mia | มีเสียง |
+| I will take it. I want to bake a pie. | ljspeech | Mia | มีเสียง |
+| What are you going to make with the apples? | ljspeech | Lily | มีเสียง |
+| Yum! Please save some for me. | ljspeech | Lily | มีเสียง |
+| Are you cold? Would you like some hot tea? | ljspeech | Mia | มีเสียง |
+| Here you are. Be careful, it is hot. | ljspeech | Mia | มีเสียง |
+| What did you wish for? | joe | Ben | มีเสียง |
+| I hope your wish comes true. | joe | Ben | มีเสียง |
