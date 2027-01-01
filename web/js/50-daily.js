@@ -124,7 +124,7 @@ function dailyMeet(index,shop){
  <button class="primary" onclick="dailyChallenge(${index},${shop})">${done?'ทบทวนงานวันนี้':'ช่วยงานวันนี้'}</button>
  ${hasGift?`<button class="soft" onclick="dailyGive(${index},${shop})">มอบ${person.giftName}</button>`:''}
  ${state.friend[index]>=3?`<button class="soft" onclick="dailyMemory(${index})">${state.memories[index]?'ดูความทรงจำ':'ชวนใช้เวลาด้วยกัน'}</button>`:''}
- <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจภาษาเดิม${cleared(shop)?'':' • ยังไม่ผ่าน'}</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div>${leaveShopButton()}</div>`,'',true)
+ <div class="duos"><button class="soft" onclick="go(${shop})">ภารกิจแนะนำตัว${cleared(shop)?'':' • ยังไม่ผ่าน'}</button><button class="soft" onclick="townPhone()">โทรศัพท์</button></div>${leaveShopButton()}</div>`,'',true)
 }
 const leaveShopButton=(cls='soft')=>region?.shop?'<button class="'+cls+' leaveShop" onclick="closePanel();map()">ออกจากร้าน กลับเมือง</button>':''
 function dailyScene(index,shop){
