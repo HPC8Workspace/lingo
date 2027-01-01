@@ -59,35 +59,8 @@ jobs:
           fi
           (cd out && sha256sum LingoTown-unsigned.aab | tee SHA256.txt)
 
-      # The bundle is turned into an APK with a throwaway key, installed on an Android 16 phone emulator and opened.
-      - name: Open it on an Android 16 emulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
-          mkdir -p "$ANDROID_AVD_HOME"
-          bin="$ANDROID_HOME/cmdline-tools/latest/bin"
-          image="system-images;android-36;google_apis;x86_64"
-          "$bin/sdkmanager" --install "$image" emulator platform-tools > /dev/null
-          echo no | "$bin/avdmanager" create avd -n phone -k "$image" -d pixel_6 > /dev/null
-          ks="$RUNNER_TEMP/throwaway.p12"
-          keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$ks" -storepass throwaway -alias t -keyalg RSA -keysize 2048 -validity 2 -dname "CN=throwaway"
-          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --mode=universal --bundle out/LingoTown-unsigned.aab --output "$RUNNER_TEMP/u.apks" --ks "$ks" --ks-key-alias t --ks-pass pass:throwaway --key-pass pass:throwaway
-          unzip -qo "$RUNNER_TEMP/u.apks" universal.apk -d "$RUNNER_TEMP"
-          ("$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &)
-          adb="$ANDROID_HOME/platform-tools/adb"
-          timeout 420 "$adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          "$adb" install "$RUNNER_TEMP/universal.apk"
-          "$adb" logcat -c
-          "$adb" shell am start -W -n th.lingotown.adventure/th.lingotown.adventure.TownActivity
-          sleep 45
-          "$adb" exec-out screencap -p > out/android16-start.png
-          "$adb" shell pidof th.lingotown.adventure
-          "$adb" shell input keyevent KEYCODE_BACK
-          sleep 3
-          "$adb" exec-out screencap -p > out/android16-back.png
-          "$adb" logcat -d > "$RUNNER_TEMP/log.txt"
-          if grep -E "FATAL EXCEPTION|ANR in th.lingotown" "$RUNNER_TEMP/log.txt"; then echo "::error::The app crashed."; exit 1; fi
+      - name: Emulator
+        run: bash emu.sh
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -100,7 +73,7 @@ jobs:
       - name: Hand the files over by git
         if: always()
         run: |
-          cp "$RUNNER_TEMP/log.txt" "$RUNNER_TEMP/emulator.log" out/ 2>/dev/null || true
+          true
           cd out && git init -q -b tmp/play-out . && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm "build output (temporary)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp/play-out
