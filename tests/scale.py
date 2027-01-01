@@ -1,7 +1,7 @@
 """V0.19 art pack v2: the player is as big as the NPC next to him (0.90 to 1.25 times the NPC's height: the chibi NPCs have bigger heads and are drawn 12% smaller), for both sexes, every hairstyle, with and
 without the hat, in the market, the flower shop, Pearl Beach and Warm Light Farm. Also saves screenshots of those scenes and
 of the chat window to tests/shots (set SHOTS=dir to change), and checks that the romance guys are drawn bigger than a chibi
-NPC but not absurdly (1.05 to 1.35 times) and that the four new girls are in the art table but nowhere in the game yet.
+NPC but not absurdly (1.05 to 1.35 times) and that the four girls are in the art table (tests/areafriends.py checks them on the map).
 
 Heights are the visible heights: pixels with alpha >= 16 of the picture, as drawn on the screen (transforms included)."""
 from playwright.sync_api import sync_playwright
@@ -87,14 +87,14 @@ def main():
                         if sex == 'f' and hair == 0 and hat and i == 1:
                             page.screenshot(path=os.path.join(shots, 'chat.png'))
             page.close()
-        # the guys against a chibi NPC (beach: Kai, farm: Finn), the girls only in the table
+        # the guys against a chibi NPC (beach: Kai, farm: Finn), the girls in the table
         page = browser.new_page(viewport={'width': 390, 'height': 805})
         page.add_init_script(SAVE % ('f', 100, 100))
         page.goto(url)
         page.wait_for_selector('#world')
         keys = page.evaluate("['g0','g1','g2','g3','gc0','gc1','gc2','gc3','gi0','gi1','gi2','gi3','mina','hana','ruby','iris'].filter(k=>!art[k])")
         assert not keys, f'missing art: {keys}'
-        assert page.evaluate('locals.length') == 4, 'only the four guys can be met in V0.19'
+        assert page.evaluate('locals.length') == 4, 'locals stays four long: the girls are in lovers'
         page.close()
         browser.close()
     print(f"{'sex':3} {'scene':7} {'npc':5} hair hat   player  npc  ratio")

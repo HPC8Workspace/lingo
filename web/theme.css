@@ -616,8 +616,8 @@ dialog.excursion{width:min(820px,95vw)}
 .houseCloset img{height:1.65em;width:1.65em;object-fit:contain}
 @media(max-width:365px){.salonSlots button{font-size:.76em}.salonTop{grid-template-columns:40% minmax(0,1fr)}}
 
-.palBeacon{display:grid;place-items:center;background:#f8f3bd;border:3px solid #fff9e8;box-shadow:0 0 0 2px #c68b4d,0 4px 11px #6d416984}
-.palBeacon img{width:77%;height:77%;object-fit:contain}
+.palBeacon{display:grid;place-items:center;border-radius:50%;background:#f8f3bd;border:3px solid #fff9e8;box-shadow:0 0 0 2px #c68b4d,0 4px 11px #6d416984}
+.palBeacon img{width:77%;height:77%;object-fit:contain;position:relative}   /* above the glow of .beacon:before */
 .groveGate{background:#d6cff9}
 .mintPin{background:#bdebc8}
 .groveView .fieldPlane:after{display:none}
