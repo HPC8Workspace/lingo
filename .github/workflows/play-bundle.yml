@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   bundle:
@@ -61,6 +62,15 @@ jobs:
 
       - name: Emulator
         run: bash emu.sh
+
+      - name: Take the tested trial APK of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run watch 53140311204 --repo ${{ github.repository }} --exit-status > /dev/null
+          gh run download 53140311204 --repo ${{ github.repository }} --dir trial
+          find trial -name '*.apk' -exec cp {} out/LingoTown-trial-0.25.0-run127.apk \;
+          "$ANDROID_HOME/build-tools/$TOOLS_VERSION/apksigner" verify --print-certs out/LingoTown-trial-0.25.0-run127.apk | tee out/trial-cert.txt
 
       - uses: actions/upload-artifact@v4
         if: always()
