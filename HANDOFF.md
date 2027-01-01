@@ -1,4 +1,4 @@
-# ส่งต่อ Magic Lingo Town • V0.25.0-a
+# ส่งต่อ Magic Lingo Town • V0.25.0-b
 
 เกม 2D ภาษาไทยฝึกอังกฤษ ใช้ HTML5, CSS และ JavaScript แบบสคริปต์ปกติใน DOM ไม่มีเอนจินภายนอกหรือ npm ใช้ WebView ของเครื่อง Android และ Java 17 เชื่อมเสียง ตรวจบน Chromium ด้วย Playwright Python 1.62.0 ควรใช้ WebView รุ่นปัจจุบัน
 
@@ -38,6 +38,7 @@
 | 57-clock.js | วันจริง กันปรับเวลา โควตารางวัล จดหมายเช้าจาก Ben สะพาน TownClock | clockCheck, realDay, realQuota, quotaTake, benLetter |
 | 60-pals.js | สัตว์วิเศษ ไข่ สวนหิ่งห้อย | palContent, journey(grove) |
 | 11-learn.js | ระดับแยก 4 ทักษะ | practised, learnAnswer, helpLevel, learnProfile |
+| 12-review-book.js | สมุดทบทวนเล่มเดียว | bookMiss, bookPass, bookTask, bookPage |
 | 62-station.js | สถานีทะเลสาบ (พื้นที่ 9) | stationWords, stationTasks, journey(9) |
 | 66-station-job.js | งานผู้โดยสารที่สถานี | riderLine, riderRight, riderStart |
 | 64-fair.js | ลานเทศกาลเดินได้ (พื้นที่ 10) | fairWords, fairTalks, journey(10) |
@@ -61,7 +62,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
 ปัญหาเดิมสองข้อของ 0.17.1 (ลูกศรเดินในบ้านไม่ทำงาน และประกายสีม่วงบนแผนที่เปิดหน้าหนุ่มต่างเมืองแทนภารกิจลับของสัตว์) แก้แล้วใน PR นี้: ปุ่มลูกศรเรียก homeStride(dir) ใน 20-home.js และภารกิจลับคือ meetPet(j) ใน 15-town-map.js (เรียกจาก seek และ arrival) ส่วน meet(d) กับ stride(r,t) ใน 40-social-games.js เป็นของหน้าหนุ่มต่างเมืองและมินิเกมวิ่งแข่งตามเดิม tests/regress.py ตรวจทั้งสองข้อและหาดฟรี
 - web/assets/webp มีภาพ 631 ไฟล์, mp3 มีเสียง 856 ไฟล์, ttf มีฟอนต์ 4 ไฟล์ ชื่อไฟล์มาจากแฮช ค้นชื่อในซอร์สเพื่อหาจุดใช้ เพิ่มสื่อด้วยรูปแบบ @@assets/webp/name.webp@@ และอ้างในตาราง art หรือ voice ตามประเภท เก็บสิทธิ์ฟอนต์และข้อมูลโมเดลเสียงใน licenses/ ตรวจสิทธิ์สื่อก่อนขาย
 - pack.py ใช้ Python 3.10+ ไลบรารีมาตรฐาน ฝังไฟล์ลง build/trails/index.html ใช้ร่วมกันทั้งเว็บและ APK ห้ามแก้ผล build โดยตรง ชุดนี้มีสื่อที่เกมใช้จริง ไม่รวมไฟล์ร่าง งาน 3D หรือโมเดลสังเคราะห์เสียง
-- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 42 และ applicationId th.lingotown.adventure
+- android/settings.gradle และ android/build.gradle กำหนดโมดูลและ Android Gradle Plugin 8.11.1 ส่วน android/app/build.gradle เรียก pack.py ก่อน build กำหนด compile/target SDK 36, min SDK 26, versionCode 43 และ applicationId th.lingotown.adventure
 - android/app/src/main/ มี AndroidManifest.xml กำหนดสิทธิ์ไมค์, res/mipmap-xxxhdpi/lingo.png เป็นไอคอน และ java/th/lingotown/adventure/TownActivity.java โหลด HTML ใน WebView จัดการปุ่มย้อนกลับ TownVoice (ไมค์) และ TownSave (บันทึกและเปิดไฟล์เซฟผ่านตัวเลือกไฟล์ของระบบ เพราะ WebView ไม่รองรับการดาวน์โหลดและ input file) ฝั่งเกมดู dailyExport(), dailyOpenSave(), nativeSaveDone(), nativeSaveText() และ voiceReply()
 - apk.sh เป็นทางสำรองสำหรับ Linux ใช้ SDK โดยตรง ตั้ง APP_ID และ APP_LABEL เพื่อเปลี่ยนชื่อแพ็กเกจและชื่อแอปได้ เมื่อเปลี่ยนเลขรุ่น แพ็กเกจหรือ SDK ให้แก้ทั้งสคริปต์ Gradle และ .github/workflows/android.yml
 - .github/workflows/android.yml สร้าง APK ทดสอบบน GitHub ทุกครั้งที่ push: รันเทสต์เว็บ ติดตั้ง SDK 36 รัน apk.sh เป็นแพ็กเกจ th.lingotown.adventure.trial ชื่อ "Lingo Town ทดสอบ" แล้วอัปโหลดไว้ใน Artifacts ถ้าตั้ง secret LINGO_KEYSTORE_B64 (base64 ของ keystore PKCS12) และ LINGO_KEYSTORE_PASSWORD จะลงนามด้วยกุญแจเดิมทุกครั้งเพื่อติดตั้งทับได้ (keystore ต้องมีกุญแจ alias trial และรหัสผ่านเดียวกับ keystore) ถ้าไม่ตั้งจะใช้กุญแจชั่วคราวต่อรอบ ถ้าตั้งไว้แค่ตัวเดียวหรือเปิด keystore ไม่ได้ workflow จะหยุดพร้อมข้อความผิดพลาด workflow ตรวจเพิ่มสองข้อ: บิลด์ที่ใช้ package id ของสโตร์ต้องไม่มีแผงทดสอบ และ APK ทดลองต้องมี ขั้น Sign พิมพ์ SIGNED=stable หรือ SIGNED=throwaway กับลายนิ้วมือใบรับรอง (SHA-256) ลงใน log และหน้า Summary ของ run เพื่อเทียบว่าแต่ละรอบใช้กุญแจเดียวกัน ไม่พิมพ์รหัสผ่านหรือเนื้อ keystore
@@ -116,6 +117,7 @@ V0.19.0 เพิ่มหน้าเริ่มเกม ตัวละค�
     python3 tests/fairwalk.py
     python3 tests/stationjob.py
     python3 tests/learn.py
+    python3 tests/reviewbook.py
 
 tests/levels.py ตรวจเลเวล XP เพดานรายวัน ด่านล็อก ราคา เซฟเก่า และสำรอง/กู้คืน growth ส่วน tests/dedupe.py ตรวจชื่อระดับบนซ้ำ
 
@@ -179,7 +181,7 @@ tests/app_bridge.py จำลอง TownSave และ TownVoice ของแอ
 - V0.21 ร้านของผู้เล่นเอง (docs/v0.21-plan.md): ปิดรุ่นแล้ว PR A–E และแก้ไมค์ (#17–#20) อยู่ใน main ครบเมื่อ 25 ธ.ค. 2569 เจ้าของทดสอบไมค์บนมือถือจริงแล้วใช้ได้ ยังไม่ได้เล่นร้านครบ 5 วันในเกม ถ้าเหรียญไม่พอดีเจ้าของจะแจ้ง
 - V0.22 ฉากการ์ตูนและความสัมพันธ์ (docs/v0.22-plan.md): ปิดรุ่นแล้ว PR A–E (#22–#26) อยู่ใน main ครบเมื่อ 27 ธ.ค. 2569 ยังไม่ได้ตรวจบนมือถือจริง
 - V0.23 บ้าน คู่สมรส และลูก (docs/v0.23-plan.md): ปิดรุ่นแล้ว PR #27 (แผน) และ #28–#32 (A–E) อยู่ใน main ครบเมื่อ 27 ธ.ค. 2569 ข้อที่ผู้พัฒนาตัดสินใจแทนอยู่ใน docs/v0.23-plan.md ข้อ 1.4 ภาพ 4 ภาพใส่แล้วใน 0.24.0-a2 เหลือตรวจบนมือถือจริงและฟังเสียงด้วยหู
-- V0.24 พื้นที่ใหม่นอกเมือง (docs/v0.24-plan.md): ปิดรุ่นแล้ว PR #33–#38 อยู่ใน main (1 ม.ค. 2570) เหลือตรวจบนมือถือจริงและฟังเสียงใหม่ ต่อไปคือ V0.25 (docs/v0.25-plan.md) ทำ PR A แล้ว ต่อไปคือ PR B สมุดทบทวน ข้อ 1.2 ในแผนเป็นค่าที่ผู้พัฒนาเลือกแทน เจ้าของเปลี่ยนได้
+- V0.24 พื้นที่ใหม่นอกเมือง (docs/v0.24-plan.md): ปิดรุ่นแล้ว PR #33–#38 อยู่ใน main (1 ม.ค. 2570) เหลือตรวจบนมือถือจริงและฟังเสียงใหม่ ต่อไปคือ V0.25 (docs/v0.25-plan.md) ทำ PR A และ B แล้ว ต่อไปคือ PR C ฝึกวันนี้และแบบวัดระดับ ข้อ 1.2 ในแผนเป็นค่าที่ผู้พัฒนาเลือกแทน เจ้าของเปลี่ยนได้
 - มีเดินสำรวจ 2D บ้านสามขนาด บทเรียนอ่าน ฟัง พูด พิมพ์ มินิเกม แต่งตัว ทำผม ภารกิจรายวัน มิตรภาพ สัตว์คู่ใจ งานร้านค้า เงินออม แต่งบ้าน และเทศกาลสี่ฤดู แก้เครื่องหมายตกใจค้างและขอบผมม่วงในรุ่นก่อนแล้ว
 - เซฟ localStorage คีย์ lingo-town-homes-v1 แยกตาม origin และแอป รักษาคีย์เดิมและรองรับเซฟเก่าเมื่อเพิ่มฟิลด์ ไม่มีระบบซิงก์บัญชี
 - ตรวจแล้วว่า HTML ที่ประกอบและไฟล์ใน APK ตรงกับเว็บ V0.17 ทุกไบต์ tests/seasons.py ผ่านทั้งสี่ฤดู เสียง คำแปล รางวัลครั้งเดียว เฟอร์นิเจอร์ และกู้เซฟ
@@ -550,3 +552,13 @@ versionCode ของ PR B–E ในแผน V0.21 เลื่อนขึ้
 - `rank()` = ตัวช่วยของคำตอบ `rank(1)` = การฟัง ตั้งระดับเองในการตั้งค่ายังชนะเสมอ
 - เรียงคำนับเป็นทักษะพิมพ์ขั้นต้น ไมค์ฟังผิดไม่ลดคะแนน เหรียญและ XP ไม่เปลี่ยน
 - โปรไฟล์มีแถบ 4 ทักษะและคำแนะนำ 1 กิจกรรม ยังไม่ได้ตรวจบนมือถือจริง
+
+## V0.25 PR B: สมุดทบทวน (0.25.0-b, versionCode 43)
+
+กิ่ง `v0.25-b` ต่อจาก `v0.25-a`
+
+- `s.learn.book=[[รหัส, รอบ, วันครบกำหนด]]` ไม่เกิน 60 แถว รหัสทุกชนิดอธิบายอยู่หัวไฟล์ 12-review-book.js กิจกรรมใหม่เพิ่มรหัสใน `bookPattern` และ `bookTask()` แล้วเรียก `bookMiss(รหัส)` เมื่อตอบผิด
+- ถูกครั้งแรก 3 รอบ (1, 3, 7 วันจริง) ออกจากสมุด ผิดเริ่มรอบแรกใหม่พรุ่งนี้ ไม่มีเหรียญและ XP
+- รายการเดิม (`s.missed`, `s.stall.review`, `s.love.review`, `s.station.miss`) ยังเก็บไว้และถูกนำเข้าสมุดเมื่อเริ่มใช้ ปุ่มทบทวนร้านและเพื่อนในสมุดศัพท์รวมเป็นปุ่มเดียว
+- ยังไม่เข้าสมุด: คำถามของ Ben มินิเกมจัดถุงและเรียงการ์ด การพูดและเขียนตามเสียงในการสอบ งานพิเศษ และเกมเทศกาล
+- ยังไม่ได้ตรวจบนมือถือจริง

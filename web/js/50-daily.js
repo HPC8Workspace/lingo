@@ -155,7 +155,7 @@ function dailyReply(reply,method='choice'){
  const task=dailyRun,order=dailyOrder(task.index)
  if(task.day!==dailyState().day||task.locked)return
  if(!equal(reply,order.answers[0])){
-  task.miss=true
+  task.miss=true;bookMiss('d:'+task.index+'-'+(dailyState().day-1)%2)
   $('#warning').textContent='ลองตรวจชนิดและจำนวนอีกครั้งนะ'
   return
  }

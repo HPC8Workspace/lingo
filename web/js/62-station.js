@@ -98,7 +98,7 @@ function stationTask(){
 function stationAnswer(j){
  if(region?.d!==stationIndex||!stationReady())return
  const n=Number(s.night),log=stationLog()
- if(j!==stationTasks[n][2]){stationSlip=true;$('#warning').textContent='ยังไม่ใช่ ลองฟังช้า ๆ หรือเปิดคำแปลดูนะ';return}
+ if(j!==stationTasks[n][2]){stationSlip=true;bookMiss('t:'+n);$('#warning').textContent='ยังไม่ใช่ ลองฟังช้า ๆ หรือเปิดคำแปลดูนะ';return}
  const fresh=!log.stamps.includes(n)
  let gain=0
  if(fresh){log.stamps.push(n);s.stars++;s.coins+=35;gain=grantXp('stationStamp:'+n,xpRules.stamp)}

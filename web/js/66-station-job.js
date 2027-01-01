@@ -112,6 +112,7 @@ function riderWrong(text){
  rider.miss++
  const miss=riderMisses()
  if(!miss.includes(rider.id)){miss.push(rider.id);save()}
+ if(!rider.slip)bookMiss('r:'+rider.id)
  if(rider.built.length){rider.built=[];riderShow()}
  const help=$('.riderHelp')
  if(help&&rider.miss>=2){help.hidden=false;help.open=true}
