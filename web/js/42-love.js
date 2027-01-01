@@ -116,6 +116,7 @@ function loveReply(text,how){
  }
  loveTask=null                                     // a second press finds no task
  s.skills[how==='choice'||how==='order'?0:run?.spoken===text?2:3]++
+ learnAnswer(how||(run?.spoken===text?'voice':'typed'),!t.miss,t.level?2:0)     // choices at stage 2 and 3 only open after slips
  t.done(text)
 }
 

@@ -101,6 +101,13 @@ function dailyValidateBackup(progress){
   result.station={words:[...new Set(array(progress.station.words,5,n=>integer(n,0,4)))],stamps:[...new Set(array(progress.station.stamps,2,n=>integer(n,0,1)))]}
   if(progress.station.miss!==undefined)result.station.miss=[...new Set(array(progress.station.miss,24,n=>integer(n,0,23)))]
  }
+ // V0.25: the level of each skill. A file without it starts from ability.
+ if(progress.learn!==undefined){
+  const l=progress.learn
+  if(!l||typeof l!=='object')invalid()
+  const four=(list,check)=>{const out=array(list,4,check);if(out.length!==4)invalid();return out}
+  result.learn={skill:four(l.skill,n=>integer(n,0,10)),step:four(l.step,n=>integer(n,0,2)),fell:four(l.fell,t=>typeof t==='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(t)?t:invalid())}
+ }
  if(progress.growth){
   // XP and what was already rewarded. A file without it restores with the default: Lv1, nothing rewarded.
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)

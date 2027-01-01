@@ -4,7 +4,7 @@ const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img 
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
-const appVersion='0.24.0'
+const appVersion='0.25.0-a'
 // The build number of the GitHub Actions run that made this app. pack.py writes it in; a local build has none.
 const buildRun='@@run@@'
 // True only in a test build (package th.lingotown.adventure.trial). pack.py leaves the test panel out of every other build.
@@ -34,7 +34,7 @@ const cleared=(i,d=s.lv)=>s.done[d+'-'+i]||0
 const count=()=>[0,1,2].filter(i=>cleared(i)).length
 const heart=i=>[0,1,2].filter(d=>cleared(i,d)).length
 const next=()=>[0,1,2,3].find(i=>!cleared(i))
-const rank=()=>s.mode>=0?s.mode:Math.min(2,Math.max(0,Math.floor(s.ability/4)))
+const rank=k=>s.mode>=0?s.mode:k===undefined?helpLevel():learnData().step[k]     // 11-learn.js; k=1: listening
 const modes=['มีตัวเลือก','มีคำใบ้','ตอบเอง']
 const currency=(n=s.coins,k=14)=>'<span class="cost">'+pic(k)+n+'</span>'
 function paint(){
@@ -130,7 +130,7 @@ function storeMenu(){
  show(14,'กระเป๋าเหรียญ','<div class="center">'+currency()+' '+currency(s.stars,13)+'</div><button class="card row" onclick="closet()">'+pic(11,'friend')+'<div>เลือกชุดใหม่ '+(closetOpen()?'':lockTag(gates.closet))+'</div>'+ico('next')+'</button><button class="card row" onclick="housePlans()">'+pic(12,'friend')+'<div>ขยายบ้าน</div>'+ico('next')+'</button><button class="primary" onclick="jobsBoard()">ดูงานพิเศษ</button><button class="soft" onclick="decorShop()">ร้านของแต่งบ้าน</button><button class="soft" onclick="homeSavings()">เงินออมต่อเติมบ้าน</button><button class="soft" onclick="quests()">ทำภารกิจหาเหรียญ</button>')
 }
 function profile(){
- show(s.wear,'โปรไฟล์','<div class="spread"><h2>'+safe(s.name)+'</h2></div>'+levelProfile()+'<h3>บทเรียนขั้น '+(s.lv+1)+'</h3><div class="progress"><i style="--p:'+s.xp+'%"></i></div><small>ความคืบหน้าขั้นนี้ '+s.xp+'%</small><p>การฝึกตอนนี้ · '+(s.mode<0?'อัตโนมัติ · ':'')+modes[rank()]+'</p><div class="grid">'+['อ่าน','ฟัง','พูดผ่านไมค์','พิมพ์'].map((x,i)=>'<div class="card">'+x+'<h3>'+s.skills[i]+' ครั้ง</h3></div>').join('')+'</div><small>นับคำตอบที่ถูกต้อง • ผ่าน 3 ร้านได้ 75% และการสอบอีก 25% ของขั้นนี้'+(s.alt.length?'<br>ใช้โหมดทดแทนการพูดในด่าน '+s.alt.map(d=>d+1).join(', '):'')+'</small><button class="soft" onclick="settings()">แก้ไขชื่อและการฝึก</button>')
+ show(s.wear,'โปรไฟล์','<div class="spread"><h2>'+safe(s.name)+'</h2></div>'+levelProfile()+'<h3>บทเรียนขั้น '+(s.lv+1)+'</h3><div class="progress"><i style="--p:'+s.xp+'%"></i></div><small>ความคืบหน้าขั้นนี้ '+s.xp+'%</small><p>การฝึกตอนนี้ · '+(s.mode<0?'อัตโนมัติ · ':'')+modes[rank()]+'</p>'+learnProfile()+'<small>ผ่าน 3 ร้านได้ 75% และการสอบอีก 25% ของขั้นนี้'+(s.alt.length?'<br>ใช้โหมดทดแทนการพูดในด่าน '+s.alt.map(d=>d+1).join(', '):'')+'</small><button class="soft" onclick="settings()">แก้ไขชื่อและการฝึก</button>')
 }
 function settings(){
  show(15,'ตั้งค่า','<form class="stack" onsubmit="prefs(event)"><label>ชื่อเล่นในเกม (ภาษาอังกฤษ)<input id="nickname" maxlength="12" required pattern="[A-Za-z ]{1,12}" value="'+safe(s.name)+'"></label><label class="spread">เสียงบทพูดอัตโนมัติ <input type="checkbox" id="auto" '+(s.auto?'checked':'')+'></label><label class="spread">ความเร็วเสียง <select id="speed">'+[.75,.9,1,1.15].map(v=>'<option '+(s.speed===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></label><label class="spread">เพลงในเกม <input type="checkbox" id="musicOn" '+(s.music.on?'checked':'')+' onchange="musicPreview()"></label><label class="spread">ระดับเสียงเพลง <input type="range" id="musicVol" min="0" max="100" step="5" value="'+s.music.vol+'" oninput="musicPreview()"></label>'+musicNote2()+'<label class="spread">ระดับการฝึก<select id="mode">'+['ปรับอัตโนมัติ',...modes].map((v,i)=>'<option value="'+(i-1)+'" '+(s.mode===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></label><small>โหมดอัตโนมัติจะลดคำใบ้เมื่อคุณตอบถูกต่อเนื่อง และเพิ่มตัวช่วยเมื่อเริ่มติดขัด</small><button class="primary">บันทึก</button></form><small>'+(temp?'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล':'เกมบันทึกความคืบหน้าในเบราว์เซอร์นี้')+' • '+voicePrivacy()+' เกมไม่เก็บไฟล์เสียงของคุณ</small><a class="soft" style="text-decoration:none" href="./index.html" download="Lingo-Town-Adventure.html" id="download">ดาวน์โหลดเกม HTML พร้อมเสียง</a><button class="link" onclick="safetyInfo()">ข้อมูลส่วนตัวและการใช้ไมค์</button><button class="link" onclick="confirmReset()">เริ่มเกมใหม่</button><small class="version">'+versionText()+'</small>')

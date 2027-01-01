@@ -155,11 +155,13 @@ function dailyReply(reply,method='choice'){
  const task=dailyRun,order=dailyOrder(task.index)
  if(task.day!==dailyState().day||task.locked)return
  if(!equal(reply,order.answers[0])){
+  task.miss=true
   $('#warning').textContent='ลองตรวจชนิดและจำนวนอีกครั้งนะ'
   return
  }
  task.locked=true
  task.method=method
+ learnAnswer(method,!task.miss,rank())
  dailyPack()
 }
 function dailyPack(){

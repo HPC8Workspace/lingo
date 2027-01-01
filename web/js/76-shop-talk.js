@@ -141,8 +141,9 @@ function guestSpeak(fn){
 }
 // A right answer that was spoken: three small bonuses a real day, never in a practice round.
 function guestPraise(reply,how){
+ const spoken=!how&&!!run?.spoken&&run.spoken===reply
+ learnAnswer(how==='built'?'order':how||(spoken?'voice':'typed'),!guestTalk.miss,rank())
  if(how)return
- const spoken=!!run?.spoken&&run.spoken===reply
  s.skills[spoken?2:3]++
  if(!spoken||guestTalk.practice||!quotaTake('stallSpeak'))return
  const g=guestNow()
@@ -189,7 +190,7 @@ function guestAsked(reply,how){
 function guestOrderStep(keep=false){
  const g=guestNow()
  if(!keep){guestNext('order');guestTalk.bag=noItems()}
- const {items,miss}=guestTalk,say=guestOrderText(items),heard=!!voice[say],level=rank()
+ const {items,miss}=guestTalk,say=guestOrderText(items),heard=!!voice[say],level=rank(1)
  const text=bubble(say,guestOrderThai(items),heard)
  const listen=`<div class="card stack"><button class="soft" onclick="play()">${ico('play')} ฟังออเดอร์</button><button class="link" lang="en" onclick="play(current,true)">Could you say that again, please?</button></div>`
  current=say
@@ -209,7 +210,7 @@ function guestBag(c,step){
 function guestPack(){
  if(!guestNow()||guestTalk.step!=='order')return
  const {items,bag}=guestTalk,kinds=kindsIn(bag),sameKinds=kinds.length===items.length&&items.every(([c])=>bag[c]>0)
- if(sameKinds&&items.every(([c,n])=>bag[c]===n))return guestPriceStep()
+ if(sameKinds&&items.every(([c,n])=>bag[c]===n)){practised(1,!guestTalk.miss);return guestPriceStep()}
  const line=sameKinds?guestWrongCount:guestWrongKind
  guestTalk.miss++
  stallMissed('order')
@@ -393,10 +394,10 @@ function stallReview(){
 function stallReviewAnswer(i){
  const quiz=stallQuiz
  if(!quiz)return
- if(quiz.options[i]!==quiz.right){$('#warning').textContent='ลองอีกครั้งนะ · '+quiz.hint;return}
+ if(quiz.options[i]!==quiz.right){quiz.miss=true;$('#warning').textContent='ลองอีกครั้งนะ · '+quiz.hint;return}
  stallQuiz=null
  s.stall.review=stallToReview().filter(x=>x!==quiz.id)
- s.skills[0]++
+ s.skills[0]++;practised(0,!quiz.miss)
  save();ring()
  const left=s.stall.review.length
  show(33,'ตอบถูกแล้ว!',bubble(quiz.q,quiz.th,!!voice[quiz.q])+`<div class="card sayRow"><span>✓ <b>${quiz.right}</b></span>${voice[quiz.right]?`<button class="round" aria-label="ฟังคำตอบ" onclick="playerSay(this.previousElementSibling.lastElementChild.textContent)">${ico('play')}</button>`:''}</div>

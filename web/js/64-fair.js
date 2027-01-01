@@ -105,8 +105,10 @@ function seekGuest(g){
  if(panel.open)closePanel()
  walkField(fairGuestAt[g][1],()=>fairTalk(g))
 }
+let fairSlip=false
 function fairTalk(g){
  if(!region?.fair)return
+ fairSlip=false
  const [who,q,th,right,,wrong]=fairTalks[region.season][g]
  show(9,'คุยกับ '+localName(who),`<div class="title">${pic(localArt(who),'quizArt')}<h3>${localName(who)}</h3></div>${bubble(q,th)}
  <small>เลือกคำตอบที่เข้ากับคำถาม</small>
@@ -116,11 +118,11 @@ function fairTalk(g){
 function fairReply(g,text){
  if(!region?.fair)return
  const i=region.season,[who,,,right,rightTh,,answer,answerTh]=fairTalks[i][g],id=i*2+g
- if(text!==right){$('#warning').textContent='ยังไม่เข้ากับคำถาม ลองฟังอีกครั้งหรือเปิดคำแปลดูนะ';return}
+ if(text!==right){fairSlip=true;$('#warning').textContent='ยังไม่เข้ากับคำถาม ลองฟังอีกครั้งหรือเปิดคำแปลดูนะ';return}
  const fresh=!fairLists().talks.includes(id)
  let gain=0
  if(fresh){fairLists().talks.push(id);s.coins+=8;gain=grantXp('fairTalk:'+id,xpRules.word)}
- s.skills[0]++;save();fairRefresh();ring()
+ s.skills[0]++;practised(0,!fairSlip);save();fairRefresh();ring()
  show(33,'ตอบได้ดีเลย!',`<div class="title">${pic(localArt(who),'quizArt')}<h3>${localName(who)}</h3></div>
  <p class="title"><b lang="en">${right}</b><br><small>${rightTh}</small></p>${bubble(answer,answerTh)}
  <button class="primary" onclick="closePanel()">เดินเที่ยวต่อ</button>`,fresh?currency('+8')+xpChip(gain):currency())
