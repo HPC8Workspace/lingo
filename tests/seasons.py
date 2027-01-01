@@ -53,7 +53,7 @@ with sync_playwright() as pw:
  basket(['เดซี่','เดซี่','ทิวลิป'])
  assert p('s.coins===131 && s.stars===6')
  def advance(index):
-  p('()=>{for(let i=0;i<9;i++)dailyAdvance();seasonCalendar()}')
+  p('()=>{map();for(let i=0;i<9;i++)dailyAdvance();seasonCalendar()}')
   assert p('seasonIndex()')==index
   expect(page.locator('.seasonAtmosphere')).to_have_attribute('data-season',str(index))
  advance(1)
