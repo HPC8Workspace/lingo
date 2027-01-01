@@ -41,14 +41,14 @@ const stationPins=()=>region.land.stops.map(([x,y],j)=>{
 }).join('')
 function stationRefresh(){
  const ready=stationReady(),stamped=stationLog().stamps.includes(Number(s.night)),badge=$('.fieldHost .badge')
- $('.fieldPins').innerHTML=stationPins()
+ $('.fieldPins').innerHTML=stationPins()+riderWaiting()
  $('.fieldTime').innerHTML=iconTime()
  $('.fieldTime').setAttribute('aria-label',s.night?'เปลี่ยนเป็นกลางวัน':'เปลี่ยนเป็นกลางคืน')
  badge.textContent=stamped?'✓':ready?'!':'•••'
  badge.classList.toggle('ready',!ready||stamped)
- $('.fieldDock').innerHTML=`<button onclick="stationNext(0,3)" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${[0,1,2].filter(stationKnows).length}/3</b></span></button>
+ $('.fieldDock').innerHTML=`${ready?`<button onclick="seekRider()" class="fieldGuide" aria-label="ช่วยผู้โดยสาร">${pic(4)}<span>ผู้โดยสาร <b>${3-quotaLeft('station')}/3</b></span></button>`:`<button onclick="stationNext(0,3)" class="fieldGuide">${pic(31)}<span>คำศัพท์ <b>${[0,1,2].filter(stationKnows).length}/3</b></span></button>`}
  <button class="clues" onclick="stationNext(3,5)"><i>?</i> ${[3,4].filter(stationKnows).length}/2</button>
- <button class="fieldTalk ${ready?'active':''}" onclick="seekHost()">${pic('station1','stationPic')}<span>${stamped?'ทบทวนภารกิจ':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
+ <button class="fieldTalk ${ready&&!stamped?'active':''}" onclick="seekHost()">${pic('station1','stationPic')}<span>${stamped?'ทบทวน':ready?'รับภารกิจ':'ภารกิจ'}</span></button>`
 }
 function stationNext(from,to){
  for(let j=from;j<to;j++)if(!stationKnows(j))return fieldStop(j)
@@ -60,7 +60,7 @@ function stationOverview(){
  <button class="miniHost" aria-label="คุยกับ Olive" style="left:${land.host[0]}%;top:${land.host[1]}%" onclick="seekHost()">${pic('olive')}</button><i style="left:${p[0]}%;top:${p[1]}%"></i></div>
  <div class="pad"><div class="spread"><b>Lake Station</b>${currency()}</div>
  <small>แตะแผนที่เพื่อเดิน แตะคำที่เก็บแล้วเพื่อทบทวน</small>
- <div class="fieldList">${stationWords.map((_,j)=>`<button class="card" onclick="fieldStop(${j})">${stationName(j)}</button>`).join('')}<button class="card equipped" onclick="seekHost()">Olive</button></div>
+ <div class="fieldList">${stationWords.map((_,j)=>`<button class="card" onclick="fieldStop(${j})">${stationName(j)}</button>`).join('')}<button class="card equipped" onclick="seekHost()">Olive</button>${riderOpen()?'<button class="card equipped" onclick="seekRider()">ผู้โดยสาร</button>':''}</div>
  <button class="soft" onclick="passport()">เปลี่ยนจุดหมาย</button></div>`,'',true)
  panel.classList.add('excursion')
  $('.fieldMini').onclick=e=>{
@@ -103,6 +103,6 @@ function stationAnswer(j){
  s.skills[0]++;save();stationRefresh();ring()
  show(33,fresh?'ได้รับตราประทับ!':'ตอบถูกอีกครั้ง!',`<div class="petStage">${pic(n?65:27)}<h2>สถานีทะเลสาบ · ${n?'กลางคืน':'กลางวัน'}</h2></div>${bubble(...stationThanks)}
  ${fresh?`<div class="center">${currency('+1',13)}${currency('+35')}${xpChip(gain)}</div>`:''}<p class="title">${stampCount()===stampTotal?'สะสมครบทั้ง '+stampTotal+' ตราแล้ว!':'สะสมแล้ว '+stampCount()+' / '+stampTotal+' ตรา'}</p>
- <button class="primary" onclick="passport()">เปิดสมุดเดินทาง</button><button class="soft" onclick="closePanel()">เดินสำรวจต่อ</button>`)
+ <button class="primary" onclick="seekRider()">ช่วยงานผู้โดยสาร</button><button class="soft" onclick="passport()">เปิดสมุดเดินทาง</button>`)
  if(s.auto)play()
 }

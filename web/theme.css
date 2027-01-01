@@ -984,3 +984,24 @@ dialog.loveFull{width:min(100vw,920px);max-width:100vw;height:100dvh;max-height:
 .stationPic{border-radius:18%}
 .album .postcard:last-child:nth-child(odd){grid-column:1/-1}
 .album .postcard:last-child:nth-child(odd) img:first-child{aspect-ratio:3/1;object-fit:cover;object-position:50% 45%}
+/* V0.24 PR C: passengers at Lake Station. */
+.riderGuest{position:absolute;width:7.5%;padding:0;background:none;border:0;box-shadow:none;transform:translate(-50%,-100%)}
+.riderGuest img{display:block;width:100%;filter:drop-shadow(0 3px 2px #77412555)}
+.riderGuest .badge{position:absolute;right:0;top:-8%}
+dialog svg.riderClock{display:block;width:clamp(112px,17vh,136px);height:auto;margin:0 auto;fill:initial;stroke:none}
+.riderPlaces{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.riderPlaces button{padding:6px 2px;text-align:center;font-size:.85em}
+.riderPlaces img{display:block;width:100%;height:clamp(40px,11vh,90px);object-fit:cover;border-radius:10px}
+.riderPlaces button[aria-pressed=true]{outline:3px solid #4db894;background:#e4f8ee}
+.riderCount{gap:16px}
+.riderCount .round{font-size:1.4em}
+.riderGiven{display:flex;align-items:center;justify-content:center;gap:10px}
+.riderGiven img{width:84px;height:50px;object-fit:cover;border-radius:10px}
+.riderLine{min-height:2.6em;padding:.6em .9em;border:2px dashed #dfb98a;border-radius:16px;background:#fffdf6;font-weight:700}
+.riderWords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.riderWords button{width:auto;padding:.5em .9em}
+.riderMap{max-width:min(380px,66vh);width:100%;margin:auto;border-radius:16px;overflow:hidden}
+.riderArrow,.riderFlag{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.riderArrow{color:#e5496b;font-size:22px;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.riderFlag{color:#ffb52b;font-size:32px;text-shadow:0 0 2px #7b431c,0 0 3px #7b431c,0 0 5px #fff}
+@media(max-width:380px){.riderPlaces{grid-template-columns:repeat(2,1fr)}}
