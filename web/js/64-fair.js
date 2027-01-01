@@ -118,7 +118,7 @@ function fairTalk(g){
 function fairReply(g,text){
  if(!region?.fair)return
  const i=region.season,[who,,,right,rightTh,,answer,answerTh]=fairTalks[i][g],id=i*2+g
- if(text!==right){fairSlip=true;$('#warning').textContent='ยังไม่เข้ากับคำถาม ลองฟังอีกครั้งหรือเปิดคำแปลดูนะ';return}
+ if(text!==right){fairSlip=true;bookMiss('g:'+id);$('#warning').textContent='ยังไม่เข้ากับคำถาม ลองฟังอีกครั้งหรือเปิดคำแปลดูนะ';return}
  const fresh=!fairLists().talks.includes(id)
  let gain=0
  if(fresh){fairLists().talks.push(id);s.coins+=8;gain=grantXp('fairTalk:'+id,xpRules.word)}

@@ -121,6 +121,7 @@ function loveReply(text,how){
 }
 
 function loveMissed(code){
+ bookMiss('f:'+code)
  const list=love().review
  if(list.includes(code))return
  list.push(code)

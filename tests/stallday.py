@@ -100,7 +100,8 @@ with sync_playwright() as pw:
     page.reload()
     page.wait_for_selector('#world')
     p('notebook()')
-    page.get_by_role('button', name='ทบทวนประโยคจากร้าน · 3').click()
+    assert 'สมุดทบทวน' in text(page)
+    p('stallReview()')
     coins = p('s.coins')
     for left in (2, 1, 0):
         p('stallReviewAnswer(stallQuiz.options.findIndex(x=>x!==stallQuiz.right))')

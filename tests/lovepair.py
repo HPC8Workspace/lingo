@@ -265,7 +265,7 @@ with sync_playwright() as pw:
     p('s.love.adult=false')
     assert p('loveToReview()') == ['1:2a']
     p('s.love.adult=true;notebook()')
-    page.get_by_role('button', name='ทบทวนประโยคกับเพื่อน').click()
+    p('loveReview()')
     for left in (1, 0):
         p(answer)
         assert p('s.love.review.length') == left

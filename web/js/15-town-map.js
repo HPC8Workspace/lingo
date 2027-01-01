@@ -150,7 +150,7 @@ function learn(j){
  closePanel();msg('เก็บ '+words[j][0]+' แล้ว • ลองเดินไปดู'+words[other][1])
 }
 function notebook(){
- show(31,'สมุดศัพท์',vocabButton()+reviewButton()+stallReviewButton()+loveReviewButton()+'<p>แตะประกายสีทองเพื่อเดินไปเก็บคำศัพท์ หรือแตะภาพในสมุดเพื่อทบทวน</p><div class="wordbook">'+words.map(([en],j)=>{
+ show(31,'สมุดศัพท์',vocabButton()+reviewButton()+bookButton()+'<p>แตะประกายสีทองเพื่อเดินไปเก็บคำศัพท์ หรือแตะภาพในสมุดเพื่อทบทวน</p><div class="wordbook">'+words.map(([en],j)=>{
  let has=s.book.includes(j)
  return '<button class="card" onclick="'+(has?'wordPage':'explore')+'('+j+')">'+pic(wordArt(j),has?'':'sneak')+'<b>'+(has?en:'เดินไปดู')+'</b></button>'
  }).join('')+'</div>' +'<button class="soft" onclick="companions()">ดูเบาะแสสัตว์วิเศษ</button><small>แตะทางเดินหรือใช้ปุ่มลูกศร / WASD เดินตามทางในเมือง</small>','<span class="chip">'+s.book.length+' / 18</span>')
@@ -183,7 +183,7 @@ function review(){
 function solve(v){
  if(!puzzle)return
  let {pet:j,right,trip}=puzzle
- if(right!==v){puzzle.miss=true;if(!s.missed.includes(right)){s.missed.push(right);save()}$('#warning').textContent='ลองอีกครั้งนะ • '+words[v][0]+' เป็นคำอื่น';play();return}
+ if(right!==v){puzzle.miss=true;if(!s.missed.includes(right)){s.missed.push(right);save()}if(right<words.length&&s.book.includes(right))bookMiss('w:'+right);$('#warning').textContent='ลองอีกครั้งนะ • '+words[v][0]+' เป็นคำอื่น';play();return}
  practised(j<0?1:0,!puzzle.miss)
  puzzle=null;s.missed=s.missed.filter(k=>k!==v)
  if(trip!==undefined)return stamp(trip)

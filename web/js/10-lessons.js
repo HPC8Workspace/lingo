@@ -1,7 +1,7 @@
 function chat(){
  let r=run,{i,d,k,history}=r
  let [q,th,a,b,c]=r.line=lines(talk[d][i][k])
- r.difficulty=rank();r.answered=false;r.miss=0
+ r.difficulty=rank();r.answered=false;r.miss=0;r.review=k<2?'l:'+d+'-'+i+'-'+k:''     // its name in the review book
  let last=norm(history.at(-1)||'')
  let branch=-1
  if(k===0&&r.difficulty===2)[q,th]=harder[d][i]
@@ -24,7 +24,7 @@ function chat(){
 function hint(){let tips=$('#tips');if(!tips.hidden)$('#options').hidden=false;tips.hidden=false;$('#answers .link').textContent=$('#options').hidden?'ดูตัวเลือก':'คำใบ้';}
 function wrong(t,penalty=true){
  let r=run;if(!r||r.answered)return
- if(penalty){r.errors++;r.miss++}
+ if(penalty){r.errors++;r.miss++;if(r.review)bookMiss(r.review)}
  $('#warning').textContent=t
  if(r.miss&&$('#tips'))$('#tips').hidden=false
  if(r.miss>=2&&$('#options'))$('#options').hidden=false
@@ -55,13 +55,14 @@ function answer(v,choice=false){
  chat()
 }
 function mini(){
+ run.review=''
  if(run.i===1)return basket()
  if(run.i===2)return bouquet()
  let r=run,{i,d,idx}=r
  r.answered=false
  if(!idx){r.rounds=d+rank(1)===0?2:3;r.memory=rank(1)===2||d===2}
  let target=r.order[idx],items=places[i][5].split('|')
- current=orders[i][target];r.target=target
+ current=orders[i][target];r.target=target;r.review='o:'+i+'-'+target
  let done=Array.from({length:r.rounds},(_,x)=>'<span class="chip">'+(x<idx?pic(places[i][6]+r.order[x]):x+1)+'</span>').join('')
  stage('<div class="spread"><b>ฟังแล้วเลือกของที่ได้ยิน</b><div class="row">'+done+'</div></div>'+replay+
  '<div class="center"><button class="link" onclick="document.querySelector(\'#transcript\').hidden=false">ดูข้อความ</button><button class="link" onclick="play(current,true)">ฟังช้า</button></div>'+
@@ -79,7 +80,7 @@ function pick(j){
 function test(){
  let r=run,{k,d}=r
  let [q,th,...opts]=lines(exam[d][k])
- current=q;r.answered=false;r.miss=0;r.expected=q
+ current=q;r.answered=false;r.miss=0;r.expected=q;r.review=k<2?'e:'+d+'-'+k:''
  let html=''
  if(k<=1){
  r.opts=mix(opts);r.right=opts[0]

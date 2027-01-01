@@ -107,6 +107,15 @@ function dailyValidateBackup(progress){
   if(!l||typeof l!=='object')invalid()
   const four=(list,check)=>{const out=array(list,4,check);if(out.length!==4)invalid();return out}
   result.learn={skill:four(l.skill,n=>integer(n,0,10)),step:four(l.step,n=>integer(n,0,2)),fell:four(l.fell,t=>typeof t==='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(t)?t:invalid())}
+  // The review book (12-review-book.js): up to 60 rows, each once.
+  if(l.book!==undefined){
+   const seen=new Set()
+   result.learn.book=array(l.book,bookMax,row=>{
+    const [id,round,due]=Array.isArray(row)&&row.length===3?row:invalid()
+    if(typeof id!=='string'||!bookPattern.test(id)||seen.has(id)||typeof due!=='string'||!/^\d{4}-\d\d-\d\d$/.test(due))invalid()
+    seen.add(id);return [id,integer(round,0,2),due]
+   })
+  }
  }
  if(progress.growth){
   // XP and what was already rewarded. A file without it restores with the default: Lv1, nothing rewarded.

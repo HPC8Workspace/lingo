@@ -208,7 +208,7 @@ function kidTeach(i,scene){
  if(j===undefined)return show(31,'สอนพูด','<p class="title">ยังไม่มีคำในสมุดศัพท์ แตะประกายสีทองในเมืองเพื่อเก็บคำแรกก่อนนะ</p><button class="primary" onclick="notebook()">ดูสมุดศัพท์</button><button class="soft" onclick="kidPage('+i+')">กลับ</button>')
  const word=words[j][0],[right,th]=teachLine(j),other=mix(words.map((_,n)=>n).filter(n=>n!==j))[0],top=`<div class="title">${pic(wordArt(j),'wordart')}</div>`
  // Right at once: the word leaves the list of the word book to practise again. Not at once: it goes there.
- const after=miss=>{s.missed=s.missed.filter(n=>n!==j);if(miss)s.missed.push(j);save()}
+ const after=miss=>{s.missed=s.missed.filter(n=>n!==j);if(miss){s.missed.push(j);bookMiss('w:'+j)}save()}
  kidPlay({...scene,beats:[{ask:[...teachAsk,right,th,'',word],wrong:teachLine(other),top,after},{ask:[word[0].toUpperCase()+word.slice(1)+'!',words[j][1],...teachAgain.slice(2)],clip:word,top}],
   end:()=>kidCared(i,words[j].slice(2,4),j)})
 }

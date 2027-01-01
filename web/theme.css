@@ -1010,3 +1010,10 @@ dialog svg.riderClock{display:block;width:clamp(112px,17vh,136px);height:auto;ma
 .skillGrid .card .spread{justify-content:space-between;width:100%}
 .skillGrid .progress{width:100%;flex:none}
 .skillTip b,.skillTip small{display:block}
+/* V0.25 PR B: the review book. */
+.bookRounds{grid-template-columns:repeat(3,1fr)}
+.bookRounds .card{text-align:center}
+.bookRounds b{display:block;font-size:1.5em}
+.bookRight{display:flex;align-items:center;gap:10px}
+.bookRight img{width:64px;height:54px;object-fit:contain;display:block}
+.trailchoice small{display:block}

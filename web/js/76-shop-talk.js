@@ -356,6 +356,7 @@ const stallToReview=()=>s.stall?.review||[]
 function stallMissed(kind){
  const g=guestNow(),{c,items}=guestTalk
  const id=[kind,...(kind==='greet'?[g.greet,c]:kind==='ask'?[g.greet%guestQuestions.length,c]:items.flat())].join(':'),list=s.stall.review??=[]
+ bookMiss('s:'+id)
  if(list.includes(id))return
  list.push(id)
  if(list.length>reviewMax)list.shift()
