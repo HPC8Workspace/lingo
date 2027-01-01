@@ -116,6 +116,13 @@ function dailyValidateBackup(progress){
     seen.add(id);return [id,integer(round,0,2),due]
    })
   }
+  // Today's practice: five rows and how many are done.
+  if(l.today!==undefined){
+   const t=l.today
+   if(!t||typeof t!=='object'||typeof t.day!=='string'||!/^\d{4}-\d\d-\d\d$/.test(t.day))invalid()
+   const rows=array(t.rows,practiceSize,id=>typeof id==='string'&&bookPattern.test(id)?id:invalid())
+   result.learn.today={day:t.day,rows,at:integer(t.at,0,rows.length)}
+  }
  }
  if(progress.growth){
   // XP and what was already rewarded. A file without it restores with the default: Lv1, nothing rewarded.
@@ -126,7 +133,7 @@ function dailyValidateBackup(progress){
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
-  const by=record(data.today.by,/^(replay|miniAgain|care|station|workAgain|order|stall|speak|love|kid|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
+  const by=record(data.today.by,/^(replay|miniAgain|care|station|practice|workAgain|order|stall|speak|love|kid|quest:[01]|shift:[0-2])$/,n=>integer(n,0,20))
   result.growth={xp,shown:integer(data.shown,1,levelAt(xp)),got,today:{day:capDay,by:capDay?by:{}},
    open:[...new Set(array(data.open,5,n=>n===9?9:integer(n,0,3)))]}
  }

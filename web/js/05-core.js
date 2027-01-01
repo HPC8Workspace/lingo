@@ -4,7 +4,7 @@ const pic=(i,c='')=>typeof i==='number'&&i>=100?styled(i,s.hair,s.tone,c):'<img 
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+({
 close:'M6 6L18 18M6 18L18 6',next:'M9 5l7 7-7 7',play:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 4q7 8 0 16',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6',send:'M3 4l18 8-18 8 3-8zM6 12h14',tick:'M4 12l5 5L20 6'
 })[k]+'"/></svg>'
-const appVersion='0.25.0-b'
+const appVersion='0.25.0'
 // The build number of the GitHub Actions run that made this app. pack.py writes it in; a local build has none.
 const buildRun='@@run@@'
 // True only in a test build (package th.lingotown.adventure.trial). pack.py leaves the test panel out of every other build.
@@ -118,7 +118,7 @@ function taskList(d=s.lv,onlyShops=false){
  return places.slice(0,onlyShops?3:4).map((p,i)=>'<button class="card row" onclick="go('+i+','+d+')">'+pic(i+4,'friend')+'<div><h3>'+p[0]+'</h3><div class="muted">'+(i===3?'ทดสอบฟัง พูด อ่าน พิมพ์':stories[d+1][i])+'</div></div>'+(cleared(i,d)?currency(cleared(i,d),13):i===3&&count()<3?pic(32,'inline'):ico('next'))+'</button>').join('')
 }
 function quests(d=s.lv){
- show(9,'ภารกิจ', '<button class="card row" onclick="dailyBoard()">'+pic(9,'inline')+'<div>ภารกิจวันนี้</div>'+(dailyPending()?'<span class="chip">เหลือ '+dailyPending()+'</span>':'<span class="chip">✓</span>')+ico('next')+'</button>'+bookRow()+'<button class="card row" onclick="companions()">'+pic(40,'inline')+'<div>ภารกิจลับ · สัตว์วิเศษ '+s.pets.length+'/4</div>'+ico('next')+'</button><div class="spread">'+[0,1,2].map(j=>'<button class="'+(d===j?'primary':'soft')+'" onclick="quests('+j+')" '+(j>s.lv?'disabled':'')+'>'+(j>s.lv?pic(32,'inline'):'')+' ขั้น '+(j+1)+'</button>').join('')+'</div><div class="spread"><h3>'+stories[0][d]+'</h3>'+currency(s.stars,13)+'</div><div class="stack">'+taskList(d)+'</div><small>ทำภารกิจทั้ง 3 ร้านให้ครบ แล้วไปโรงเรียนเพื่อผ่านด่าน • เล่นซ้ำเพื่อเก็บดาวเพิ่มได้</small>')
+ show(9,'ภารกิจ', '<button class="card row" onclick="dailyBoard()">'+pic(9,'inline')+'<div>ภารกิจวันนี้</div>'+(dailyPending()?'<span class="chip">เหลือ '+dailyPending()+'</span>':'<span class="chip">✓</span>')+ico('next')+'</button>'+practiceRow()+bookRow()+'<button class="card row" onclick="companions()">'+pic(40,'inline')+'<div>ภารกิจลับ · สัตว์วิเศษ '+s.pets.length+'/4</div>'+ico('next')+'</button><div class="spread">'+[0,1,2].map(j=>'<button class="'+(d===j?'primary':'soft')+'" onclick="quests('+j+')" '+(j>s.lv?'disabled':'')+'>'+(j>s.lv?pic(32,'inline'):'')+' ขั้น '+(j+1)+'</button>').join('')+'</div><div class="spread"><h3>'+stories[0][d]+'</h3>'+currency(s.stars,13)+'</div><div class="stack">'+taskList(d)+'</div><small>ทำภารกิจทั้ง 3 ร้านให้ครบ แล้วไปโรงเรียนเพื่อผ่านด่าน • เล่นซ้ำเพื่อเก็บดาวเพิ่มได้</small>')
 }
 function overview(){
  show(8,'แผนที่เมือง','<h3>บทเรียนขั้น '+(s.lv+1)+' · '+stories[0][s.lv]+'</h3><p>แตะร้านหรือชาวเมืองเพื่อพูดคุย มองหาเครื่องหมาย ! เพื่อไปภารกิจแนะนำ ลองฟังเสียงแล้วตอบเป็นภาษาอังกฤษ</p><button class="primary" onclick="quests()">ดูภารกิจ '+count()+' / 3 '+ico('next')+'</button><button class="soft" onclick="closePanel()">สำรวจเมืองต่อ</button>')
