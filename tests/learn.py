@@ -73,6 +73,8 @@ with sync_playwright() as pw:
 
     # Profile: four bars, one suggestion, speaking only for who has tried the microphone.
     p('s.skills=[3,2,0,1];s.learn={skill:[9,2,0,6],step:[2,0,0,1],fell:["","","",""]};profile()')
+    bars = p("[...document.querySelectorAll('.skillGrid .progress')].map(e=>[e.offsetWidth,e.firstChild.getBoundingClientRect().width/e.offsetWidth])")
+    assert all(w > 90 for w, _ in bars) and [round(n, 1) for _, n in bars] == [.9, .2, 0, .6], bars
     text = page.locator('dialog').inner_text()
     assert page.locator('.skillGrid .card').count() == 4 and 'แนะนำ: ฝึกฟัง' in text and 'ยังไม่ได้ลอง' in text, text
     assert p('(s.skills[2]=1,weakSkill())') == 2 and p('(s.learn.step=[2,2,2,2],weakSkill())') == -1
@@ -91,7 +93,7 @@ with sync_playwright() as pw:
     page.close()
     for size in ((320, 568), (390, 805), (915, 412)):
         page = start(save(), size)
-        page.evaluate('profile()')
+        page.evaluate('s.skills=[12,5,0,7];s.learn={skill:[9,4,0,6],step:[2,0,0,1],fell:["","","",""]};profile();$(".skillGrid").scrollIntoView()')
         assert page.evaluate('panel.scrollWidth<=panel.clientWidth+1'), size
         page.screenshot(path=f'/tmp/prof{size[0]}.png')
         page.close()
