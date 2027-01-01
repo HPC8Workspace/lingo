@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Lingo Town trial build
+Signer #1 certificate SHA-256 digest: 20ff428bc3c38c18edb19b34f8637f6b2ab46861e0c2e9f126313713ffb9f5a2
+Signer #1 certificate SHA-1 digest: 12ee44faef3ead375380effd8aa78e6985bed557
+Signer #1 certificate MD5 digest: 561b8754d206396d2fd5c2e70d88fa40

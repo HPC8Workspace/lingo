@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="44" android:versionName="0.25.0" package="th.lingotown.adventure" platformBuildVersionCode="36" platformBuildVersionName="16">
+      
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+      
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+      
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+      
+  <queries>
+            
+    <intent>
+                  
+      <action android:name="android.speech.RecognitionService"/>
+              
+    </intent>
+            
+    <intent>
+                  
+      <action android:name="android.speech.action.RECOGNIZE_SPEECH"/>
+              
+    </intent>
+        
+  </queries>
+      
+  <application android:allowBackup="false" android:extractNativeLibs="false" android:icon="@mipmap/lingo" android:label="Lingo Town" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
+            
+    <activity android:configChanges="0x00000ca0" android:exported="true" android:name="th.lingotown.adventure.TownActivity" android:windowSoftInputMode="0x00000010">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.intent.action.MAIN"/>
+                        
+        <category android:name="android.intent.category.LAUNCHER"/>
+                    
+      </intent-filter>
+              
+    </activity>
+        
+  </application>
+  
+</manifest>
