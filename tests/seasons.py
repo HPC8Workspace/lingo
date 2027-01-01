@@ -28,7 +28,11 @@ with sync_playwright() as pw:
  tap('กลับปฏิทิน')
  def official(expected):
   tap('เดินไปงาน')
+  page.wait_for_function('region?.fair&&!panel.open')
+  p('seekHost()')
+  page.wait_for_function('panel.open')
   head(expected)
+  d.get_by_role('button',name='ดูกิจกรรม').tap()
   tap('เริ่มกิจกรรม')
  def basket(items):
   for item in items:tap(item)

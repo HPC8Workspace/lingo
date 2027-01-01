@@ -44,9 +44,10 @@ function seasonCalendar(){
  <div class="duos"><button class="soft" onclick="seasonPassport()">สมุดตราเทศกาล</button><button class="soft" onclick="festival()">ลานกิจกรรม</button></div>`)
 }
 function goCurrentFair(){
- const index=seasonIndex()
+ // V0.24: the town's fountain leads into the festival square itself (64-fair.js).
+ if(region?.fair&&region.season===seasonIndex())return seekHost()
  if(region||indoors)map()
- walkTo(16,()=>seasonWelcome(index,index!==seasonIndex()))
+ walkTo(16,()=>journey(fairIndex))
 }
 function seasonWelcome(index,practice=false){
  const season=seasonContent[index]
@@ -166,7 +167,8 @@ function finishFair(){
   s.stars++
   gain=grantXp('fair:'+index,xpRules.fair)
   save()
-  if(!region&&!indoors)map()
+  if(region?.fair)fairRefresh()
+  else if(!region&&!indoors)map()
  }
  ring()
  show(33,'จบกิจกรรมแล้ว',`<div class="petStage">${pic('dec'+(6+index))}<h3>${eligible?'ได้รับ'+decorItems[6+index].th:seasonContent[index].fair}</h3></div>

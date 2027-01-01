@@ -137,24 +137,24 @@ function pauseRegion(){
  region.frame=0;region.keys.clear();region.route=[];region.after=null
  region.hero.classList.remove('stepping');region.dot.hidden=true
 }
-const districtTitle=d=>d===9?['สถานีทะเลสาบ','Lake Station']:d===8?['สวนหิ่งห้อย','Firefly Grove']:d<4?trips[d].slice(0,2):[places[d-4][1],places[d-4][0]]
-const districtArt=d=>d===9?'place4':d===8?'palGrove':(d<4?'place':'room')+(d%4)
+const districtTitle=d=>d===10?[seasonContent[seasonIndex()].fair,seasonContent[seasonIndex()].en+' festival']:d===9?['สถานีทะเลสาบ','Lake Station']:d===8?['สวนหิ่งห้อย','Firefly Grove']:d<4?trips[d].slice(0,2):[places[d-4][1],places[d-4][0]]
+const districtArt=d=>d===10?fairPicture(seasonIndex()):d===9?'place4':d===8?'palGrove':(d<4?'place':'room')+(d%4)
 const mainIndex=(d,j)=>6+d*3+j
 const noteIndex=(d,j)=>d<4?d*2+j-3:8+(d-4)*3+j
-const known=(d,j)=>d===9?stationKnows(j):d<4&&j<3?s.book.includes(mainIndex(d,j)):s.fieldBook.includes(noteIndex(d,j))
+const known=(d,j)=>d===10?fairKnows(j):d===9?stationKnows(j):d<4&&j<3?s.book.includes(mainIndex(d,j)):s.fieldBook.includes(noteIndex(d,j))
 function journey(d){
  if(d===8&&!palProgress().grove)return
  if(!areaOpen(d))return areaGate(d)
- const grove=d===8,station=d===9
+ const grove=d===8,station=d===9,fair=d===10,season=fair?seasonIndex():0
  if(panel.open)closePanel()
  clearTimeout(timer);toast.hidePopover?.();toast.hidden=true
  stopWalking();clearHouse();endRegion()
  document.body.classList.toggle('night',s.night)
- const land=districts[d],shop=d>=4&&!grove&&!station,who=shop?d-4:4+d
+ const land=fair?fairLand(season):districts[d],shop=d>=4&&!grove&&!station&&!fair,who=fair?fairHosts[season]:shop?d-4:4+d
  const hostName=grove?'รังลึกลับ':station?'Olive':localName(who)
- const r=region={d,shop,grove,station,who,land,keys:new Set(),frame:0,route:[],foot:0,history:[],dir:1}
+ const r=region={d,shop,grove,station,fair,season,who,land,keys:new Set(),frame:0,route:[],foot:0,history:[],dir:1}
  r.p=land.start.slice();r.pet=shop?[51.7,83]:[r.p[0]-7,r.p[1]]
- r.host=grove?land.host:station?stationHost:shop?[44.6,74]:[[48,66],[49,68],[49,66],[49,61]][d]
+ r.host=grove?land.host:station?stationHost:fair?[29,79]:shop?[44.6,74]:[[48,66],[49,68],[49,66],[49,61]][d]
  r.stops=land.stops.map(a=>a.slice(2))
  r.friend=areaFriends[d]||null
  const [th,en]=districtTitle(d)
@@ -164,12 +164,13 @@ function journey(d){
  <i class="floorDot" hidden></i>
  <div class="fieldCast"><button class="fieldHost" aria-label="${grove?'สำรวจรัง':'คุยกับ '+hostName}" onclick="seekHost()">${pic(grove?'palEgg':station?'olive':localArt(who))}<span class="badge">!</span><strong>${hostName}</strong></button>
  ${r.friend?`<button class="fieldHost fieldFriend" aria-label="คุยกับ ${lovers[d+4].name}" onclick="seekFriend()">${pic(lovers[d+4].art)}<span class="badge">!</span><strong>${lovers[d+4].name}</strong></button>`:''}
+ ${fair?fairGuestMarkup(season):''}
  ${s.pal>=0?`<div class="roomPal fieldPet">${pic(petArt(s.pal))}</div>`:''}
  <div class="roomMali fieldHero">${worn()}</div></div>
  </div>
  <div class="fieldBar"><button class="townBack cream" onclick="${grove?'journey(3)':'map()'}">${ico('next')}<span>${grove?'กลับถ้ำ':'กลับเมือง'}</span></button>
  <button class="fieldName cream" onclick="passport()"><b>${th}</b><small>${en} ${ico('next')}</small></button>
- <div class="fieldCorner"><button class="fieldTime cream" onclick="toggleFieldTime()"></button>${phoneButton()}${shop||grove||station?'':`<button class="fieldLove cream" aria-label="ทำความรู้จักเพื่อนที่นี่" onclick="walkField(region.host,()=>lovePick(${d}))">${pic(29)}<b>เพื่อน</b></button>`}</div></div>
+ <div class="fieldCorner"><button class="fieldTime cream" onclick="toggleFieldTime()"></button>${phoneButton()}${shop||grove||station||fair?'':`<button class="fieldLove cream" aria-label="ทำความรู้จักเพื่อนที่นี่" onclick="walkField(region.host,()=>lovePick(${d}))">${pic(29)}<b>เพื่อน</b></button>`}</div></div>
  <button class="fieldPassport cream" onclick="passport()">${pic(8)}<span>เดินทาง</span></button>
  <div class="fieldDock cream"></div>
  ${shop&&who<3?`<button class="cream shopWork" onclick="jobDetails(${who})">${pic(9)}<span>ทำงานที่ร้าน</span></button>`: ''}${d===5?benShopButton()+myShopButton():''}
@@ -196,6 +197,7 @@ function fieldPins(){
 function refreshRegion(){
  if(region.grove){groveRefresh();return}
  if(region.station){stationRefresh();return}
+ if(region.fair){fairRefresh();return}
  const {d,shop,who}=region
  const activeWho=dailyHostPosition(region)
  const ready=shop||allFound(d),stamped=shop?shopMarkDone(who,region.dailyIndex):s.stamps.includes(mark(d))
@@ -234,6 +236,7 @@ function toggleFieldTime(){
 function fieldOverview(){
  if(region.grove){groveOverview();return}
  if(region.station){stationOverview();return}
+ if(region.fair){fairOverview();return}
  const {land,d,p,who,shop}=region
  const [th,en]=districtTitle(d)
  show(8,th,`<div class="fieldMini">${pic(districtArt(d),'miniArt')}${fieldPins()}
@@ -260,6 +263,7 @@ function fieldStop(j){
 function discover(j){
  if(region.grove){palWord(j);return}
  if(region.station){stationWord(j);return}
+ if(region.fair){fairWord(j);return}
  const {d,shop}=region
  if(!shop&&j<3)return travelCard(mainIndex(d,j))
  const id=noteIndex(d,j),[name,th,line,thai]=fieldNotes[id],fresh=!known(d,j)
@@ -287,6 +291,7 @@ function seekFriend(){
 function talkLocal(){
  if(region.grove){eggNest();return}
  if(region.station){stationTalk();return}
+ if(region.fair){fairHost();return}
  const {d,who,shop}=region
  if(region.dailyIndex>=0){
   dailyMeet(region.dailyIndex,who)
@@ -426,6 +431,7 @@ function fieldTap(p){
  if(inFarmBed(p))return farmWalk()
  if(metric(p,r.land.host)<5)return seekHost()
  if(r.friend&&metric(p,r.friend[0])<5)return seekFriend()
+ if(r.fair){const g=fairGuestAt.findIndex(a=>metric(p,a[0])<5);if(g>=0)return seekGuest(g)}
  const idx=r.land.stops.findIndex(([x,y],j)=>metric(p,[x,y])<(j>=3?6:8)||metric(p,r.stops[j])<3)
  if(idx!==-1)return fieldStop(idx)
  walkField(p)

@@ -105,7 +105,7 @@ function dailyValidateBackup(progress){
   const data=progress.growth,day=integer(progress.daily?.day??1,1,1000000)
   if(!data||typeof data!=='object'||Array.isArray(data)||!data.today||typeof data.today!=='object')invalid()
   const xp=integer(data.xp,0,10000000)
-  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|station:[0-4]|stationStamp:[01]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery|kid[01]|grow[01])$/,n=>n===1?1:invalid())
+  const got=record(data.got,/^(lesson:[0-2]-[0-3]|star:[0-2]-[0-3]-[23]|mini:[0-4]|field:\d{1,2}|home:\d{1,2}|stamp:[0-7]|fair:[0-3]|fairWord:(?:\d|1[01])|fairTalk:[0-7]|station:[0-4]|stationStamp:[01]|crop:[0-5]|love:[0-7]-[1-3]|wed|movein|nursery|kid[01]|grow[01])$/,n=>n===1?1:invalid())
   if(Object.keys(got).length>200)invalid()
   // Until V0.20.0-b the caps were counted per game day (a number). Such a count starts again today.
   const capDay=typeof data.today.day==='string'?(/^(\d{4}-\d\d-\d\d)?$/.test(data.today.day)?data.today.day:invalid()):(integer(data.today.day,0,day),'')
@@ -144,7 +144,11 @@ function dailyValidateBackup(progress){
   if((made.kids[1]||made.stork)&&made.kids[0]&&made.kids[0].care<kidGrow||made.stork&&made.kids.length>=kidMax)invalid()
   result.family=made
  }
- if(progress.seasons)result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
+ if(progress.seasons){
+  result.seasons={stamps:[...new Set(array(progress.seasons.stamps,4,n=>integer(n,0,3)))]}
+  // V0.24: words and talks of the festival squares, absent in older files.
+  for(const [key,most] of [['words',12],['talks',8]])if(progress.seasons[key]!==undefined)result.seasons[key]=[...new Set(array(progress.seasons[key],most,n=>integer(n,0,most-1)))]
+ }
  if(progress.decor){
   const data=progress.decor
   const owned=[...new Set([0,...array(data.owned,decorItems.length,n=>integer(n,0,decorItems.length-1))])]
