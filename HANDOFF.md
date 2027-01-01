@@ -38,7 +38,7 @@
 | 57-clock.js | วันจริง กันปรับเวลา โควตารางวัล จดหมายเช้าจาก Ben สะพาน TownClock | clockCheck, realDay, realQuota, quotaTake, benLetter |
 | 60-pals.js | สัตว์วิเศษ ไข่ สวนหิ่งห้อย | palContent, journey(grove) |
 | 62-station.js | สถานีทะเลสาบ (พื้นที่ 9) | stationWords, stationTasks, journey(9) |
-| 65-station-job.js | งานผู้โดยสารที่สถานี | riderLine, riderRight, riderStart |
+| 66-station-job.js | งานผู้โดยสารที่สถานี | riderLine, riderRight, riderStart |
 | 64-fair.js | ลานเทศกาลเดินได้ (พื้นที่ 10) | fairWords, fairTalks, journey(10) |
 | 65-jobs.js | งานร้าน ค่าจ้าง เงินออมบ้าน | jobsBoard, payForHome |
 | 69-stall-art.js | ตารางภาพร้านที่ tools/stall_art.py สร้างให้ อย่าแก้มือ | |
